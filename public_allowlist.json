@@ -4,69 +4,182 @@
   "timezone_label": "PST (UTC-8)",
   "timezone_offset_hours": -8,
   "lookback_hours": 24,
+  "max_thumbnails_per_project": 3,
+  "thumbnail_max_width": 640,
+  "thumbnail_webp_quality": 82,
   "projects": [
     {
       "path": "zub1cg-dsp-lab",
       "name": "ZUBoard 1CG FPGA DSP & Control Lab",
       "category": "Hardware & FPGA",
       "repo_url": "https://github.com/gheorgheorghe/zub1cg-dsp-lab",
-      "description": "Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEMS gyro HIL, and radar DSP studies."
+      "description": "Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEMS gyro HIL, and radar DSP studies.",
+      "preferred_thumbs": [
+        "zub1cg-dsp-lab/studies/r5f_selfcal_gn_comparison.png",
+        "zub1cg-dsp-lab/studies/fpga_vivado_utilization_timing.png",
+        "zub1cg-dsp-lab/studies/zub1cg_board_annotated.png"
+      ],
+      "next_steps": [
+        "Review and publish the new HTML run/flash and build-from-scratch guides in studies/.",
+        "Run live-silicon R5F Gauss-Newton self-calibration against the generated HIL IMU datasets.",
+        "Begin Stage 2 FMCW / Pulse-Doppler radar RTL pipeline and resource closure on XCZU1CG."
+      ]
     },
     {
       "path": "tracking_harness",
       "name": "Radar Detection & Neural Tracking Harness",
       "category": "Radar & ML",
       "repo_url": "",
-      "description": "2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports."
+      "description": "2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.",
+      "preferred_thumbs": [
+        "tracking_harness/out/showdown_scenarios_rmse_nees.png",
+        "tracking_harness/out/showdown_zu1cg_resources.png",
+        "tracking_harness/out/showdown_trajectories.png"
+      ],
+      "next_steps": [
+        "Synthesize exported zu1cg_neural_tracker.c in Vitis HLS and verify DSP48E2 / BRAM estimates against real Vivado reports.",
+        "Validate crossing multi-target track maintenance under low-SNR clutter masking.",
+        "Compare INT8 vs. FP16 quantization error on the compiled C inference test vectors."
+      ]
     },
     {
       "path": "gpu-dsp-ml-lab",
       "name": "GPU DSP & ML Radar Lab",
       "category": "Radar & ML",
       "repo_url": "",
-      "description": "KalmanNet radar tracking and multi-CPI 3D-CNN Track-Before-Detect benchmarks."
-    },
-    {
-      "path": "vibes",
-      "name": "Ku-Band Phased-Array Radar Simulator",
-      "category": "Radar & RF",
-      "repo_url": "",
-      "description": "80x80 phased-array link budget, LFM baseband I/Q echo generator, and Range-Doppler Map processor."
+      "description": "KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070.",
+      "preferred_thumbs": [
+        "gpu-dsp-ml-lab/out/01_kalmannet.png",
+        "gpu-dsp-ml-lab/out/02_rdm_tbd.png",
+        "gpu-dsp-ml-lab/out/03_gyro_tcn.png"
+      ],
+      "next_steps": [
+        "Finish evaluation plots and ROC curves for 02_radar_rdm_tbd_3dcnn.py (checkpoint 02_rdm_tbd.pt saved).",
+        "Train and benchmark 03_gyro_thermal_hysteresis_tcn.py against classical polynomial thermal compensation.",
+        "Export best Split-KalmanNet weights to fixed-point C/HLS for ZUBoard 1CG latency testing."
+      ]
     },
     {
       "path": "olivier-schreiber-archive",
       "name": "Aerospace & Vortex-Particle Archive",
       "category": "Aerospace & Sim",
       "repo_url": "",
-      "description": "Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator."
-    },
-    {
-      "path": "schreiber_1990_vpm",
-      "name": "3D Lagrangian Vortex-Particle Solver",
-      "category": "Aerospace & Sim",
-      "repo_url": "",
-      "description": "Python recreation of the 1990 3D rotor-airframe vortex-particle wake solver and report."
+      "description": "Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator.",
+      "preferred_thumbs": [
+        "olivier-schreiber-archive/assets/fig1_3d_wake_views.png",
+        "olivier-schreiber-archive/assets/fig2_physics_deep_dive.png"
+      ],
+      "next_steps": [
+        "Run verify_vpm_physics.js checks across rotor-airframe wake regimes and verify browser frame rates.",
+        "Spot-check mobile layout and chapter navigation in index.html and vpm-3d-lab.html.",
+        "Publish static archive to a dedicated GitHub Pages site when editorial review is complete."
+      ]
     },
     {
       "path": "gravity_papers",
       "name": "Quantum Gravity Symbolic Audit",
       "category": "Physics & Research",
       "repo_url": "",
-      "description": "Symbolic and high-precision numerical verification scripts for theoretical gravity manuscripts."
+      "description": "Symbolic (SymPy) and 50-digit numerical (mpmath) verification suite across theoretical gravity manuscripts (20 audits completed: 7 Verified, 8 Conditional, 4 Discrepancy, 1 Heuristic).",
+      "preferred_thumbs": [],
+      "next_steps": [
+        "Triage the 4 flagged Discrepancy / Fails Limit derivations and document exact counterexamples.",
+        "Tighten boundary assumptions on the 8 Conditional derivations with explicit symbolic proofs.",
+        "Generate a clean HTML/Markdown summary report from audit_results.json using the Observatory theme."
+      ]
+    },
+    {
+      "path": "vibes",
+      "name": "Ku-Band Phased-Array Radar Simulator",
+      "category": "Radar & RF",
+      "repo_url": "",
+      "description": "80x80 phased-array link budget, LFM baseband I/Q echo generator, and Range-Doppler Map processor.",
+      "preferred_thumbs": [
+        "vibes/out/rdm.png",
+        "vibes/out/birdseye.png",
+        "vibes/out/snr_vs_range.png"
+      ],
+      "next_steps": [
+        "Couple subarray beamforming AoA NLS estimator outputs directly into tracking_harness benchmarks.",
+        "Add realistic multipath / clutter ridge profiles shared with gpu-dsp-ml-lab."
+      ]
+    },
+    {
+      "path": "schreiber_1990_vpm",
+      "name": "3D Lagrangian Vortex-Particle Solver",
+      "category": "Aerospace & Sim",
+      "repo_url": "",
+      "description": "Standalone Python recreation of the 1990 3D rotor-airframe vortex-particle wake solver and report.",
+      "preferred_thumbs": [
+        "schreiber_1990_vpm/fig1_3d_wake_views.png",
+        "schreiber_1990_vpm/fig2_physics_deep_dive.png"
+      ],
+      "next_steps": [
+        "Cross-validate Python reference wake trajectories against the browser WebGL solver in olivier-schreiber-archive.",
+        "Archive final rendered HTML report and figures alongside the thesis notes."
+      ]
     },
     {
       "path": "report-theme",
       "name": "Scientific Editorial Report Theme",
       "category": "Tooling",
       "repo_url": "",
-      "description": "Standardized light/dark editorial palettes and typography templates for engineering reports."
+      "description": "Standardized light/dark editorial palettes (Observatory, Quanta) and typography templates for engineering reports.",
+      "preferred_thumbs": [],
+      "next_steps": [
+        "Extract the Observatory CSS tokens into a reusable stylesheet shared across FPGA, radar, and digest HTML reports.",
+        "Add matching Matplotlib rcParams preset so PNG plots inherit the same palette automatically."
+      ]
     },
     {
       "path": "agy_statusline.py",
       "name": "Antigravity CLI Status Bar",
       "category": "Tooling",
       "repo_url": "",
-      "description": "Custom 2-line terminal statusline reporting session cost, CPU/RAM/disk, context window, and quota."
+      "description": "Custom 2-line terminal statusline reporting session cost, CPU/RAM/disk, context window, and quota.",
+      "preferred_thumbs": [],
+      "next_steps": [
+        "Activate via `/statusline /gemini/agy_statusline.py` and verify live quota countdown & cost formatting.",
+        "Add optional badge showing last agent-digest publish status."
+      ]
+    }
+  ],
+  "stream_next_steps": [
+    {
+      "match": "simulation and build guides",
+      "next_step": "Review generated HTML guides & figures in zub1cg-dsp-lab/studies/ and verify Vivado/Vitis flash steps."
+    },
+    {
+      "match": "projects progress review",
+      "next_step": "Validate R5F self-calibration firmware on live ZUBoard 1CG hardware with the new HIL datasets."
+    },
+    {
+      "match": "status bar",
+      "next_step": "Enable with `/statusline /gemini/agy_statusline.py` and confirm token/cost/CPU telemetry."
+    },
+    {
+      "match": "phd thesis",
+      "next_step": "Verify 3D WebGL VPM physics checks and preview the static archive locally before publishing."
+    },
+    {
+      "match": "synthetic radar tracking",
+      "next_step": "Review neural vs. classical showdown report and run Vitis HLS synthesis on zu1cg_neural_tracker.c."
+    },
+    {
+      "match": "quantum gravity",
+      "next_step": "Inspect the 4 flagged discrepancies in audit_results.json and write up the verification report."
+    },
+    {
+      "match": "color scheme",
+      "next_step": "Export Observatory CSS + Matplotlib rcParams preset for reuse across all HTML engineering guides."
+    },
+    {
+      "match": "deep task",
+      "next_step": "Test the `/deepen` skill on a real hardware or radar task and refine prompt phrasing."
+    },
+    {
+      "match": "deeper task",
+      "next_step": "Deduplicate with the active `/deepen` skill and archive the older draft."
     }
   ],
   "conversation_allowlist_keywords": [

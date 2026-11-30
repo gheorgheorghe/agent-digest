@@ -2,14 +2,15 @@
 """Generate the public, allowlist-filtered Engineering Agent Digest site.
 
 Reads:
-  - public_allowlist.json (strict allowlist of public projects & keywords)
+  - public_allowlist.json (strict allowlist of public projects, keywords, next steps)
   - optional --conversations-json (raw JSON from ConversationService/ListConversations)
   - allowlisted project paths inside --workspace (default: /gemini)
 
 Writes (inside the repo directory containing this script):
-  - index.html            (Observatory-themed static dashboard)
-  - digest.md             (clean Markdown mirror)
+  - index.html            (Observatory-themed full-width row dashboard + lightbox)
+  - digest.md             (clean Markdown mirror with next steps & thumbnails)
   - digest.json           (structured public JSON feed)
+  - media/<proj>/*.webp   (compact WebP thumbnails resized for fast web loading)
   - history/YYYY-MM-DD.md (rolling daily Markdown archive)
   - history/index.json    (archive manifest)
 
@@ -28,8 +29,41 @@ import datetime as dt
 import html
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any
+
+try:
+    from PIL import Image
+except ImportError:
+    Image = None  # type: ignore[assignment]
+
+
+IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+ACRONYMS = {
+    "fpga": "FPGA",
+    "zu1cg": "ZU1CG",
+    "zub1cg": "ZUB1CG",
+    "r5f": "R5F",
+    "gn": "GN",
+    "imu": "IMU",
+    "hil": "HIL",
+    "rdm": "RDM",
+    "tbd": "TBD",
+    "cfar": "CFAR",
+    "snr": "SNR",
+    "rmse": "RMSE",
+    "nees": "NEES",
+    "3d": "3D",
+    "vpm": "VPM",
+    "tcn": "TCN",
+    "ddr": "DDR",
+    "rgmii": "RGMII",
+    "pi": "PI",
+    "pid": "PID",
+    "ml": "ML",
+    "dsp": "DSP",
+}
 
 
 def parse_iso_utc(ts: str | None) -> dt.datetime | None:
@@ -38,7 +72,6 @@ def parse_iso_utc(ts: str | None) -> dt.datetime | None:
     s = ts.strip()
     if s.endswith("Z"):
         s = s[:-1] + "+00:00"
-    # Truncate nanoseconds to microseconds if present
     if "." in s:
         head, rest = s.split(".", 1)
         sign_idx = max(rest.find("+"), rest.find("-"))
@@ -61,8 +94,6 @@ def fmt_age(now_utc: dt.datetime, when_utc: dt.datetime | None) -> str:
     if when_utc is None:
         return "unknown"
     delta = (now_utc - when_utc).total_seconds()
-    if delta < 0:
-        return "just now"
     if delta < 90:
         return "just now"
     mins = int(delta // 60)
@@ -82,6 +113,23 @@ def fmt_local(when_utc: dt.datetime | None, tz: dt.timezone) -> str:
     return when_utc.astimezone(tz).strftime("%Y-%m-%d %H:%M")
 
 
+def pretty_caption(filename: str) -> str:
+    stem = Path(filename).stem
+    stem = re.sub(r"^(fig\d+_|0?\d+_)", "", stem)
+    words = re.split(r"[_\-]+", stem)
+    out = []
+    for w in words:
+        if not w:
+            continue
+        lw = w.lower()
+        out.append(ACRONYMS.get(lw, w.capitalize()))
+    return " ".join(out) or stem
+
+
+def slugify(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "proj"
+
+
 def is_allowed_conversation(
     title: str, allow_kw: list[str], deny_kw: list[str]
 ) -> bool:
@@ -97,10 +145,23 @@ def is_allowed_conversation(
     return False
 
 
+def match_stream_next_step(
+    title: str, run_state: str, stream_rules: list[dict[str, str]]
+) -> str:
+    t = title.lower()
+    for rule in stream_rules:
+        if rule.get("match", "").lower() in t:
+            return rule["next_step"]
+    if run_state == "RUN_STATE_RUNNING":
+        return "Monitor active run and review generated outputs once complete."
+    return "Review recent outputs and decide whether to archive or queue a follow-up."
+
+
 def filter_conversations(
     raw_convs: list[dict[str, Any]],
     allow_kw: list[str],
     deny_kw: list[str],
+    stream_rules: list[dict[str, str]],
     now_utc: dt.datetime,
     lookback_hours: float,
     tz: dt.timezone,
@@ -131,6 +192,7 @@ def filter_conversations(
             "updated_utc": upd_utc.isoformat() if upd_utc else None,
             "updated_local": fmt_local(upd_utc, tz),
             "age": fmt_age(now_utc, upd_utc),
+            "next_step": match_stream_next_step(title, run_state, stream_rules),
             "_sort_ts": upd_utc.timestamp() if upd_utc else 0.0,
         }
 
@@ -157,11 +219,143 @@ def filter_conversations(
     }
 
 
+def build_project_thumbnails(
+    workspace: Path,
+    out_dir: Path,
+    proj: dict[str, Any],
+    exclude_dirs: set[str],
+    max_thumbs: int,
+    max_width: int,
+    webp_quality: int,
+    kept_media: set[Path],
+) -> list[dict[str, Any]]:
+    if Image is None or max_thumbs <= 0:
+        return []
+
+    rel_root = proj["path"]
+    target = workspace / rel_root
+    if not target.is_dir():
+        return []
+
+    candidates: list[Path] = []
+    seen: set[Path] = set()
+
+    # 1. Preferred hero images first
+    for pref in proj.get("preferred_thumbs", []):
+        p = (workspace / pref).resolve()
+        if p.is_file() and p.suffix.lower() in IMAGE_EXTS and p not in seen:
+            candidates.append(p)
+            seen.add(p)
+
+    # 2. Fall back to newest non-thumb images inside the project
+    if len(candidates) < max_thumbs:
+        discovered: list[tuple[float, Path]] = []
+        for root, dirs, files in os.walk(target):
+            dirs[:] = [
+                d
+                for d in dirs
+                if d not in exclude_dirs
+                and not d.startswith(".")
+                and d.lower() != "thumbs"
+            ]
+            root_p = Path(root)
+            for fn in files:
+                if fn.startswith("."):
+                    continue
+                fp = (root_p / fn).resolve()
+                if fp in seen or fp.suffix.lower() not in IMAGE_EXTS:
+                    continue
+                try:
+                    st = fp.stat()
+                except OSError:
+                    continue
+                # Skip tiny icons (< 12 KB) and huge raw images (> 25 MB)
+                if st.st_size < 12_000 or st.st_size > 25_000_000:
+                    continue
+                discovered.append((st.st_mtime, fp))
+        discovered.sort(key=lambda x: x[0], reverse=True)
+        for _, fp in discovered:
+            if len(candidates) >= max_thumbs:
+                break
+            candidates.append(fp)
+            seen.add(fp)
+
+    selected = candidates[:max_thumbs]
+    if not selected:
+        return []
+
+    proj_slug = slugify(rel_root)
+    media_sub = out_dir / "media" / proj_slug
+    media_sub.mkdir(parents=True, exist_ok=True)
+
+    thumbs: list[dict[str, Any]] = []
+    for src in selected:
+        dest_name = f"{slugify(src.stem)}.webp"
+        dest = (media_sub / dest_name).resolve()
+        try:
+            with Image.open(src) as im:
+                if im.mode in ("RGBA", "LA", "P"):
+                    # Flatten transparency onto clean white for plots
+                    bg = Image.new("RGB", im.size, (255, 255, 255))
+                    im_rgba = im.convert("RGBA")
+                    bg.paste(im_rgba, mask=im_rgba.split()[-1])
+                    im_rgb = bg
+                else:
+                    im_rgb = im.convert("RGB")
+
+                w, h = im_rgb.size
+                if w > max_width:
+                    new_h = max(1, int(round(h * (max_width / w))))
+                    im_rgb = im_rgb.resize((max_width, new_h), Image.Resampling.LANCZOS)
+                    w, h = im_rgb.size
+
+                im_rgb.save(dest, format="WEBP", quality=webp_quality, method=6)
+        except Exception:
+            continue
+
+        kept_media.add(dest)
+        size_kb = max(1, round(dest.stat().st_size / 1024))
+        thumbs.append(
+            {
+                "src": f"media/{proj_slug}/{dest_name}",
+                "caption": pretty_caption(src.name),
+                "source_rel": src.relative_to(workspace.resolve()).as_posix(),
+                "width": w,
+                "height": h,
+                "size_kb": size_kb,
+            }
+        )
+
+    return thumbs
+
+
+def prune_stale_media(out_dir: Path, kept_media: set[Path]) -> None:
+    media_root = out_dir / "media"
+    if not media_root.exists():
+        return
+    for fp in media_root.rglob("*"):
+        if fp.is_file() and fp.resolve() not in kept_media:
+            try:
+                fp.unlink()
+            except OSError:
+                pass
+    for dp in sorted(media_root.rglob("*"), reverse=True):
+        if dp.is_dir():
+            try:
+                dp.rmdir()
+            except OSError:
+                pass
+
+
 def scan_projects(
     workspace: Path,
+    out_dir: Path,
     projects_cfg: list[dict[str, Any]],
     exclude_dirs: set[str],
     exclude_exts: set[str],
+    max_thumbs: int,
+    max_width: int,
+    webp_quality: int,
     now_utc: dt.datetime,
     lookback_hours: float,
     tz: dt.timezone,
@@ -169,6 +363,7 @@ def scan_projects(
     cutoff_ts = (now_utc - dt.timedelta(hours=lookback_hours)).timestamp()
     now_ts = now_utc.timestamp()
     results: list[dict[str, Any]] = []
+    kept_media: set[Path] = set()
 
     for proj in projects_cfg:
         rel_root = proj["path"]
@@ -230,15 +425,25 @@ def scan_projects(
         latest_age = recent_files[0]["age"] if recent_files else "no changes in 24h"
         latest_local = recent_files[0]["updated_local"] if recent_files else "—"
 
-        trimmed_files = []
-        for f in recent_files[:20]:
-            trimmed_files.append(
-                {
-                    "path": f["path"],
-                    "updated_local": f["updated_local"],
-                    "age": f["age"],
-                }
-            )
+        trimmed_files = [
+            {
+                "path": f["path"],
+                "updated_local": f["updated_local"],
+                "age": f["age"],
+            }
+            for f in recent_files[:20]
+        ]
+
+        thumbs = build_project_thumbnails(
+            workspace=workspace,
+            out_dir=out_dir,
+            proj=proj,
+            exclude_dirs=exclude_dirs,
+            max_thumbs=max_thumbs,
+            max_width=max_width,
+            webp_quality=webp_quality,
+            kept_media=kept_media,
+        )
 
         results.append(
             {
@@ -247,6 +452,8 @@ def scan_projects(
                 "category": proj.get("category", "Engineering"),
                 "repo_url": proj.get("repo_url", ""),
                 "description": proj.get("description", ""),
+                "next_steps": proj.get("next_steps", []),
+                "thumbnails": thumbs,
                 "files_touched_24h": total_touched,
                 "latest_age": latest_age,
                 "latest_local": latest_local,
@@ -255,7 +462,12 @@ def scan_projects(
             }
         )
 
-    results.sort(key=lambda x: (x["files_touched_24h"] > 0, x["_latest_mtime"]), reverse=True)
+    prune_stale_media(out_dir, kept_media)
+
+    results.sort(
+        key=lambda x: (x["files_touched_24h"] > 0, x["_latest_mtime"]),
+        reverse=True,
+    )
     for item in results:
         item.pop("_latest_mtime", None)
     return results
@@ -273,7 +485,7 @@ def render_markdown(payload: dict[str, Any]) -> str:
         f"- **Updated:** {meta['generated_local']} ({meta['timezone_label']})",
         f"- **Window:** Last {meta['lookback_hours']} hours",
         f"- **Active Streams:** {stats['active_streams']} active, {stats['quiet_streams']} quiet, {stats['idle_recent']} recently finished",
-        f"- **Workspace Output:** {stats['projects_touched']} projects touched ({stats['total_files_touched']} files updated)",
+        f"- **Workspace Output:** {stats['projects_touched']} projects touched ({stats['total_files_touched']} files updated · {stats['total_thumbnails']} plot thumbnails)",
         "",
         "> Public allowlisted view — personal conversations and private paths are excluded.",
         "",
@@ -281,22 +493,21 @@ def render_markdown(payload: dict[str, Any]) -> str:
         "",
     ]
 
-    if convs["active"]:
-        lines.append("### Actively Running")
-        for c in convs["active"]:
-            lines.append(f"- **{c['title']}** — `ACTIVE` *(updated {c['age']}, {c['updated_local']})*")
-        lines.append("")
-
-    if convs["quiet"]:
-        lines.append("### Running (Quiet / Waiting)")
-        for c in convs["quiet"]:
-            lines.append(f"- **{c['title']}** — `QUIET` *(last update {c['age']}, {c['updated_local']})*")
-        lines.append("")
-
-    if convs["recent_idle"]:
-        lines.append("### Recently Finished / Idle (24h)")
-        for c in convs["recent_idle"]:
-            lines.append(f"- **{c['title']}** — `IDLE` *(updated {c['age']}, {c['updated_local']})*")
+    for heading, key, tag in [
+        ("Actively Running", "active", "ACTIVE"),
+        ("Running (Quiet / Waiting)", "quiet", "QUIET"),
+        ("Recently Finished / Idle (24h)", "recent_idle", "IDLE"),
+    ]:
+        items = convs[key]
+        if not items:
+            continue
+        lines.append(f"### {heading}")
+        for c in items:
+            lines.append(
+                f"- **{c['title']}** — `{tag}` *(updated {c['age']}, {c['updated_local']})*"
+            )
+            if c.get("next_step"):
+                lines.append(f"  - *Next step:* {c['next_step']}")
         lines.append("")
 
     if not (convs["active"] or convs["quiet"] or convs["recent_idle"]):
@@ -316,8 +527,19 @@ def render_markdown(payload: dict[str, Any]) -> str:
         lines.append(f"### {title_md} — *{p['category']}*")
         lines.append(f"{p['description']}  ")
         lines.append(f"**Status:** {status_note}")
+        if p.get("next_steps"):
+            lines.append("")
+            lines.append("**Next Steps:**")
+            for step in p["next_steps"]:
+                lines.append(f"- [ ] {step}")
+        if p.get("thumbnails"):
+            lines.append("")
+            lines.append("**Plots & Figures:**")
+            for th in p["thumbnails"]:
+                lines.append(f"- [{th['caption']}]({th['src']}) *({th['size_kb']} KB WebP)*")
         if p["recent_files"]:
             lines.append("")
+            lines.append("**Recent Files:**")
             for f in p["recent_files"][:10]:
                 lines.append(f"- `{f['path']}` *({f['age']})*")
             if p["files_touched_24h"] > 10:
@@ -339,14 +561,22 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
             return ""
         out = []
         for c in items:
+            next_html = (
+                f'<div class="stream-next"><span class="next-label">Next:</span> {esc(c["next_step"])}</div>'
+                if c.get("next_step")
+                else ""
+            )
             out.append(
                 f"""
                 <div class="stream-row">
-                  <div class="stream-main">
-                    <span class="badge {badge_cls}">{esc(badge_label)}</span>
-                    <span class="stream-title">{esc(c['title'])}</span>
+                  <div class="stream-top">
+                    <div class="stream-main">
+                      <span class="badge {badge_cls}">{esc(badge_label)}</span>
+                      <span class="stream-title">{esc(c['title'])}</span>
+                    </div>
+                    <div class="stream-meta mono">{esc(c['age'])} · {esc(c['updated_local'])}</div>
                   </div>
-                  <div class="stream-meta mono">{esc(c['age'])} · {esc(c['updated_local'])}</div>
+                  {next_html}
                 </div>"""
             )
         return "\n".join(out)
@@ -375,6 +605,39 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
             else esc(p["name"])
         )
 
+        # Thumbnails gallery strip (only when project has real plots/figures)
+        thumbs_html = ""
+        if p.get("thumbnails"):
+            fig_items = []
+            for th in p["thumbnails"]:
+                fig_items.append(
+                    f"""
+                    <figure class="thumb-card" data-src="{esc(th['src'])}" data-caption="{esc(p['name'] + ' — ' + th['caption'])}">
+                      <div class="thumb-frame">
+                        <img src="{esc(th['src'])}" alt="{esc(th['caption'])}" width="{th['width']}" height="{th['height']}" loading="lazy" decoding="async" />
+                      </div>
+                      <figcaption>
+                        <span class="thumb-cap">{esc(th['caption'])}</span>
+                        <span class="thumb-sz mono">{th['size_kb']} KB</span>
+                      </figcaption>
+                    </figure>"""
+                )
+            thumbs_html = f'<div class="thumb-strip">{"".join(fig_items)}</div>'
+
+        # Next steps block
+        next_html = ""
+        if p.get("next_steps"):
+            step_lis = "\n".join(
+                f'<li><span class="step-arrow" aria-hidden="true">→</span><span>{esc(s)}</span></li>'
+                for s in p["next_steps"]
+            )
+            next_html = f"""
+              <div class="next-box">
+                <div class="next-head">Next Steps</div>
+                <ul class="next-list">{step_lis}</ul>
+              </div>"""
+
+        # Collapsible file drawer
         files_html = ""
         if p["recent_files"]:
             li_items = "\n".join(
@@ -386,7 +649,7 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
                 if touched > len(p["recent_files"])
                 else ""
             )
-            open_attr = " open" if touched <= 8 else ""
+            open_attr = " open" if touched <= 5 else ""
             files_html = f"""
               <details class="file-drawer"{open_attr}>
                 <summary>Recently modified files ({touched})</summary>
@@ -405,6 +668,8 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
                 {badge_html}
               </div>
               <p class="card-desc">{esc(p['description'])}</p>
+              {thumbs_html}
+              {next_html}
               {files_html}
             </article>"""
         )
@@ -435,14 +700,15 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       --ink-secondary: #364152;
       --ink-muted: #5C6778;
       --accent: #1E4D8C;
-      --accent-soft: rgba(30, 77, 140, 0.09);
+      --accent-soft: rgba(30, 77, 140, 0.08);
+      --accent-border: rgba(30, 77, 140, 0.22);
       --accent-2: #C84B28;
       --ok: #157F5B;
       --ok-soft: rgba(21, 127, 91, 0.11);
       --warn: #B45309;
       --warn-soft: rgba(180, 83, 9, 0.11);
       --shadow-sm: 0 1px 2px rgba(22, 27, 34, 0.04);
-      --shadow-md: 0 6px 24px rgba(22, 27, 34, 0.06);
+      --shadow-md: 0 8px 28px rgba(22, 27, 34, 0.08);
     }}
     [data-theme="dark"] {{
       --bg: #0F131A;
@@ -454,14 +720,15 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       --ink-secondary: #C4CEDC;
       --ink-muted: #8E9CB2;
       --accent: #68A4F4;
-      --accent-soft: rgba(104, 164, 244, 0.13);
+      --accent-soft: rgba(104, 164, 244, 0.11);
+      --accent-border: rgba(104, 164, 244, 0.28);
       --accent-2: #F08056;
       --ok: #34D399;
       --ok-soft: rgba(52, 211, 153, 0.13);
       --warn: #FBBF24;
       --warn-soft: rgba(251, 191, 36, 0.13);
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.40);
     }}
 
     * {{ box-sizing: border-box; }}
@@ -478,7 +745,7 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
     a:hover {{ text-decoration: underline; }}
 
     .wrap {{
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 2.5rem 1.25rem 4rem;
     }}
@@ -511,7 +778,7 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
     .subtitle {{
       margin: 0;
       color: var(--ink-secondary);
-      max-width: 66ch;
+      max-width: 68ch;
       font-size: 0.96rem;
     }}
     .header-actions {{
@@ -536,7 +803,7 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
 
     .kpi-grid {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 0.9rem;
       margin-bottom: 2rem;
     }}
@@ -567,13 +834,14 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       margin-top: 0.25rem;
     }}
 
-    section {{ margin-bottom: 2.25rem; }}
+    section {{ margin-bottom: 2.35rem; }}
     .sec-head {{
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 1rem;
       margin-bottom: 0.85rem;
+      flex-wrap: wrap;
     }}
     h2 {{
       font-family: 'Newsreader', Georgia, serif;
@@ -594,15 +862,20 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       box-shadow: var(--shadow-sm);
     }}
     .stream-row {{
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }}
+    .stream-row:last-child {{ border-bottom: none; }}
+    .stream-top {{
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      padding: 0.85rem 1.1rem;
-      border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }}
-    .stream-row:last-child {{ border-bottom: none; }}
     .stream-main {{
       display: flex;
       align-items: center;
@@ -610,13 +883,23 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       min-width: 0;
     }}
     .stream-title {{
-      font-weight: 500;
+      font-weight: 600;
       font-size: 0.95rem;
     }}
     .stream-meta {{
       font-size: 0.78rem;
       color: var(--ink-muted);
       white-space: nowrap;
+    }}
+    .stream-next {{
+      font-size: 0.83rem;
+      color: var(--ink-secondary);
+      padding-left: 0.1rem;
+    }}
+    .next-label {{
+      font-weight: 600;
+      color: var(--accent);
+      margin-right: 0.2rem;
     }}
 
     .badge {{
@@ -637,24 +920,24 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
     .project-grid {{
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.15rem;
     }}
     .project-card {{
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.3rem 1.5rem;
+      padding: 1.35rem 1.55rem;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.8rem;
     }}
     .project-card.is-hot {{
       border-left: 4px solid var(--accent);
     }}
     .project-card.is-cool {{
-      opacity: 0.78;
+      opacity: 0.82;
       border-left: 4px solid var(--border-strong);
     }}
     .card-top {{
@@ -684,21 +967,113 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
     }}
     .card-title {{
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.16rem;
       font-weight: 600;
       line-height: 1.3;
     }}
     .card-desc {{
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.91rem;
       color: var(--ink-secondary);
-      max-width: 82ch;
+      max-width: 88ch;
+    }}
+
+    /* Compact WebP Thumbnail Strip */
+    .thumb-strip {{
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.1rem;
+    }}
+    .thumb-card {{
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }}
+    .thumb-card:hover {{
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }}
+    .thumb-frame {{
+      aspect-ratio: 16 / 10;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }}
+    .thumb-frame img {{
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }}
+    .thumb-card figcaption {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.76rem;
+      border-top: 1px solid var(--border);
+    }}
+    .thumb-cap {{
+      font-weight: 500;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }}
+    .thumb-sz {{
+      font-size: 0.69rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }}
+
+    /* Next Steps Block */
+    .next-box {{
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+    }}
+    .next-head {{
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }}
+    .next-list {{
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }}
+    .next-list li {{
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }}
+    .step-arrow {{
+      color: var(--accent-2);
+      font-weight: 700;
+      flex-shrink: 0;
     }}
 
     .file-drawer {{
-      margin-top: 0.35rem;
       border-top: 1px dashed var(--border);
-      padding-top: 0.65rem;
+      padding-top: 0.6rem;
       font-size: 0.84rem;
     }}
     .file-drawer summary {{
@@ -709,19 +1084,19 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
     }}
     .file-list {{
       list-style: none;
-      margin: 0.6rem 0 0;
+      margin: 0.55rem 0 0;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.22rem;
     }}
     .file-list li {{
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 1rem;
-      font-size: 0.8rem;
-      padding: 0.26rem 0.5rem;
+      font-size: 0.79rem;
+      padding: 0.25rem 0.5rem;
       border-radius: 6px;
     }}
     .file-list li:nth-child(odd) {{
@@ -734,7 +1109,7 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
     .file-age {{
       color: var(--ink-muted);
       flex-shrink: 0;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       white-space: nowrap;
     }}
     .more-note {{
@@ -761,6 +1136,51 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       border-color: var(--accent);
       color: var(--accent);
       text-decoration: none;
+    }}
+
+    /* Lightbox Modal */
+    .lightbox {{
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 22, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 999;
+      backdrop-filter: blur(4px);
+    }}
+    .lightbox.open {{ display: flex; }}
+    .lightbox-inner {{
+      max-width: 960px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }}
+    .lightbox-bar {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }}
+    .lightbox-img-wrap {{
+      background: #FFFFFF;
+      display: flex;
+      justify-content: center;
+      max-height: 78vh;
+      overflow: auto;
+      padding: 0.75rem;
+    }}
+    .lightbox-img-wrap img {{
+      max-width: 100%;
+      height: auto;
+      display: block;
     }}
 
     footer {{
@@ -809,9 +1229,9 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
         <div class="kpi-sub">Allowlisted engineering &amp; research repos</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Files Updated (24h)</div>
+        <div class="kpi-label">Files &amp; Figures</div>
         <div class="kpi-val">{stats['total_files_touched']}</div>
-        <div class="kpi-sub">Across allowlisted workspaces</div>
+        <div class="kpi-sub">{stats['total_thumbnails']} WebP thumbnails ({stats['total_media_kb']} KB total)</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Last Refreshed</div>
@@ -823,7 +1243,7 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
     <section>
       <div class="sec-head">
         <h2>Agent Streams</h2>
-        <span class="sec-note">Allowlisted topics only · prompts &amp; private threads excluded</span>
+        <span class="sec-note">Allowlisted topics &amp; next steps · prompts &amp; private threads excluded</span>
       </div>
       <div class="streams-box">
         {all_streams_html}
@@ -833,7 +1253,7 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
     <section>
       <div class="sec-head">
         <h2>Project Activity (Last {meta['lookback_hours']}h)</h2>
-        <span class="sec-note">Sorted by most recent workspace activity</span>
+        <span class="sec-note">Click any plot thumbnail to zoom · sorted by most recent workspace activity</span>
       </div>
       <div class="project-grid">
         {"".join(project_cards)}
@@ -856,6 +1276,18 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
     </footer>
   </div>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Plot preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lbCaption"></span>
+        <button class="btn" id="lbClose" type="button">Close (Esc)</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
   <script>
     (function() {{
       const root = document.documentElement;
@@ -873,6 +1305,23 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
         localStorage.setItem('digest-theme', next);
         apply(next);
       }});
+
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCap = document.getElementById('lbCaption');
+      const lbClose = document.getElementById('lbClose');
+      document.querySelectorAll('.thumb-card').forEach(function(card) {{
+        card.addEventListener('click', function() {{
+          lbImg.src = card.getAttribute('data-src');
+          lbImg.alt = card.getAttribute('data-caption') || '';
+          lbCap.textContent = card.getAttribute('data-caption') || '';
+          lb.classList.add('open');
+        }});
+      }});
+      function closeLb() {{ lb.classList.remove('open'); }}
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', function(e) {{ if (e.target === lb) closeLb(); }});
+      document.addEventListener('keydown', function(e) {{ if (e.key === 'Escape') closeLb(); }});
     }})();
   </script>
 </body>
@@ -909,6 +1358,7 @@ def main() -> int:
         raw_convs=raw_convs,
         allow_kw=cfg.get("conversation_allowlist_keywords", []),
         deny_kw=cfg.get("conversation_denylist_keywords", []),
+        stream_rules=cfg.get("stream_next_steps", []),
         now_utc=now_utc,
         lookback_hours=lookback_hours,
         tz=tz,
@@ -916,14 +1366,19 @@ def main() -> int:
 
     projects = scan_projects(
         workspace=Path(args.workspace),
+        out_dir=out_dir,
         projects_cfg=cfg.get("projects", []),
         exclude_dirs=set(cfg.get("exclude_dir_names", [])),
         exclude_exts=set(cfg.get("exclude_extensions", [])),
+        max_thumbs=int(cfg.get("max_thumbnails_per_project", 3)),
+        max_width=int(cfg.get("thumbnail_max_width", 640)),
+        webp_quality=int(cfg.get("thumbnail_webp_quality", 82)),
         now_utc=now_utc,
         lookback_hours=lookback_hours,
         tz=tz,
     )
 
+    all_thumbs = [t for p in projects for t in p.get("thumbnails", [])]
     stats = {
         "active_streams": len(convs["active"]),
         "quiet_streams": len(convs["quiet"]),
@@ -931,6 +1386,8 @@ def main() -> int:
         "projects_total": len(projects),
         "projects_touched": sum(1 for p in projects if p["files_touched_24h"] > 0),
         "total_files_touched": sum(p["files_touched_24h"] for p in projects),
+        "total_thumbnails": len(all_thumbs),
+        "total_media_kb": sum(t["size_kb"] for t in all_thumbs),
     }
 
     payload = {
@@ -956,7 +1413,6 @@ def main() -> int:
     today_slug = payload["meta"]["date_slug"]
     (history_dir / f"{today_slug}.md").write_text(md_text, encoding="utf-8")
 
-    # Maintain rolling 60-day archive index
     history_files = sorted(
         (p.stem for p in history_dir.glob("*.md")), reverse=True
     )
@@ -982,7 +1438,8 @@ def main() -> int:
         f"Generated digest: {stats['active_streams']} active, "
         f"{stats['quiet_streams']} quiet, {stats['idle_recent']} idle | "
         f"{stats['projects_touched']}/{stats['projects_total']} projects "
-        f"({stats['total_files_touched']} files)"
+        f"({stats['total_files_touched']} files) | "
+        f"{stats['total_thumbnails']} thumbnails ({stats['total_media_kb']} KB)"
     )
     return 0
 
