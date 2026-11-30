@@ -1,0 +1,128 @@
+{
+  "site_title": "Engineering Agent Digest",
+  "site_subtitle": "Automated daily snapshot of active engineering, hardware DSP, radar ML, and research agent streams.",
+  "timezone_label": "PST (UTC-8)",
+  "timezone_offset_hours": -8,
+  "lookback_hours": 24,
+  "projects": [
+    {
+      "path": "zub1cg-dsp-lab",
+      "name": "ZUBoard 1CG FPGA DSP & Control Lab",
+      "category": "Hardware & FPGA",
+      "repo_url": "https://github.com/gheorgheorghe/zub1cg-dsp-lab",
+      "description": "Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEMS gyro HIL, and radar DSP studies."
+    },
+    {
+      "path": "tracking_harness",
+      "name": "Radar Detection & Neural Tracking Harness",
+      "category": "Radar & ML",
+      "repo_url": "",
+      "description": "2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports."
+    },
+    {
+      "path": "gpu-dsp-ml-lab",
+      "name": "GPU DSP & ML Radar Lab",
+      "category": "Radar & ML",
+      "repo_url": "",
+      "description": "KalmanNet radar tracking and multi-CPI 3D-CNN Track-Before-Detect benchmarks."
+    },
+    {
+      "path": "vibes",
+      "name": "Ku-Band Phased-Array Radar Simulator",
+      "category": "Radar & RF",
+      "repo_url": "",
+      "description": "80x80 phased-array link budget, LFM baseband I/Q echo generator, and Range-Doppler Map processor."
+    },
+    {
+      "path": "olivier-schreiber-archive",
+      "name": "Aerospace & Vortex-Particle Archive",
+      "category": "Aerospace & Sim",
+      "repo_url": "",
+      "description": "Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator."
+    },
+    {
+      "path": "schreiber_1990_vpm",
+      "name": "3D Lagrangian Vortex-Particle Solver",
+      "category": "Aerospace & Sim",
+      "repo_url": "",
+      "description": "Python recreation of the 1990 3D rotor-airframe vortex-particle wake solver and report."
+    },
+    {
+      "path": "gravity_papers",
+      "name": "Quantum Gravity Symbolic Audit",
+      "category": "Physics & Research",
+      "repo_url": "",
+      "description": "Symbolic and high-precision numerical verification scripts for theoretical gravity manuscripts."
+    },
+    {
+      "path": "report-theme",
+      "name": "Scientific Editorial Report Theme",
+      "category": "Tooling",
+      "repo_url": "",
+      "description": "Standardized light/dark editorial palettes and typography templates for engineering reports."
+    },
+    {
+      "path": "agy_statusline.py",
+      "name": "Antigravity CLI Status Bar",
+      "category": "Tooling",
+      "repo_url": "",
+      "description": "Custom 2-line terminal statusline reporting session cost, CPU/RAM/disk, context window, and quota."
+    }
+  ],
+  "conversation_allowlist_keywords": [
+    "fpga",
+    "zub1cg",
+    "zuboard",
+    "radar",
+    "phased array",
+    "tracking",
+    "status bar",
+    "color scheme",
+    "vortex",
+    "vpm",
+    "phd thesis",
+    "quantum gravity",
+    "deep task",
+    "deeper task",
+    "prompt skill"
+  ],
+  "conversation_denylist_keywords": [
+    "email",
+    "resume",
+    "interview",
+    "gmail",
+    "family",
+    "personal",
+    "private",
+    "secret",
+    "password",
+    "token",
+    "linkedin",
+    "bio",
+    "letter",
+    "disclosure",
+    "handoff",
+    "telegram",
+    "manager",
+    "vp"
+  ],
+  "exclude_dir_names": [
+    ".git",
+    ".venv",
+    "venv",
+    "node_modules",
+    "__pycache__",
+    ".pytest_cache",
+    ".mypy_cache",
+    "dist",
+    "build",
+    "handoff"
+  ],
+  "exclude_extensions": [
+    ".pyc",
+    ".pyo",
+    ".o",
+    ".so",
+    ".log"
+  ]
+}
