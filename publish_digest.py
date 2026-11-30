@@ -398,10 +398,12 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
             f"""
             <article class="{card_cls}">
               <div class="card-top">
-                <span class="cat-pill">{esc(p['category'])}</span>
+                <div class="card-heading">
+                  <h3 class="card-title">{name_html}</h3>
+                  <span class="cat-pill">{esc(p['category'])}</span>
+                </div>
                 {badge_html}
               </div>
-              <h3 class="card-title">{name_html}</h3>
               <p class="card-desc">{esc(p['description'])}</p>
               {files_html}
             </article>"""
@@ -633,32 +635,41 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
     .badge-muted {{ background: var(--surface-alt); color: var(--ink-muted); }}
 
     .project-grid {{
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      display: flex;
+      flex-direction: column;
       gap: 1rem;
     }}
     .project-card {{
+      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.1rem 1.15rem;
+      padding: 1.3rem 1.5rem;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.65rem;
     }}
     .project-card.is-hot {{
-      border-top: 3px solid var(--accent);
+      border-left: 4px solid var(--accent);
     }}
     .project-card.is-cool {{
       opacity: 0.78;
+      border-left: 4px solid var(--border-strong);
     }}
     .card-top {{
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
+    }}
+    .card-heading {{
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      min-width: 0;
     }}
     .cat-pill {{
       font-size: 0.72rem;
@@ -667,26 +678,28 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       letter-spacing: 0.05em;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 0.15rem 0.5rem;
+      padding: 0.16rem 0.55rem;
       border-radius: 6px;
+      white-space: nowrap;
     }}
     .card-title {{
-      margin: 0.15rem 0 0;
-      font-size: 1.05rem;
+      margin: 0;
+      font-size: 1.12rem;
       font-weight: 600;
       line-height: 1.3;
     }}
     .card-desc {{
       margin: 0;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       color: var(--ink-secondary);
+      max-width: 82ch;
     }}
 
     .file-drawer {{
-      margin-top: 0.4rem;
+      margin-top: 0.35rem;
       border-top: 1px dashed var(--border);
-      padding-top: 0.55rem;
-      font-size: 0.82rem;
+      padding-top: 0.65rem;
+      font-size: 0.84rem;
     }}
     .file-drawer summary {{
       cursor: pointer;
@@ -696,29 +709,33 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
     }}
     .file-list {{
       list-style: none;
-      margin: 0.5rem 0 0;
+      margin: 0.6rem 0 0;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
+      gap: 0.25rem;
     }}
     .file-list li {{
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 0.5rem;
-      font-size: 0.75rem;
+      gap: 1rem;
+      font-size: 0.8rem;
+      padding: 0.26rem 0.5rem;
+      border-radius: 6px;
+    }}
+    .file-list li:nth-child(odd) {{
+      background: var(--surface-alt);
     }}
     .file-path {{
       color: var(--ink);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
     }}
     .file-age {{
       color: var(--ink-muted);
       flex-shrink: 0;
-      font-size: 0.71rem;
+      font-size: 0.74rem;
+      white-space: nowrap;
     }}
     .more-note {{
       margin-top: 0.4rem;

@@ -219,32 +219,41 @@
     .badge-muted { background: var(--surface-alt); color: var(--ink-muted); }
 
     .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      display: flex;
+      flex-direction: column;
       gap: 1rem;
     }
     .project-card {
+      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.1rem 1.15rem;
+      padding: 1.3rem 1.5rem;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.65rem;
     }
     .project-card.is-hot {
-      border-top: 3px solid var(--accent);
+      border-left: 4px solid var(--accent);
     }
     .project-card.is-cool {
       opacity: 0.78;
+      border-left: 4px solid var(--border-strong);
     }
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
+    }
+    .card-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      min-width: 0;
     }
     .cat-pill {
       font-size: 0.72rem;
@@ -253,26 +262,28 @@
       letter-spacing: 0.05em;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 0.15rem 0.5rem;
+      padding: 0.16rem 0.55rem;
       border-radius: 6px;
+      white-space: nowrap;
     }
     .card-title {
-      margin: 0.15rem 0 0;
-      font-size: 1.05rem;
+      margin: 0;
+      font-size: 1.12rem;
       font-weight: 600;
       line-height: 1.3;
     }
     .card-desc {
       margin: 0;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       color: var(--ink-secondary);
+      max-width: 82ch;
     }
 
     .file-drawer {
-      margin-top: 0.4rem;
+      margin-top: 0.35rem;
       border-top: 1px dashed var(--border);
-      padding-top: 0.55rem;
-      font-size: 0.82rem;
+      padding-top: 0.65rem;
+      font-size: 0.84rem;
     }
     .file-drawer summary {
       cursor: pointer;
@@ -282,29 +293,33 @@
     }
     .file-list {
       list-style: none;
-      margin: 0.5rem 0 0;
+      margin: 0.6rem 0 0;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
+      gap: 0.25rem;
     }
     .file-list li {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 0.5rem;
-      font-size: 0.75rem;
+      gap: 1rem;
+      font-size: 0.8rem;
+      padding: 0.26rem 0.5rem;
+      border-radius: 6px;
+    }
+    .file-list li:nth-child(odd) {
+      background: var(--surface-alt);
     }
     .file-path {
       color: var(--ink);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
     }
     .file-age {
       color: var(--ink-muted);
       flex-shrink: 0;
-      font-size: 0.71rem;
+      font-size: 0.74rem;
+      white-space: nowrap;
     }
     .more-note {
       margin-top: 0.4rem;
@@ -369,8 +384,8 @@
     <div class="kpi-grid">
       <div class="kpi">
         <div class="kpi-label">Active Agent Streams</div>
-        <div class="kpi-val">1</div>
-        <div class="kpi-sub">2 quiet · 6 finished (24h)</div>
+        <div class="kpi-val">2</div>
+        <div class="kpi-sub">1 quiet · 8 finished (24h)</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Projects Touched (24h)</div>
@@ -379,12 +394,12 @@
       </div>
       <div class="kpi">
         <div class="kpi-label">Files Updated (24h)</div>
-        <div class="kpi-val">166</div>
+        <div class="kpi-val">196</div>
         <div class="kpi-sub">Across allowlisted workspaces</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Last Refreshed</div>
-        <div class="kpi-val" style="font-size:1.3rem;padding-top:0.2rem;">Nov 30, 02:05 AM</div>
+        <div class="kpi-val" style="font-size:1.3rem;padding-top:0.2rem;">Nov 30, 02:51 AM</div>
         <div class="kpi-sub mono">PST (UTC-8) · Daily 9:00 AM</div>
       </div>
     </div>
@@ -399,31 +414,47 @@
                 <div class="stream-row">
                   <div class="stream-main">
                     <span class="badge badge-ok">ACTIVE</span>
-                    <span class="stream-title">FPGA Projects Progress Review</span>
+                    <span class="stream-title">Synthetic Radar Tracking Algorithm</span>
                   </div>
-                  <div class="stream-meta mono">just now · 2026-11-30 02:05</div>
-                </div>
-                <div class="stream-row">
-                  <div class="stream-main">
-                    <span class="badge badge-warn">QUIET</span>
-                    <span class="stream-title">Add Custom Status Bar</span>
-                  </div>
-                  <div class="stream-meta mono">15m ago · 2026-11-30 01:50</div>
+                  <div class="stream-meta mono">just now · 2026-11-30 02:50</div>
                 </div>
 
+                <div class="stream-row">
+                  <div class="stream-main">
+                    <span class="badge badge-ok">ACTIVE</span>
+                    <span class="stream-title">Add Custom Status Bar</span>
+                  </div>
+                  <div class="stream-meta mono">7m ago · 2026-11-30 02:44</div>
+                </div>
                 <div class="stream-row">
                   <div class="stream-main">
                     <span class="badge badge-warn">QUIET</span>
                     <span class="stream-title">Olivier Schreiber PhD Thesis Analysis</span>
                   </div>
-                  <div class="stream-meta mono">15m ago · 2026-11-30 01:50</div>
+                  <div class="stream-meta mono">1h 1m ago · 2026-11-30 01:50</div>
                 </div>
                 <div class="stream-row">
                   <div class="stream-main">
                     <span class="badge badge-muted">IDLE</span>
-                    <span class="stream-title">Synthetic Radar Tracking Algorithm</span>
+                    <span class="stream-title">Stage 1 Completion Tracking</span>
                   </div>
-                  <div class="stream-meta mono">just now · 2026-11-30 02:05</div>
+                  <div class="stream-meta mono">17m ago · 2026-11-30 02:34</div>
+                </div>
+
+                <div class="stream-row">
+                  <div class="stream-main">
+                    <span class="badge badge-muted">IDLE</span>
+                    <span class="stream-title">FPGA Simulations Status Check</span>
+                  </div>
+                  <div class="stream-meta mono">18m ago · 2026-11-30 02:32</div>
+                </div>
+
+                <div class="stream-row">
+                  <div class="stream-main">
+                    <span class="badge badge-muted">IDLE</span>
+                    <span class="stream-title">FPGA Projects Progress Review</span>
+                  </div>
+                  <div class="stream-meta mono">32m ago · 2026-11-30 02:19</div>
                 </div>
 
                 <div class="stream-row">
@@ -431,7 +462,7 @@
                     <span class="badge badge-muted">IDLE</span>
                     <span class="stream-title">FPGA Simulation and Build Guides</span>
                   </div>
-                  <div class="stream-meta mono">1m ago · 2026-11-30 02:03</div>
+                  <div class="stream-meta mono">47m ago · 2026-11-30 02:03</div>
                 </div>
 
                 <div class="stream-row">
@@ -439,7 +470,7 @@
                     <span class="badge badge-muted">IDLE</span>
                     <span class="stream-title">Deep Task Prompt Skill Maker</span>
                   </div>
-                  <div class="stream-meta mono">20m ago · 2026-11-30 01:45</div>
+                  <div class="stream-meta mono">1h 6m ago · 2026-11-30 01:45</div>
                 </div>
 
                 <div class="stream-row">
@@ -447,7 +478,7 @@
                     <span class="badge badge-muted">IDLE</span>
                     <span class="stream-title">Deeper Task Prompt Redesign</span>
                   </div>
-                  <div class="stream-meta mono">22m ago · 2026-11-30 01:43</div>
+                  <div class="stream-meta mono">1h 8m ago · 2026-11-30 01:43</div>
                 </div>
 
                 <div class="stream-row">
@@ -455,7 +486,7 @@
                     <span class="badge badge-muted">IDLE</span>
                     <span class="stream-title">Standard Color Scheme and Format</span>
                   </div>
-                  <div class="stream-meta mono">46m ago · 2026-11-30 01:18</div>
+                  <div class="stream-meta mono">1h 32m ago · 2026-11-30 01:18</div>
                 </div>
 
                 <div class="stream-row">
@@ -463,7 +494,7 @@
                     <span class="badge badge-muted">IDLE</span>
                     <span class="stream-title">Barry Hunt Quantum Gravity Paper</span>
                   </div>
-                  <div class="stream-meta mono">1h 29m ago · 2026-11-30 00:36</div>
+                  <div class="stream-meta mono">2h 14m ago · 2026-11-30 00:36</div>
                 </div>
       </div>
     </section>
@@ -477,195 +508,218 @@
         
             <article class="project-card is-hot">
               <div class="card-top">
-                <span class="cat-pill">Hardware &amp; FPGA</span>
-                <span class="badge badge-ok">63 files · just now</span>
+                <div class="card-heading">
+                  <h3 class="card-title">GPU DSP &amp; ML Radar Lab</h3>
+                  <span class="cat-pill">Radar &amp; ML</span>
+                </div>
+                <span class="badge badge-ok">10 files · just now</span>
               </div>
-              <h3 class="card-title"><a href="https://github.com/gheorgheorghe/zub1cg-dsp-lab" target="_blank" rel="noopener noreferrer">ZUBoard 1CG FPGA DSP &amp; Control Lab ↗</a></h3>
+              <p class="card-desc">KalmanNet radar tracking and multi-CPI 3D-CNN Track-Before-Detect benchmarks.</p>
+              
+              <details class="file-drawer">
+                <summary>Recently modified files (10)</summary>
+                <ul class="file-list"><li><span class="mono file-path">gpu-dsp-ml-lab/02_radar_rdm_tbd_3dcnn.py</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/02_rdm_tbd.pt</span><span class="mono file-age">19m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/test_gpu_lab.py</span><span class="mono file-age">43m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/build_gpu_lab_report.py</span><span class="mono file-age">44m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/04_ai_imu_adaptive_eskf.py</span><span class="mono file-age">45m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/01_kalmannet.json</span><span class="mono file-age">52m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/01_kalmannet.png</span><span class="mono file-age">52m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/01_kalmannet.pt</span><span class="mono file-age">52m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/01_kalmannet_radar_tracker.py</span><span class="mono file-age">54m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/03_gyro_thermal_hysteresis_tcn.py</span><span class="mono file-age">58m ago</span></li></ul>
+                
+              </details>
+            </article>
+            <article class="project-card is-hot">
+              <div class="card-top">
+                <div class="card-heading">
+                  <h3 class="card-title">Radar Detection &amp; Neural Tracking Harness</h3>
+                  <span class="cat-pill">Radar &amp; ML</span>
+                </div>
+                <span class="badge badge-ok">27 files · just now</span>
+              </div>
+              <p class="card-desc">2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.</p>
+              
+              <details class="file-drawer">
+                <summary>Recently modified files (27)</summary>
+                <ul class="file-list"><li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/test_c_inference</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/zu1cg_resource_budget.json</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/test_c_inference.c</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/test_vectors.json</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/test_vectors.h</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/zu1cg_neural_tracker.c</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/zu1cg_neural_tracker.h</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">tracking_harness/test_zu1cg_export.py</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">tracking_harness/out/neural_vs_classical_showdown.html</span><span class="mono file-age">15m ago</span></li>
+<li><span class="mono file-path">tracking_harness/out/showdown_zu1cg_resources.png</span><span class="mono file-age">15m ago</span></li>
+<li><span class="mono file-path">tracking_harness/out/showdown_quantization_hist.png</span><span class="mono file-age">15m ago</span></li>
+<li><span class="mono file-path">tracking_harness/out/showdown_crossing_multitarget.png</span><span class="mono file-age">15m ago</span></li>
+<li><span class="mono file-path">tracking_harness/out/showdown_trajectories.png</span><span class="mono file-age">15m ago</span></li>
+<li><span class="mono file-path">tracking_harness/out/showdown_scenarios_rmse_nees.png</span><span class="mono file-age">15m ago</span></li>
+<li><span class="mono file-path">tracking_harness/out/neural_vs_classical_showdown.json</span><span class="mono file-age">15m ago</span></li>
+<li><span class="mono file-path">tracking_harness/neural/showdown.py</span><span class="mono file-age">22m ago</span></li>
+<li><span class="mono file-path">tracking_harness/neural/__init__.py</span><span class="mono file-age">1h ago</span></li>
+<li><span class="mono file-path">tracking_harness/neural/export_zu1cg_hls.py</span><span class="mono file-age">1h ago</span></li>
+<li><span class="mono file-path">tracking_harness/AGENTS.md</span><span class="mono file-age">1h 12m ago</span></li>
+<li><span class="mono file-path">tracking_harness/neural/rdm_tbd.py</span><span class="mono file-age">1h 13m ago</span></li></ul>
+                <div class="more-note">+ 7 additional files modified</div>
+              </details>
+            </article>
+            <article class="project-card is-hot">
+              <div class="card-top">
+                <div class="card-heading">
+                  <h3 class="card-title"><a href="https://github.com/gheorgheorghe/zub1cg-dsp-lab" target="_blank" rel="noopener noreferrer">ZUBoard 1CG FPGA DSP &amp; Control Lab ↗</a></h3>
+                  <span class="cat-pill">Hardware &amp; FPGA</span>
+                </div>
+                <span class="badge badge-ok">80 files · 7m ago</span>
+              </div>
               <p class="card-desc">Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEMS gyro HIL, and radar DSP studies.</p>
               
               <details class="file-drawer">
+                <summary>Recently modified files (80)</summary>
+                <ul class="file-list"><li><span class="mono file-path">zub1cg-dsp-lab/docs/STAGE1_HANDOFF.md</span><span class="mono file-age">7m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/studies/sign_flip_audit_data.json</span><span class="mono file-age">10m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/model/sim_sign_flip_audit.py</span><span class="mono file-age">10m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/stage1_axis/test_runner.None</span><span class="mono file-age">18m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/mems_closed_loop/test_runner.None</span><span class="mono file-age">18m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/AGENTS.md</span><span class="mono file-age">20m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/README.md</span><span class="mono file-age">20m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/studies/index.html</span><span class="mono file-age">20m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/mems_plant/test_runner.None</span><span class="mono file-age">21m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/pi_ctrl/test_pi_runner.None</span><span class="mono file-age">22m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/lockin/test_lockin_runner.None</span><span class="mono file-age">22m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/stage0_slot/test_runner.None</span><span class="mono file-age">22m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/nco/test_runner.None</span><span class="mono file-age">22m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/studies/r5f_autonomous_selfcal_gn.html</span><span class="mono file-age">22m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_imu_missions_data.json</span><span class="mono file-age">22m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/studies/thumbs/bug03_split_reg_tear.png</span><span class="mono file-age">22m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/model/make_study_thumbs.py</span><span class="mono file-age">22m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/studies/bugs/bug03_36bit_split_reg_tear.html</span><span class="mono file-age">25m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/studies/gyro_land_summary.html</span><span class="mono file-age">35m ago</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/studies/thumbs/hil_imu_benchmark.png</span><span class="mono file-age">40m ago</span></li></ul>
+                <div class="more-note">+ 60 additional files modified</div>
+              </details>
+            </article>
+            <article class="project-card is-hot">
+              <div class="card-top">
+                <div class="card-heading">
+                  <h3 class="card-title">Antigravity CLI Status Bar</h3>
+                  <span class="cat-pill">Tooling</span>
+                </div>
+                <span class="badge badge-ok">1 file · 10m ago</span>
+              </div>
+              <p class="card-desc">Custom 2-line terminal statusline reporting session cost, CPU/RAM/disk, context window, and quota.</p>
+              
+              <details class="file-drawer" open>
+                <summary>Recently modified files (1)</summary>
+                <ul class="file-list"><li><span class="mono file-path">agy_statusline.py</span><span class="mono file-age">10m ago</span></li></ul>
+                
+              </details>
+            </article>
+            <article class="project-card is-hot">
+              <div class="card-top">
+                <div class="card-heading">
+                  <h3 class="card-title">Quantum Gravity Symbolic Audit</h3>
+                  <span class="cat-pill">Physics &amp; Research</span>
+                </div>
+                <span class="badge badge-ok">63 files · 22m ago</span>
+              </div>
+              <p class="card-desc">Symbolic and high-precision numerical verification scripts for theoretical gravity manuscripts.</p>
+              
+              <details class="file-drawer">
                 <summary>Recently modified files (63)</summary>
-                <ul class="file-list"><li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_imu_missions_data.json</span><span class="mono file-age">just now</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/model/verify_hil_imu_missions.py</span><span class="mono file-age">just now</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_datasets/manifest.json</span><span class="mono file-age">1m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_datasets/st_quiet_stage1_v4_selfcal.csv</span><span class="mono file-age">1m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_datasets/st_quiet_tactical_uncal_130.csv</span><span class="mono file-age">1m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_datasets/st_quiet_consumer_mems.csv</span><span class="mono file-age">1m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_datasets/st_quiet_truth.npz</span><span class="mono file-age">1m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_datasets/st_vib_stage1_v4_selfcal.csv</span><span class="mono file-age">1m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_datasets/st_vib_tactical_uncal_130.csv</span><span class="mono file-age">1m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_datasets/st_vib_consumer_mems.csv</span><span class="mono file-age">2m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_datasets/st_vib_truth.npz</span><span class="mono file-age">2m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_datasets/walk_stage1_v4_selfcal.csv</span><span class="mono file-age">2m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_datasets/walk_tactical_uncal_130.csv</span><span class="mono file-age">2m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_datasets/walk_consumer_mems.csv</span><span class="mono file-age">3m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/fpga_build_from_scratch_guide.html</span><span class="mono file-age">4m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_datasets/walk_truth.npz</span><span class="mono file-age">4m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/host/generate_hil_imu_csvs.py</span><span class="mono file-age">5m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/model/test_r5f_selfcal_gn.py</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/thumbs/bug01_ddr.png</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/thumbs/bug02_rgmii.png</span><span class="mono file-age">8m ago</span></li></ul>
+                <ul class="file-list"><li><span class="mono file-path">gravity_papers/derivation_audit_explorer.html</span><span class="mono file-age">22m ago</span></li>
+<li><span class="mono file-path">gravity_papers/audit_results.json</span><span class="mono file-age">22m ago</span></li>
+<li><span class="mono file-path">gravity_papers/audit_derivations_symbolic.py</span><span class="mono file-age">22m ago</span></li>
+<li><span class="mono file-path">gravity_papers/AGENTS.md</span><span class="mono file-age">1h 33m ago</span></li>
+<li><span class="mono file-path">gravity_papers/test_vindication_and_qg.py</span><span class="mono file-age">2h 17m ago</span></li>
+<li><span class="mono file-path">gravity_papers/verify_hunts_theorem.py</span><span class="mono file-age">2h 56m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/arc_to_flat_part4.txt</span><span class="mono file-age">5h 16m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/arc_to_flat_part2.txt</span><span class="mono file-age">5h 16m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLI11.txt</span><span class="mono file-age">5h 16m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN10.txt</span><span class="mono file-age">5h 16m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN9.txt</span><span class="mono file-age">5h 16m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN8.txt</span><span class="mono file-age">5h 16m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN7.txt</span><span class="mono file-age">5h 16m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN6.txt</span><span class="mono file-age">5h 16m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN5.txt</span><span class="mono file-age">5h 16m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN4.txt</span><span class="mono file-age">5h 16m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN3.txt</span><span class="mono file-age">5h 16m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN2.txt</span><span class="mono file-age">5h 16m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/SPHR5OF5.txt</span><span class="mono file-age">5h 16m ago</span></li>
+<li><span class="mono file-path">gravity_papers/extracted_txt/steve/SPHR4OF5.txt</span><span class="mono file-age">5h 16m ago</span></li></ul>
                 <div class="more-note">+ 43 additional files modified</div>
               </details>
             </article>
             <article class="project-card is-hot">
               <div class="card-top">
-                <span class="cat-pill">Radar &amp; ML</span>
-                <span class="badge badge-ok">6 files · 6m ago</span>
+                <div class="card-heading">
+                  <h3 class="card-title">Aerospace &amp; Vortex-Particle Archive</h3>
+                  <span class="cat-pill">Aerospace &amp; Sim</span>
+                </div>
+                <span class="badge badge-ok">13 files · 54m ago</span>
               </div>
-              <h3 class="card-title">GPU DSP &amp; ML Radar Lab</h3>
-              <p class="card-desc">KalmanNet radar tracking and multi-CPI 3D-CNN Track-Before-Detect benchmarks.</p>
-              
-              <details class="file-drawer" open>
-                <summary>Recently modified files (6)</summary>
-                <ul class="file-list"><li><span class="mono file-path">gpu-dsp-ml-lab/out/01_kalmannet.json</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/01_kalmannet.png</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/01_kalmannet.pt</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/01_kalmannet_radar_tracker.py</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/03_gyro_thermal_hysteresis_tcn.py</span><span class="mono file-age">12m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/02_radar_rdm_tbd_3dcnn.py</span><span class="mono file-age">14m ago</span></li></ul>
-                
-              </details>
-            </article>
-            <article class="project-card is-hot">
-              <div class="card-top">
-                <span class="cat-pill">Physics &amp; Research</span>
-                <span class="badge badge-ok">62 files · 8m ago</span>
-              </div>
-              <h3 class="card-title">Quantum Gravity Symbolic Audit</h3>
-              <p class="card-desc">Symbolic and high-precision numerical verification scripts for theoretical gravity manuscripts.</p>
-              
-              <details class="file-drawer">
-                <summary>Recently modified files (62)</summary>
-                <ul class="file-list"><li><span class="mono file-path">gravity_papers/audit_results.json</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">gravity_papers/audit_derivations_symbolic.py</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">gravity_papers/AGENTS.md</span><span class="mono file-age">47m ago</span></li>
-<li><span class="mono file-path">gravity_papers/test_vindication_and_qg.py</span><span class="mono file-age">1h 31m ago</span></li>
-<li><span class="mono file-path">gravity_papers/verify_hunts_theorem.py</span><span class="mono file-age">2h 10m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/arc_to_flat_part4.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/arc_to_flat_part2.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLI11.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN10.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN9.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN8.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN7.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN6.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN5.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN4.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN3.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/INVLIN2.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/SPHR5OF5.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/SPHR4OF5.txt</span><span class="mono file-age">4h 30m ago</span></li>
-<li><span class="mono file-path">gravity_papers/extracted_txt/steve/SPHR3OF5.txt</span><span class="mono file-age">4h 30m ago</span></li></ul>
-                <div class="more-note">+ 42 additional files modified</div>
-              </details>
-            </article>
-            <article class="project-card is-hot">
-              <div class="card-top">
-                <span class="cat-pill">Aerospace &amp; Sim</span>
-                <span class="badge badge-ok">13 files · 8m ago</span>
-              </div>
-              <h3 class="card-title">Aerospace &amp; Vortex-Particle Archive</h3>
               <p class="card-desc">Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator.</p>
               
               <details class="file-drawer">
                 <summary>Recently modified files (13)</summary>
-                <ul class="file-list"><li><span class="mono file-path">olivier-schreiber-archive/vpm-physics.js</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/verify_vpm_physics.js</span><span class="mono file-age">13m ago</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/README.md</span><span class="mono file-age">14m ago</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/app.js</span><span class="mono file-age">14m ago</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/data.js</span><span class="mono file-age">14m ago</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/styles.css</span><span class="mono file-age">14m ago</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/index.html</span><span class="mono file-age">15m ago</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/vpm-sim.js</span><span class="mono file-age">16m ago</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/vpm-3d-lab.html</span><span class="mono file-age">23m ago</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/vpm-3d-webgl.js</span><span class="mono file-age">25m ago</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/assets/rotor_wake_animation.gif</span><span class="mono file-age">1h 56m ago</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/assets/fig2_physics_deep_dive.png</span><span class="mono file-age">1h 56m ago</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/assets/fig1_3d_wake_views.png</span><span class="mono file-age">1h 56m ago</span></li></ul>
+                <ul class="file-list"><li><span class="mono file-path">olivier-schreiber-archive/vpm-physics.js</span><span class="mono file-age">54m ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/verify_vpm_physics.js</span><span class="mono file-age">59m ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/README.md</span><span class="mono file-age">1h ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/app.js</span><span class="mono file-age">1h ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/data.js</span><span class="mono file-age">1h ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/styles.css</span><span class="mono file-age">1h ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/index.html</span><span class="mono file-age">1h ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/vpm-sim.js</span><span class="mono file-age">1h 2m ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/vpm-3d-lab.html</span><span class="mono file-age">1h 9m ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/vpm-3d-webgl.js</span><span class="mono file-age">1h 11m ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/assets/rotor_wake_animation.gif</span><span class="mono file-age">2h 41m ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/assets/fig2_physics_deep_dive.png</span><span class="mono file-age">2h 41m ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/assets/fig1_3d_wake_views.png</span><span class="mono file-age">2h 41m ago</span></li></ul>
                 
               </details>
             </article>
             <article class="project-card is-hot">
               <div class="card-top">
-                <span class="cat-pill">Radar &amp; ML</span>
-                <span class="badge badge-ok">19 files · 8m ago</span>
+                <div class="card-heading">
+                  <h3 class="card-title">Ku-Band Phased-Array Radar Simulator</h3>
+                  <span class="cat-pill">Radar &amp; RF</span>
+                </div>
+                <span class="badge badge-ok">1 file · 1h 12m ago</span>
               </div>
-              <h3 class="card-title">Radar Detection &amp; Neural Tracking Harness</h3>
-              <p class="card-desc">2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.</p>
-              
-              <details class="file-drawer">
-                <summary>Recently modified files (19)</summary>
-                <ul class="file-list"><li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/zu1cg_resource_budget.json</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/test_c_inference</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/test_c_inference.c</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/test_vectors.json</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/test_vectors.h</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/zu1cg_neural_tracker.c</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/zu1cg_neural_tracker.h</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">tracking_harness/neural/showdown.py</span><span class="mono file-age">8m ago</span></li>
-<li><span class="mono file-path">tracking_harness/neural/__init__.py</span><span class="mono file-age">14m ago</span></li>
-<li><span class="mono file-path">tracking_harness/neural/export_zu1cg_hls.py</span><span class="mono file-age">15m ago</span></li>
-<li><span class="mono file-path">tracking_harness/AGENTS.md</span><span class="mono file-age">26m ago</span></li>
-<li><span class="mono file-path">tracking_harness/neural/rdm_tbd.py</span><span class="mono file-age">27m ago</span></li>
-<li><span class="mono file-path">tracking_harness/test_neural.py</span><span class="mono file-age">29m ago</span></li>
-<li><span class="mono file-path">tracking_harness/out/neural_benchmark_report.html</span><span class="mono file-age">4h 42m ago</span></li>
-<li><span class="mono file-path">tracking_harness/out/rdm_tbd_vs_cfar.png</span><span class="mono file-age">4h 42m ago</span></li>
-<li><span class="mono file-path">tracking_harness/out/neural_snr_sweep.png</span><span class="mono file-age">4h 42m ago</span></li>
-<li><span class="mono file-path">tracking_harness/out/neural_vs_classical_scenarios.png</span><span class="mono file-age">4h 42m ago</span></li>
-<li><span class="mono file-path">tracking_harness/neural/benchmark_suite.py</span><span class="mono file-age">4h 42m ago</span></li>
-<li><span class="mono file-path">tracking_harness/neural/models.py</span><span class="mono file-age">4h 42m ago</span></li></ul>
-                
-              </details>
-            </article>
-            <article class="project-card is-hot">
-              <div class="card-top">
-                <span class="cat-pill">Tooling</span>
-                <span class="badge badge-ok">1 file · 15m ago</span>
-              </div>
-              <h3 class="card-title">Antigravity CLI Status Bar</h3>
-              <p class="card-desc">Custom 2-line terminal statusline reporting session cost, CPU/RAM/disk, context window, and quota.</p>
-              
-              <details class="file-drawer" open>
-                <summary>Recently modified files (1)</summary>
-                <ul class="file-list"><li><span class="mono file-path">agy_statusline.py</span><span class="mono file-age">15m ago</span></li></ul>
-                
-              </details>
-            </article>
-            <article class="project-card is-hot">
-              <div class="card-top">
-                <span class="cat-pill">Radar &amp; RF</span>
-                <span class="badge badge-ok">1 file · 26m ago</span>
-              </div>
-              <h3 class="card-title">Ku-Band Phased-Array Radar Simulator</h3>
               <p class="card-desc">80x80 phased-array link budget, LFM baseband I/Q echo generator, and Range-Doppler Map processor.</p>
               
               <details class="file-drawer" open>
                 <summary>Recently modified files (1)</summary>
-                <ul class="file-list"><li><span class="mono file-path">vibes/AGENTS.md</span><span class="mono file-age">26m ago</span></li></ul>
+                <ul class="file-list"><li><span class="mono file-path">vibes/AGENTS.md</span><span class="mono file-age">1h 12m ago</span></li></ul>
                 
               </details>
             </article>
             <article class="project-card is-hot">
               <div class="card-top">
-                <span class="cat-pill">Tooling</span>
-                <span class="badge badge-ok">1 file · 47m ago</span>
+                <div class="card-heading">
+                  <h3 class="card-title">Scientific Editorial Report Theme</h3>
+                  <span class="cat-pill">Tooling</span>
+                </div>
+                <span class="badge badge-ok">1 file · 1h 33m ago</span>
               </div>
-              <h3 class="card-title">Scientific Editorial Report Theme</h3>
               <p class="card-desc">Standardized light/dark editorial palettes and typography templates for engineering reports.</p>
               
               <details class="file-drawer" open>
                 <summary>Recently modified files (1)</summary>
-                <ul class="file-list"><li><span class="mono file-path">report-theme/studio.html</span><span class="mono file-age">47m ago</span></li></ul>
+                <ul class="file-list"><li><span class="mono file-path">report-theme/studio.html</span><span class="mono file-age">1h 33m ago</span></li></ul>
                 
               </details>
             </article>
             <article class="project-card is-cool">
               <div class="card-top">
-                <span class="cat-pill">Aerospace &amp; Sim</span>
+                <div class="card-heading">
+                  <h3 class="card-title">3D Lagrangian Vortex-Particle Solver</h3>
+                  <span class="cat-pill">Aerospace &amp; Sim</span>
+                </div>
                 <span class="badge badge-muted">Quiet (24h)</span>
               </div>
-              <h3 class="card-title">3D Lagrangian Vortex-Particle Solver</h3>
               <p class="card-desc">Python recreation of the 1990 3D rotor-airframe vortex-particle wake solver and report.</p>
               
             </article>
@@ -683,7 +737,7 @@
     </section>
 
     <footer>
-      <span>Generated 2026-11-30 02:05 PST (UTC-8)</span>
+      <span>Generated 2026-11-30 02:51 PST (UTC-8)</span>
       <span>Privacy-filtered via <code>public_allowlist.json</code></span>
     </footer>
   </div>
