@@ -1,9 +1,9 @@
 # Engineering Agent Digest
 
-- **Updated:** 2026-12-02 01:41 (PST (UTC-8))
+- **Updated:** 2026-12-02 08:00 (PST (UTC-8))
 - **Window:** Last 24 hours
-- **Active Streams:** 1 active, 0 quiet, 1 recently finished
-- **Workspace Output:** 7 projects touched (222 files updated · 12 plot thumbnails)
+- **Active Streams:** 0 active, 0 quiet, 7 recently finished
+- **Workspace Output:** 7 projects touched (6550 files updated · 12 plot thumbnails)
 
 > Public allowlisted view — personal conversations and private paths are excluded.
 
@@ -43,101 +43,27 @@
 
 ## Agent Streams
 
-### Actively Running
-- **Weather Radar DSP Day 2 Execution** — `ACTIVE` *(updated just now, 2026-12-02 01:41)*
-  - *Next step:* Monitor active run and review generated outputs once complete.
-
 ### Recently Finished / Idle (24h)
-- **Radar Startup Ideas And Projects** — `IDLE` *(updated 3m ago, 2026-12-02 01:38)*
+- **Radar Link Budget Interactive Artifact** — `IDLE` *(updated 2m ago, 2026-12-02 07:57)*
+  - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
+- **ZUBoard 1CG Gate 1 Next Steps** — `IDLE` *(updated 19m ago, 2026-12-02 07:41)*
+  - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
+- **Evaluating ZUBoard 1CG FPGA Performance** — `IDLE` *(updated 1h 21m ago, 2026-12-02 06:39)*
+  - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
+- **FPGA Code Audit And Speedups** — `IDLE` *(updated 2h 22m ago, 2026-12-02 05:38)*
+  - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
+- **Olivier Schreiber PhD Thesis Analysis** — `IDLE` *(updated 5h 3m ago, 2026-12-02 02:56)*
+  - *Next step:* Verify 3D WebGL VPM physics checks and preview the static archive locally before publishing.
+- **Weather Radar DSP Day 2 Execution** — `IDLE` *(updated 5h 46m ago, 2026-12-02 02:13)*
+  - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
+- **Radar Startup Ideas And Projects** — `IDLE` *(updated 5h 49m ago, 2026-12-02 02:10)*
   - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
 
 ## Allowlisted Project Activity (24h)
 
-### Radar Detection & Neural Tracking Harness — *Radar & ML*
-2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.  
-**Status:** 14 files updated · latest just now
-
-**Studies & Reports:**
-- [Neural vs. Classical Showdown (Plotly)](reports/tracking-harness/neural_vs_classical_showdown.html)
-- [Closed-Loop TBD Report](reports/tracking-harness/closed_loop_tbd_report.html)
-- [Neural Benchmark Report](reports/tracking-harness/neural_benchmark_report.html)
-- [Interactive Radar Explainer](reports/tracking-harness/explainer.html)
-
-**Next Steps:**
-- [ ] Synthesize exported zu1cg_neural_tracker.c in Vitis HLS and verify DSP48E2 / BRAM estimates against real Vivado reports.
-- [ ] Validate crossing multi-target track maintenance under low-SNR clutter masking.
-- [ ] Compare INT8 vs. FP16 quantization error on the compiled C inference test vectors.
-
-**Plots & Figures:**
-- [Showdown Scenarios RMSE NEES](media/tracking-harness/showdown-scenarios-rmse-nees.webp) *(59 KB WebP)*
-- [Showdown ZU1CG Resources](media/tracking-harness/showdown-zu1cg-resources.webp) *(35 KB WebP)*
-- [Showdown Trajectories](media/tracking-harness/showdown-trajectories.webp) *(97 KB WebP)*
-
-**Recent Files:**
-- `tracking_harness/neural/export_zu1cg_hls.py` *(just now)*
-- `tracking_harness/neural/train_trackers.py` *(just now)*
-- `tracking_harness/neural/__init__.py` *(2m ago)*
-- `tracking_harness/neural/models.py` *(2m ago)*
-- `tracking_harness/neural/synthetic_data.py` *(10m ago)*
-- `tracking_harness/rdm_sensor.py` *(11m ago)*
-- `tracking_harness/radar_model.py` *(11m ago)*
-- `tracking_harness/out/zu1cg_neural_tracker/test_c_inference` *(15m ago)*
-- `tracking_harness/out/explainer.html` *(33m ago)*
-- `tracking_harness/make_explainer.py` *(35m ago)*
-- _…and 4 more files_
-
-### GPU DSP & ML Radar Lab — *Radar & ML*
-3D Split-KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070 with ZU1CG INT8 C99/HLS exports.  
-**Status:** 48 files updated · latest just now
-
-**Studies & Reports:**
-- [Interactive 24-Chart Plotly Dashboard](reports/gpu-dsp-ml-lab/gpu_dsp_ml_dashboard.html)
-
-**Next Steps:**
-- [ ] Synthesize exported 3D Split-KalmanNet and Gyro TCN C99/HLS kernels in Vitis HLS for XCZU1CG latency confirmation.
-- [ ] Benchmark 3D-CNN Track-Before-Detect against multi-target crossing clutter tracks.
-- [ ] Couple real vibes baseband I/Q waveforms directly into the Lab 02 3D-CNN evaluation harness.
-
-**Plots & Figures:**
-- [Kalmannet](media/gpu-dsp-ml-lab/01-kalmannet.webp) *(119 KB WebP)*
-- [RDM TBD](media/gpu-dsp-ml-lab/02-rdm-tbd.webp) *(132 KB WebP)*
-- [Gyro TCN](media/gpu-dsp-ml-lab/03-gyro-tcn.webp) *(102 KB WebP)*
-
-**Recent Files:**
-- `gpu-dsp-ml-lab/out/02b_rdm_tbd_2p1d_distill.png` *(just now)*
-- `gpu-dsp-ml-lab/02b_distill_tbd_2p1d_zu1cg.py` *(just now)*
-- `gpu-dsp-ml-lab/test_gpu_lab.py` *(just now)*
-- `gpu-dsp-ml-lab/out/gpu_dsp_ml_dashboard.html` *(just now)*
-- `gpu-dsp-ml-lab/build_gpu_lab_report.py` *(just now)*
-- `gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/hls_pragmas_tbd_2p1d.tcl` *(2m ago)*
-- `gpu-dsp-ml-lab/out/lab02b_distill_results.json` *(3m ago)*
-- `gpu-dsp-ml-lab/out/lab02b_tbd_2p1d_student.pt` *(3m ago)*
-- `gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/test_zu1cg_tbd_2p1d` *(3m ago)*
-- `gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/zu1cg_resource_budget.json` *(3m ago)*
-- _…and 38 more files_
-
-### [Aerospace & Vortex-Particle Archive](https://github.com/gheorgheorghe/olivier-schreiber-archive) — *Aerospace & Sim*
-Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator (open the full studies below for crisp interactive figures and live 3D wake physics).  
-**Status:** 4 files updated · latest 2m ago
-
-**Studies & Reports:**
-- [Aerospace Engineering & Thesis Archive](reports/olivier-schreiber-archive/index.html)
-- [Interactive 3D WebGL Vortex-Particle Lab](reports/olivier-schreiber-archive/vpm-3d-lab.html)
-
-**Next Steps:**
-- [ ] Run verify_vpm_physics.js checks across rotor-airframe wake regimes and verify browser frame rates.
-- [ ] Spot-check mobile layout and chapter navigation in index.html and vpm-3d-lab.html.
-- [ ] Enable GitHub Pages on the dedicated olivier-schreiber-archive repository when editorial review is complete.
-
-**Recent Files:**
-- `olivier-schreiber-archive/verify_vpm_physics.js` *(2m ago)*
-- `olivier-schreiber-archive/vpm-3d-lab.html` *(2m ago)*
-- `olivier-schreiber-archive/vpm-3d-webgl.js` *(6m ago)*
-- `olivier-schreiber-archive/vpm-physics.js` *(10m ago)*
-
 ### [ZUBoard 1CG FPGA DSP & Control Lab](https://github.com/gheorgheorghe/zub1cg-dsp-lab) — *Hardware & FPGA*
 Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEMS gyro HIL, and radar DSP studies.  
-**Status:** 152 files updated · latest 2m ago
+**Status:** 199 files updated · latest 3m ago
 
 **Studies & Reports:**
 - [Interactive Study Index (28)](https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/)
@@ -157,21 +83,105 @@ Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEM
 - [ZUB1CG Board Annotated](media/zub1cg-dsp-lab/zub1cg-board-annotated.webp) *(147 KB WebP)*
 
 **Recent Files:**
-- `zub1cg-dsp-lab/studies/thumbs/stage2_radar_rdm_cfar.png` *(2m ago)*
-- `zub1cg-dsp-lab/studies/index.html` *(2m ago)*
-- `zub1cg-dsp-lab/Makefile` *(2m ago)*
-- `zub1cg-dsp-lab/studies/stage2_radar_rdm_cfar_rtl.html` *(4m ago)*
-- `zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/test_radar_rdm_cfar_top.None` *(6m ago)*
-- `zub1cg-dsp-lab/studies/stage2_radar_rdm_cfar_bench.json` *(6m ago)*
-- `zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/sv_radar_rdm_cfar_top` *(6m ago)*
-- `zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop__ALL.a` *(6m ago)*
-- `zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop__ALL.d` *(6m ago)*
-- `zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop__ALL.cpp` *(6m ago)*
-- _…and 142 more files_
+- `zub1cg-dsp-lab/studies/radar_link_budget.html` *(3m ago)*
+- `zub1cg-dsp-lab/studies/img/radar_wband.jpg` *(4m ago)*
+- `zub1cg-dsp-lab/studies/img/target_ship.jpg` *(6m ago)*
+- `zub1cg-dsp-lab/studies/img/radar_tile2x2.jpg` *(6m ago)*
+- `zub1cg-dsp-lab/studies/img/radar_tile3x2.jpg` *(6m ago)*
+- `zub1cg-dsp-lab/studies/img/radar_tile6x8.jpg` *(6m ago)*
+- `zub1cg-dsp-lab/studies/img/target_stealth.jpg` *(7m ago)*
+- `zub1cg-dsp-lab/studies/img/target_animal.jpg` *(7m ago)*
+- `zub1cg-dsp-lab/studies/img/target_quaddrone.jpg` *(7m ago)*
+- `zub1cg-dsp-lab/studies/img/target_smalluav.jpg` *(7m ago)*
+- _…and 189 more files_
+
+### GPU DSP & ML Radar Lab — *Radar & ML*
+3D Split-KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070 with ZU1CG INT8 C99/HLS exports.  
+**Status:** 4907 files updated · latest 4h 47m ago
+
+**Studies & Reports:**
+- [Interactive 24-Chart Plotly Dashboard](reports/gpu-dsp-ml-lab/gpu_dsp_ml_dashboard.html)
+
+**Next Steps:**
+- [ ] Synthesize exported 3D Split-KalmanNet and Gyro TCN C99/HLS kernels in Vitis HLS for XCZU1CG latency confirmation.
+- [ ] Benchmark 3D-CNN Track-Before-Detect against multi-target crossing clutter tracks.
+- [ ] Couple real vibes baseband I/Q waveforms directly into the Lab 02 3D-CNN evaluation harness.
+
+**Plots & Figures:**
+- [Kalmannet](media/gpu-dsp-ml-lab/01-kalmannet.webp) *(119 KB WebP)*
+- [RDM TBD](media/gpu-dsp-ml-lab/02-rdm-tbd.webp) *(132 KB WebP)*
+- [Gyro TCN](media/gpu-dsp-ml-lab/03-gyro-tcn.webp) *(102 KB WebP)*
+
+**Recent Files:**
+- `gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/report/verilog/export_syn.rpt` *(4h 47m ago)*
+- `gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/report/verilog/export_syn.xml` *(4h 47m ago)*
+- `gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/report/verilog/export_impl.rpt` *(4h 47m ago)*
+- `gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/report/verilog/export_impl.xml` *(4h 47m ago)*
+- `gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/tbd_2p1d_infer_q10_hls_failfast_routed.rpt` *(4h 48m ago)*
+- `gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/report/verilog/tbd_2p1d_infer_q10_hls_export.rpt` *(4h 48m ago)*
+- `gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/vivado_impl.xml` *(4h 48m ago)*
+- `gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/tbd_2p1d_infer_q10_hls_design_analysis_routed.rpt` *(4h 48m ago)*
+- `gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/tbd_2p1d_infer_q10_hls_timing_paths_routed.rpt` *(4h 48m ago)*
+- `gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/tbd_2p1d_infer_q10_hls_status_routed.rpt` *(4h 48m ago)*
+- _…and 4897 more files_
+
+### [Aerospace & Vortex-Particle Archive](https://github.com/gheorgheorghe/olivier-schreiber-archive) — *Aerospace & Sim*
+Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator (open the full studies below for crisp interactive figures and live 3D wake physics).  
+**Status:** 6 files updated · latest 5h 12m ago
+
+**Studies & Reports:**
+- [Aerospace Engineering & Thesis Archive](reports/olivier-schreiber-archive/index.html)
+- [Interactive 3D WebGL Vortex-Particle Lab](reports/olivier-schreiber-archive/vpm-3d-lab.html)
+
+**Next Steps:**
+- [ ] Run verify_vpm_physics.js checks across rotor-airframe wake regimes and verify browser frame rates.
+- [ ] Spot-check mobile layout and chapter navigation in index.html and vpm-3d-lab.html.
+- [ ] Enable GitHub Pages on the dedicated olivier-schreiber-archive repository when editorial review is complete.
+
+**Recent Files:**
+- `olivier-schreiber-archive/sunday_lunch_interview_script.md` *(5h 12m ago)*
+- `olivier-schreiber-archive/vpm-3d-lab-standalone.html` *(5h 13m ago)*
+- `olivier-schreiber-archive/verify_vpm_physics.js` *(6h 21m ago)*
+- `olivier-schreiber-archive/vpm-3d-lab.html` *(6h 22m ago)*
+- `olivier-schreiber-archive/vpm-3d-webgl.js` *(6h 25m ago)*
+- `olivier-schreiber-archive/vpm-physics.js` *(6h 29m ago)*
+
+### Radar Detection & Neural Tracking Harness — *Radar & ML*
+2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.  
+**Status:** 1434 files updated · latest 5h 14m ago
+
+**Studies & Reports:**
+- [Neural vs. Classical Showdown (Plotly)](reports/tracking-harness/neural_vs_classical_showdown.html)
+- [Closed-Loop TBD Report](reports/tracking-harness/closed_loop_tbd_report.html)
+- [Neural Benchmark Report](reports/tracking-harness/neural_benchmark_report.html)
+- [Interactive Radar Explainer](reports/tracking-harness/explainer.html)
+
+**Next Steps:**
+- [ ] Synthesize exported zu1cg_neural_tracker.c in Vitis HLS and verify DSP48E2 / BRAM estimates against real Vivado reports.
+- [ ] Validate crossing multi-target track maintenance under low-SNR clutter masking.
+- [ ] Compare INT8 vs. FP16 quantization error on the compiled C inference test vectors.
+
+**Plots & Figures:**
+- [Showdown Scenarios RMSE NEES](media/tracking-harness/showdown-scenarios-rmse-nees.webp) *(59 KB WebP)*
+- [Showdown ZU1CG Resources](media/tracking-harness/showdown-zu1cg-resources.webp) *(35 KB WebP)*
+- [Showdown Trajectories](media/tracking-harness/showdown-trajectories.webp) *(97 KB WebP)*
+
+**Recent Files:**
+- `tracking_harness/out/zu1cg_neural_tracker/test_c_inference` *(5h 14m ago)*
+- `tracking_harness/out/neural_vs_classical_showdown.html` *(5h 20m ago)*
+- `tracking_harness/out/neural_vs_classical_showdown.json` *(5h 20m ago)*
+- `tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/report/verilog/export_syn.rpt` *(5h 23m ago)*
+- `tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/report/verilog/export_syn.xml` *(5h 23m ago)*
+- `tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/report/verilog/export_impl.rpt` *(5h 23m ago)*
+- `tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/report/verilog/export_impl.xml` *(5h 23m ago)*
+- `tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/report/zu1cg_neural_step_q11_failfast_routed.rpt` *(5h 23m ago)*
+- `tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/report/verilog/zu1cg_neural_step_q11_export.rpt` *(5h 23m ago)*
+- `tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/report/vivado_impl.xml` *(5h 23m ago)*
+- _…and 1424 more files_
 
 ### Quantum Gravity Symbolic Audit — *Physics & Research*
 Symbolic (SymPy) and 50-digit numerical (mpmath) verification suite across theoretical gravity manuscripts (20 audits completed: 7 Verified, 8 Conditional, 4 Discrepancy, 1 Heuristic).  
-**Status:** 2 files updated · latest 18m ago
+**Status:** 2 files updated · latest 6h 38m ago
 
 **Studies & Reports:**
 - [Derivation Audit Explorer (Plotly)](reports/gravity-papers/derivation_audit_explorer.html)
@@ -182,12 +192,12 @@ Symbolic (SymPy) and 50-digit numerical (mpmath) verification suite across theor
 - [ ] Keep derivation_audit_explorer.html synced as new symbolic checks are added.
 
 **Recent Files:**
-- `gravity_papers/derivation_audit_explorer.html` *(18m ago)*
-- `gravity_papers/AGENTS.md` *(48m ago)*
+- `gravity_papers/derivation_audit_explorer.html` *(6h 38m ago)*
+- `gravity_papers/AGENTS.md` *(7h 8m ago)*
 
 ### Ku-Band Phased-Array Radar Simulator — *Radar & RF*
 80x80 phased-array link budget, LFM baseband I/Q echo generator, and Range-Doppler Map processor.  
-**Status:** 1 file updated · latest 48m ago
+**Status:** 1 file updated · latest 7h 8m ago
 
 **Studies & Reports:**
 - [End-to-End RDM & Tracking Explainer](reports/tracking-harness/explainer.html)
@@ -202,11 +212,11 @@ Symbolic (SymPy) and 50-digit numerical (mpmath) verification suite across theor
 - [SNR Vs Range](media/vibes/snr-vs-range.webp) *(46 KB WebP)*
 
 **Recent Files:**
-- `vibes/AGENTS.md` *(48m ago)*
+- `vibes/AGENTS.md` *(7h 8m ago)*
 
 ### Scientific Editorial Report Theme — *Tooling*
 Standardized Observatory Light editorial palette, CSS tokens, and reusable Matplotlib/Plotly preset (`observatory_light.py`) across all workspace reports.  
-**Status:** 1 file updated · latest 50m ago
+**Status:** 1 file updated · latest 7h 9m ago
 
 **Studies & Reports:**
 - [Report Standard & Colorscheme Studio](reports/report-theme/studio.html)
@@ -216,7 +226,7 @@ Standardized Observatory Light editorial palette, CSS tokens, and reusable Matpl
 - [ ] Add automated CI/pre-commit check verifying new HTML/PNG reports default to Light theme.
 
 **Recent Files:**
-- `report-theme/observatory_light.py` *(50m ago)*
+- `report-theme/observatory_light.py` *(7h 9m ago)*
 
 ### 3D Lagrangian Vortex-Particle Solver — *Aerospace & Sim*
 Standalone Python recreation of the 1990 3D rotor-airframe vortex-particle wake solver and full-resolution illustrated study report.  
