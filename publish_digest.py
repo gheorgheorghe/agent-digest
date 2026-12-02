@@ -30,6 +30,7 @@ import html
 import json
 import os
 import re
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -229,7 +230,7 @@ def build_project_thumbnails(
     webp_quality: int,
     kept_media: set[Path],
 ) -> list[dict[str, Any]]:
-    if Image is None or max_thumbs <= 0:
+    if Image is None or max_thumbs <= 0 or proj.get("disable_thumbnails"):
         return []
 
     rel_root = proj["path"]
@@ -329,6 +330,76 @@ def build_project_thumbnails(
     return thumbs
 
 
+def sync_project_studies(
+    workspace: Path,
+    out_dir: Path,
+    proj: dict[str, Any],
+    kept_reports: set[Path],
+) -> list[dict[str, str]]:
+    """Sync explicitly allowlisted self-contained HTML reports/static bundles into reports/."""
+    bundle = proj.get("sync_bundle")
+    if isinstance(bundle, dict):
+        src_dir = (workspace / bundle["src_dir"]).resolve()
+        dest_dir = (out_dir / bundle["dest_dir"]).resolve()
+        if src_dir.is_dir():
+            for item in bundle.get("include", []):
+                sp = (src_dir / item).resolve()
+                dp = (dest_dir / item).resolve()
+                if sp.is_file():
+                    dp.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(sp, dp)
+                    kept_reports.add(dp)
+                elif sp.is_dir():
+                    for f in sp.rglob("*"):
+                        if f.is_file() and not f.name.startswith("."):
+                            rel = f.relative_to(sp)
+                            df = (dp / rel).resolve()
+                            df.parent.mkdir(parents=True, exist_ok=True)
+                            shutil.copy2(f, df)
+                            kept_reports.add(df)
+
+    studies_out: list[dict[str, str]] = []
+    for st in proj.get("studies", []):
+        label = (st.get("label") or "").strip()
+        url = (st.get("url") or "").strip()
+        sync_src = (st.get("sync_src") or "").strip()
+        if not label or not url:
+            continue
+        if sync_src:
+            src_p = (workspace / sync_src).resolve()
+            dest_p = (out_dir / url).resolve()
+            if not src_p.is_file():
+                continue
+            dest_p.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src_p, dest_p)
+            kept_reports.add(dest_p)
+        elif not url.startswith(("http://", "https://")):
+            dest_p = (out_dir / url).resolve()
+            if not dest_p.is_file():
+                continue
+            kept_reports.add(dest_p)
+        studies_out.append({"label": label, "url": url})
+    return studies_out
+
+
+def prune_stale_reports(out_dir: Path, kept_reports: set[Path]) -> None:
+    reports_root = out_dir / "reports"
+    if not reports_root.exists():
+        return
+    for fp in reports_root.rglob("*"):
+        if fp.is_file() and fp.resolve() not in kept_reports:
+            try:
+                fp.unlink()
+            except OSError:
+                pass
+    for dp in sorted(reports_root.rglob("*"), reverse=True):
+        if dp.is_dir():
+            try:
+                dp.rmdir()
+            except OSError:
+                pass
+
+
 def prune_stale_media(out_dir: Path, kept_media: set[Path]) -> None:
     media_root = out_dir / "media"
     if not media_root.exists():
@@ -364,6 +435,7 @@ def scan_projects(
     now_ts = now_utc.timestamp()
     results: list[dict[str, Any]] = []
     kept_media: set[Path] = set()
+    kept_reports: set[Path] = set()
 
     for proj in projects_cfg:
         rel_root = proj["path"]
@@ -434,6 +506,13 @@ def scan_projects(
             for f in recent_files[:20]
         ]
 
+        studies = sync_project_studies(
+            workspace=workspace,
+            out_dir=out_dir,
+            proj=proj,
+            kept_reports=kept_reports,
+        )
+
         thumbs = build_project_thumbnails(
             workspace=workspace,
             out_dir=out_dir,
@@ -452,6 +531,7 @@ def scan_projects(
                 "category": proj.get("category", "Engineering"),
                 "repo_url": proj.get("repo_url", ""),
                 "description": proj.get("description", ""),
+                "studies": studies,
                 "next_steps": proj.get("next_steps", []),
                 "thumbnails": thumbs,
                 "files_touched_24h": total_touched,
@@ -463,6 +543,7 @@ def scan_projects(
         )
 
     prune_stale_media(out_dir, kept_media)
+    prune_stale_reports(out_dir, kept_reports)
 
     results.sort(
         key=lambda x: (x["files_touched_24h"] > 0, x["_latest_mtime"]),
@@ -527,6 +608,11 @@ def render_markdown(payload: dict[str, Any]) -> str:
         lines.append(f"### {title_md} — *{p['category']}*")
         lines.append(f"{p['description']}  ")
         lines.append(f"**Status:** {status_note}")
+        if p.get("studies"):
+            lines.append("")
+            lines.append("**Studies & Reports:**")
+            for st in p["studies"]:
+                lines.append(f"- [{st['label']}]({st['url']})")
         if p.get("next_steps"):
             lines.append("")
             lines.append("**Next Steps:**")
@@ -599,11 +685,30 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
             if is_hot
             else '<span class="badge badge-muted">Quiet (24h)</span>'
         )
+        primary_href = p["studies"][0]["url"] if p.get("studies") else p["repo_url"]
         name_html = (
-            f'<a href="{esc(p["repo_url"])}" target="_blank" rel="noopener noreferrer">{esc(p["name"])} ↗</a>'
-            if p["repo_url"]
+            f'<a href="{esc(primary_href)}" target="_blank" rel="noopener noreferrer">{esc(p["name"])} ↗</a>'
+            if primary_href
             else esc(p["name"])
         )
+        repo_pill_html = (
+            f'<a class="repo-pill" href="{esc(p["repo_url"])}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>'
+            if p["repo_url"] and p["repo_url"] != primary_href
+            else ""
+        )
+
+        # Studies & Interactive Reports link bar
+        studies_html = ""
+        if p.get("studies"):
+            st_links = "\n".join(
+                f'<a class="study-link" href="{esc(st["url"])}" target="_blank" rel="noopener noreferrer">{esc(st["label"])} <span aria-hidden="true">↗</span></a>'
+                for st in p["studies"]
+            )
+            studies_html = f"""
+              <div class="study-bar">
+                <span class="study-bar-label">Studies &amp; Reports</span>
+                <div class="study-links">{st_links}</div>
+              </div>"""
 
         # Thumbnails gallery strip (only when project has real plots/figures)
         thumbs_html = ""
@@ -664,10 +769,12 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
                 <div class="card-heading">
                   <h3 class="card-title">{name_html}</h3>
                   <span class="cat-pill">{esc(p['category'])}</span>
+                  {repo_pill_html}
                 </div>
                 {badge_html}
               </div>
               <p class="card-desc">{esc(p['description'])}</p>
+              {studies_html}
               {thumbs_html}
               {next_html}
               {files_html}
@@ -964,6 +1071,64 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       padding: 0.16rem 0.55rem;
       border-radius: 6px;
       white-space: nowrap;
+    }}
+    .repo-pill {{
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.14rem 0.5rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }}
+    .repo-pill:hover {{
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }}
+    .study-bar {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.7rem;
+      padding: 0.6rem 0.8rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }}
+    .study-bar-label {{
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }}
+    .study-links {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }}
+    .study-link {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      padding: 0.28rem 0.68rem;
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    }}
+    .study-link:hover {{
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      text-decoration: none;
     }}
     .card-title {{
       margin: 0;

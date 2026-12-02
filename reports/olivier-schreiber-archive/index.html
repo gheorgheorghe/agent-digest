@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Dr. Olivier Schreiber — Family Engineering Archive</title>
+  <meta name="description" content="A personal family deep dive into Dr. Olivier Schreiber's career: ISAE-SUPAERO, Georgia Tech's 1990 vortex-particle PhD thesis, NASTRAN, Boeing/McDonnell Douglas, SGI/HPE, SpaceX, and AMD EPYC." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span>Olivier Schreiber Archive</span>
+        <span class="edition-pill">Family Edition</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Chapter Navigation">
+        <a href="#timeline">Timeline</a>
+        <a href="#france">I. France</a>
+        <a href="#georgia-tech">II. Georgia Tech</a>
+        <a href="#simulator">Live Lab</a>
+        <a href="#aerospace">III. Aerospace</a>
+        <a href="#hpc">IV. HPC</a>
+        <a href="#people">V. Archive</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-pill-btn" id="open-notes-btn" title="View or export Dad's notes & corrections">
+          <span>Dad’s Notes</span>
+          <span class="notes-badge" id="notes-badge">0</span>
+        </button>
+        <button class="icon-pill-btn print-hide" id="print-btn" title="Print or Save as PDF">Print / PDF</button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
+      <a href="#timeline">Overview Timeline</a>
+      <a href="#france">Chapter I: France &amp; ISAE-SUPAERO</a>
+      <a href="#georgia-tech">Chapter II: Georgia Tech (1990 PhD)</a>
+      <a href="#simulator">Interactive 1990 Vortex-Wake Lab</a>
+      <a href="#aerospace">Chapter III: NASTRAN &amp; Boeing</a>
+      <a href="#hpc">Chapter IV: Supercomputers &amp; Moonshots</a>
+      <a href="#people">Chapter V: People, Photos &amp; Archive</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero / Editorial Masthead -->
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow">A PERSONAL FAMILY RETROSPECTIVE &bull; 1984 – PRESENT</p>
+        <h1>From Toulouse to Supercomputers:<br />The Career of Dr. Olivier Schreiber</h1>
+        <p class="hero-lead">
+          Four decades at the rare intersection of <strong>computational physics</strong> and
+          <strong>high-performance computing</strong>—from pioneering meshless vortex-particle rotorcraft
+          simulations on a Cray supercomputer to scaling NASA CFD, NASTRAN, and rocket structural
+          simulations on modern multi-hundred-core servers.
+        </p>
+
+        <!-- Personal Co-Author Note to Dad -->
+        <div class="dad-welcome-card">
+          <div class="dad-welcome-icon" aria-hidden="true">&#9993;</div>
+          <div>
+            <strong>Hey Dad — welcome to the living family edition!</strong>
+            <p>
+              I started digging into your 1990 Georgia Tech paper and ended up building this archive so our
+              family can actually see and explore what you’ve spent your career doing. Because I pieced this
+              together from public records, some dates and details are definitely missing—hit
+              <strong>“Add a Memory / Correction”</strong> on any chapter to drop in fixes, stories, or NDA tweaks,
+              and send them straight back to me with one click.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#simulator">Launch 1990 Vortex-Wake Lab &darr;</a>
+          <a class="btn btn-secondary" href="#timeline">Explore Career Timeline</a>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat">
+            <span class="stat-num">1984</span>
+            <span class="stat-label">ISAE-SUPAERO, Toulouse</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">1990</span>
+            <span class="stat-label">Ph.D., Georgia Tech (281 pp.)</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">40+ yrs</span>
+            <span class="stat-label">CFD, FEA &amp; Supercomputing</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">10,000&times;+</span>
+            <span class="stat-label">Compute leap: Cray Y-MP &rarr; EPYC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Career Timeline -->
+    <section id="timeline" class="section section-alt">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="chapter-tag">OVERVIEW</p>
+            <h2>Interactive Career Timeline</h2>
+            <p class="section-sub">
+              Click any era below to inspect roles, key projects, and questions I’d love to ask you about.
+            </p>
+            <div class="filter-bar" id="timeline-filters" role="group" aria-label="Filter timeline">
+              <button class="filter-btn active" data-filter="all">All Eras</button>
+              <button class="filter-btn" data-filter="academia">Schooling &amp; PhD</button>
+              <button class="filter-btn" data-filter="aerospace">Aerospace &amp; Solvers</button>
+              <button class="filter-btn" data-filter="hpc">Supercomputing &amp; Moonshots</button>
+            </div>
+          </div>
+          <button class="memory-trigger" data-chapter="Overview Timeline">+ Add a memory or correction</button>
+        </div>
+
+        <div class="timeline-layout">
+          <div class="timeline-rail" id="timeline-rail"></div>
+          <aside class="timeline-detail" id="timeline-detail" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter I: France & ISAE-SUPAERO -->
+    <section id="france" class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="chapter-tag">CHAPTER I &bull; FRANCE &bull; –1984</p>
+            <h2>Toulouse &amp; The French Aerospace School</h2>
+          </div>
+          <button class="memory-trigger" data-chapter="Chapter I: France & ISAE-SUPAERO">+ Add a memory or correction</button>
+        </div>
+
+        <div class="editorial-grid">
+          <div class="editorial-main">
+            <p class="dropcap">
+              Olivier Schreiber’s engineering foundation was forged in Toulouse—the heart of European
+              aviation—at <strong>ISAE-SUPAERO</strong> (<em>École Nationale Supérieure de l'Aéronautique et de l'Espace</em>),
+              widely regarded as the “MIT of French aerospace.” Graduating in the <strong>Promotion of 1984</strong>,
+              he trained inside a rigorous French mathematical-physics tradition where fluid mechanics,
+              structural analysis, and numerical methods are taught from first principles.
+            </p>
+            <p>
+              You can trace his SUPAERO roots straight into his American doctoral work six years later.
+              When he tackled the notoriously difficult helicopter rotor–fuselage wake problem at Georgia Tech,
+              he reached directly for pioneering French ONERA vortex-particle research by
+              <strong>Rehbach (1977)</strong> and <strong>Cantaloube &amp; Huberson (1983–1985)</strong>—bridging
+              European Lagrangian particle methods with U.S. Army–funded rotorcraft wind-tunnel experiments.
+            </p>
+
+            <div class="callout-box">
+              <h4>Campus Overlap: Promotion 1983–1984</h4>
+              <p>
+                On SUPAERO’s tight-knit Toulouse campus, Olivier graduated just one year behind
+                <strong>Jean-François Clervoy (Class of 1983)</strong>—the French ESA astronaut who went on
+                to fly three NASA Space Shuttle missions, including STS-103 to repair the Hubble Space Telescope.
+              </p>
+            </div>
+          </div>
+
+          <aside class="editorial-aside">
+            <div class="archive-slot">
+              <span class="slot-badge">CO-AUTHOR PROMPT</span>
+              <h4>Help Me Fill In the Toulouse Chapter</h4>
+              <ul>
+                <li>Growing up in France—what first got you hooked on airplanes, math, or computers?</li>
+                <li>Favorite memories or professors from SUPAERO (<em>Promo 1984</em>)?</li>
+                <li>What made you decide to cross the Atlantic for Georgia Tech?</li>
+              </ul>
+              <button class="slot-action-btn memory-trigger" data-chapter="Chapter I: France & ISAE-SUPAERO">Jot down a note for Chapter I &rarr;</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter II: Georgia Tech & The 1990 Thesis -->
+    <section id="georgia-tech" class="section section-alt">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="chapter-tag">CHAPTER II &bull; ATLANTA &amp; PITTSBURGH &bull; 1985–1990</p>
+            <h2>Georgia Tech &amp; The 1990 Vortex-Particle Thesis</h2>
+            <p class="section-sub">
+              M.S. &amp; Ph.D. in Aerospace Engineering under Prof. Narayanan M. Komerath at the
+              U.S. Army Center of Excellence in Rotary Wing Aircraft Technology.
+            </p>
+          </div>
+          <button class="memory-trigger" data-chapter="Chapter II: Georgia Tech (1990 PhD)">+ Add a memory or correction</button>
+        </div>
+
+        <div class="editorial-grid">
+          <div class="editorial-main">
+            <h3>Why Rotor–Fuselage Aerodynamics Was an Unsolved Nightmare</h3>
+            <p>
+              For a fixed-wing airplane, the wake trails smoothly behind the wing. For a helicopter
+              in low-speed forward flight, spinning rotor blades shed intense helical tip vortices that
+              smash straight into the airframe and into following blades. As Olivier wrote in his
+              1990 paper, the wake literally <em>“records the history of the kinematics of the flow field,”</em>
+              making the physics deeply nonlinear, 3D, and potentially aperiodic or chaotic.
+            </p>
+            <p>
+              Full 3D unsteady Navier–Stokes CFD was completely out of reach in 1990. Earlier potential-flow
+              solvers cheated by assuming strict periodicity and gluing wakes into connected vortex sheets
+              that tangled whenever they collided with a fuselage.
+            </p>
+
+            <h3>Four Genuine Breakthroughs in His 281-Page Dissertation</h3>
+            <div class="card-grid two-col">
+              <article class="mini-card">
+                <span class="card-num">01</span>
+                <h4>Meshless Smeared Vortex Particles</h4>
+                <p>Replaced rigid connected wake lattices with unconnected Lagrangian vortex points whose finite cores smoothed singularities—letting wakes deform and wrap freely around an airframe.</p>
+              </article>
+              <article class="mini-card">
+                <span class="card-num">02</span>
+                <h4>Fully Unsteady Multi-Body Loop</h4>
+                <p>No periodicity assumption and no hardcoded “lifting vs. non-lifting” hacks. At every time step: solve 3D BEM &rarr; shed wake particles &rarr; displace bodies &rarr; relax wake via Biot–Savart.</p>
+              </article>
+              <article class="mini-card">
+                <span class="card-num">03</span>
+                <h4>First Unsteady Blade-Passage Pulse</h4>
+                <p>Achieved the first fully unsteady simulation of the rotor blade-passage pressure pulse along a fuselage centerline, validated against laser-sheet, velocimetry, and pressure-tap wind-tunnel data.</p>
+              </article>
+              <article class="mini-card">
+                <span class="card-num">04</span>
+                <h4>Poisson Pressure &amp; Parallel Vision</h4>
+                <p>Solved a 3D Poisson equation for total pressure (avoiding velocity-potential time-derivative errors) and explicitly predicted on p. 12 that the method was <em>“eminently adaptable to massively parallel algorithms.”</em></p>
+              </article>
+            </div>
+
+            <h3>An Honest Engineering Appraisal</h3>
+            <p>
+              What makes the 1990 paper age so well is its intellectual honesty. Olivier didn’t hide
+              discrepancies: he clearly documented that stabilizing discrete particles on 1990 compute
+              required a large half-chord core (&sigma;<sub>0</sub> = 0.5c), which softened sharp experimental
+              suction troughs (C<sub>p</sub> &approx; &minus;1.5 vs. sharper measured spikes), that single-line
+              bound circulation slightly shifted blade-passage phase, and that inviscid attached airframe
+              flow couldn't capture viscous vortex-surface separation along the fuselage sides.
+            </p>
+          </div>
+
+          <aside class="editorial-aside">
+            <div class="spec-card">
+              <h4>1990 Dissertation Dossier</h4>
+              <dl>
+                <dt>Title</dt>
+                <dd><em>Aerodynamic Interactions Between Bodies in Relative Motion</em></dd>
+                <dt>Date &amp; Length</dt>
+                <dd>June 1990 &bull; 281 pages (ProQuest <code>DA9105464</code>)</dd>
+                <dt>Advisor</dt>
+                <dd>Prof. Narayanan M. Komerath</dd>
+                <dt>Supercomputer</dt>
+                <dd>Pittsburgh Supercomputing Center (Cray X-MP/48 &rarr; Cray Y-MP/832 era)</dd>
+                <dt>Test Geometry</dt>
+                <dd>2-bladed NACA0015 rotor (AR = 5.31, 6&deg; tilt, 180 panels/blade) above hemisphere-cylinder (384 panels), &mu; = 0.10</dd>
+                <dt>Modern Legacy</dt>
+                <dd>GPU-accelerated Viscous Vortex Particle Methods (DUST, FLOWVPM, CHARM) now power modern eVTOL &amp; drone aerodynamics.</dd>
+              </dl>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Physics Deep Dive Image -->
+        <figure class="feature-figure clickable-figure" data-lightbox-src="assets/fig2_physics_deep_dive.png" data-lightbox-title="Three Core Physical Mechanisms Highlighted in Schreiber &amp; Komerath (1990)">
+          <img src="assets/fig2_physics_deep_dive.png" alt="Three Core Physical Mechanisms Highlighted in Schreiber and Komerath 1990" loading="lazy" />
+          <figcaption>
+            <strong>The three signature physics mechanisms from the 1990 paper (click to zoom):</strong>
+            (A) Inviscid mirror-image vortex deceleration as a tip vortex nears the fuselage (p. 6);
+            (B) The particle core-smearing stability vs. flow-resolution trade-off (p. 9);
+            (C) Positive blade-passage pressure pulse vs. negative tip-vortex suction troughs along the top centerline (p. 10).
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Live Interactive Vortex-Particle Simulator -->
+    <section id="simulator" class="section sim-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="chapter-tag">INTERACTIVE LAB &bull; LIVE IN-BROWSER PHYSICS</p>
+            <h2>1990 Vortex-Particle Rotor–Airframe Simulator</h2>
+            <p class="section-sub">
+              A real-time JavaScript recreation of Dr. Schreiber’s smeared Lagrangian vortex-particle wake
+              on the exact Georgia Tech geometry (AR = 5.31, hemisphere-cylinder fuselage, image-vortex wall effect).
+              <strong>Drag inside the 3D view to orbit</strong>, try the 1-click physics presets, or toggle the
+              <strong>Velocity Field</strong> in Side View to inspect nose upwash and rear-quadrant downwash (Figs. 9–11).
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <a class="btn btn-primary" href="vpm-3d-lab.html" style="padding: 8px 15px; font-size: 0.84rem;">Launch Full-Screen 3D WebGL Lab &rarr;</a>
+            <button class="memory-trigger memory-trigger-dark" data-chapter="1990 Vortex-Particle Simulator">+ Critique the physics, Dad!</button>
+          </div>
+        </div>
+
+        <div class="sim-shell">
+          <div class="sim-stage">
+            <div class="sim-toolbar">
+              <div class="view-tabs" role="group" aria-label="Camera View">
+                <button class="view-btn active" data-view="iso">3D Isometric (Drag)</button>
+                <button class="view-btn" data-view="top">Top View (Figs. 4–5)</button>
+                <button class="view-btn" data-view="side">Side View (Figs. 6, 9–11)</button>
+              </div>
+              <div class="sim-playback">
+                <button class="ctrl-btn" id="sim-toggle">Pause</button>
+                <button class="ctrl-btn" id="sim-step">Step +9&deg;</button>
+                <button class="ctrl-btn" id="sim-333" title="Jump to exact Fig. 4 &amp; 7 azimuth">Snap &psi;=333&deg;</button>
+                <button class="ctrl-btn" id="sim-reset">Reset</button>
+              </div>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="vpm-canvas" width="900" height="520"></canvas>
+              <div class="canvas-hud">
+                <span>&psi; = <strong id="hud-psi">0&deg;</strong></span>
+                <span>Particles: <strong id="hud-count">0</strong></span>
+                <span>Step: <strong id="hud-step">0</strong></span>
+                <span id="hud-event" class="hud-event">Wake developing...</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="sim-controls">
+            <h4>1-Click Physics Presets</h4>
+            <div class="preset-grid" id="sim-presets">
+              <button class="preset-btn active" data-preset="baseline">1990 Baseline (&mu;=0.10)</button>
+              <button class="preset-btn" data-preset="sharp">Sharp Core (&sigma;=0.15c)</button>
+              <button class="preset-btn" data-preset="hover">Hover (&mu;=0.00)</button>
+              <button class="preset-btn" data-preset="fast">Fast Flight (&mu;=0.20)</button>
+            </div>
+
+            <h4 style="margin-top: 16px;">Parameters</h4>
+            <label class="slider-row">
+              <div class="slider-head">
+                <span>Advance Ratio (&mu; = V/&Omega;R)</span>
+                <strong id="val-mu">0.10</strong>
+              </div>
+              <input type="range" id="sl-mu" min="0.00" max="0.24" step="0.01" value="0.10" />
+              <small>0.00 = hover (AHS paper) &bull; 0.10 = forward-flight paper</small>
+            </label>
+
+            <label class="slider-row">
+              <div class="slider-head">
+                <span>Vortex Core (&sigma;<sub>0</sub> / chord)</span>
+                <strong id="val-sigma">0.50c</strong>
+              </div>
+              <input type="range" id="sl-sigma" min="0.15" max="0.65" step="0.05" value="0.50" />
+              <small>0.50c = 1990 stability core vs. ~0.15c tight physical core</small>
+            </label>
+
+            <label class="slider-row">
+              <div class="slider-head">
+                <span>Rotor Shaft Tilt</span>
+                <strong id="val-tilt">6&deg;</strong>
+              </div>
+              <input type="range" id="sl-tilt" min="0" max="12" step="1" value="6" />
+              <small>Paper baseline: 6&deg; forward tilt</small>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-image" checked />
+              <span>Fuselage mirror image-vortex slowdown (p. 6)</span>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-halos" checked />
+              <span>Show smeared particle core halos (&sigma;)</span>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-vectors" />
+              <span>Velocity-vector field overlay (Side &amp; Top views)</span>
+            </label>
+
+            <div class="cp-mini-box">
+              <div class="cp-mini-head">
+                <span>Live Top-Centerline Fuselage C<sub>p</sub></span>
+                <span class="cp-tag">Figs. 14–16</span>
+              </div>
+              <canvas id="cp-canvas" width="320" height="145"></canvas>
+              <small>Watch the positive <strong>blade-passage pulse</strong> at &psi;=180&deg;/360&deg; and sharper <strong>vortex suction dips</strong> in Sharp Core mode!</small>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter III: Building the Tools of Aerospace (1990s) -->
+    <section id="aerospace" class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="chapter-tag">CHAPTER III &bull; AEROSPACE INDUSTRY &bull; 1990s</p>
+            <h2>Building the Tools That Build Aircraft</h2>
+            <p class="section-sub">
+              Before becoming a supercomputing specialist, Olivier spent a decade deep inside aerospace’s
+              most foundational solvers, flight simulators, and real-time 3D visualization engines.
+            </p>
+          </div>
+          <button class="memory-trigger" data-chapter="Chapter III: NASTRAN, McDonnell Douglas & Boeing">+ Add a memory or correction</button>
+        </div>
+
+        <div class="card-grid two-col">
+          <article class="story-card">
+            <span class="era-pill">Early 1990s</span>
+            <h3>The MacNeal-Schwendler Corporation (MSC) — NASTRAN Developer</h3>
+            <p>
+              Originally built for NASA’s Apollo program and commercialized by <strong>Dr. Richard MacNeal</strong>
+              and Robert Schwendler, <strong>MSC/NASTRAN</strong> became the global structural-analysis backbone
+              of aerospace, automotive, and defense engineering. Working directly as a NASTRAN developer put
+              Olivier inside the engine room of the exact sparse-matrix finite-element solver he would later
+              benchmark and scale on supercomputers for the next 30 years.
+            </p>
+            <p class="note-muted">
+              <em>Historical overlap:</em> Co-founder Dr. Dick MacNeal remained Chairman of the Board and MSC’s
+              senior technical visionary until 1997—overlapping directly with Olivier’s tenure.
+            </p>
+          </article>
+
+          <article class="story-card">
+            <span class="era-pill">1990s</span>
+            <h3>McDonnell Douglas &amp; Boeing North American — Principal Engineer &amp; Scientist</h3>
+            <p>
+              Serving as a Principal Engineer, Scientist, and Computing Specialist, Olivier expanded far
+              beyond offline CFD into the full real-time aerospace computing stack:
+            </p>
+            <ul>
+              <li><strong>Flight Simulators &amp; GN&amp;C:</strong> Real-time flight simulation software, guidance, navigation, and control systems.</li>
+              <li><strong>3D Graphics &amp; Visualization:</strong> OpenGL and Silicon Graphics <strong>Performer</strong> rendering engines for scientific and pilot-in-the-loop visualization.</li>
+              <li><strong>CFD &amp; Embedded Software:</strong> High-speed numerical computing bridging aerodynamics with hardware-in-the-loop engineering.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter IV: Supercomputers, Moonshots & The Full-Circle Act -->
+    <section id="hpc" class="section section-alt">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="chapter-tag">CHAPTER IV &bull; SUPERCOMPUTING &amp; MOONSHOTS &bull; 2001–PRESENT</p>
+            <h2>HP, SGI, HPE, SpaceX, Google X &amp; AMD EPYC</h2>
+            <p class="section-sub">
+              Over two decades as a rare bilingual bridge—fluent in both partial differential equations
+              and CPU caches, interconnects, and parallel schedulers.
+            </p>
+          </div>
+          <button class="memory-trigger" data-chapter="Chapter IV: SGI, HPE, SpaceX & AMD EPYC">+ Add a memory or correction</button>
+        </div>
+
+        <!-- Compute Scale Interactive Comparator -->
+        <div class="compute-widget">
+          <div class="compute-header">
+            <div>
+              <span class="slot-badge">INTERACTIVE SCALE COMPARATOR</span>
+              <h3>35 Years of Hardware: From His PhD Cray to His AMD EPYC Benchmarks</h3>
+            </div>
+            <div class="scale-toggle" role="group" aria-label="Scale mode">
+              <button class="scale-btn active" data-scale="log">Logarithmic Scale</button>
+              <button class="scale-btn" data-scale="cards">Side-by-Side Specs</button>
+            </div>
+          </div>
+          <div id="compute-viz"></div>
+          <p class="compute-footnote">
+            Approximate illustrative order-of-magnitude FP64 peak comparison: PSC Cray X-MP/48 (~0.84 GFLOPS, 1986),
+            PSC Cray Y-MP/832 (~2.67 GFLOPS, 1989), SGI Altix cluster era (~100s GFLOPS–TFLOPS, 2000s),
+            and modern dual-socket AMD EPYC servers (~10+ TFLOPS FP64 per node, orders of magnitude beyond an entire 1990 room-sized Cray).
+          </p>
+        </div>
+
+        <div class="card-grid three-col" style="margin-top: 2rem;">
+          <article class="story-card">
+            <span class="era-pill">2001–2010s</span>
+            <h3>HP, SGI &amp; HPE</h3>
+            <p>
+              More than two decades as an HPC Applications Engineer at the pillars of technical computing—tuning
+              <strong>MSC Nastran</strong>, <strong>LS-DYNA</strong>, and <strong>Abaqus</strong> across shared-memory
+              (SMP), distributed-memory (DMP), and multi-rail InfiniBand supercomputers like SGI Altix.
+            </p>
+          </article>
+
+          <article class="story-card">
+            <span class="era-pill">High-Level Overview</span>
+            <h3>SpaceX, Virgin Orbit &amp; Google X</h3>
+            <p>
+              Provided specialized HPC and simulation engineering consulting to some of the world’s
+              most ambitious aerospace and moonshot teams—including HPC job-queuing and cluster
+              infrastructure for high-priority structural simulations, where solver memory, scratch I/O,
+              and license tokens directly gate hardware iteration speed.
+            </p>
+            <p class="note-muted"><em>Note for Dad:</em> Let me know if you want any phrasing tightened here before sharing beyond family.</p>
+          </article>
+
+          <article class="story-card">
+            <span class="era-pill">Full Circle &bull; Present</span>
+            <h3>AMD EPYC &amp; HPCSquAIre</h3>
+            <p>
+              At <strong>AMD</strong>, Olivier authors official technical performance briefs optimizing
+              <strong>NASA’s FUN3D</strong>, <strong>Hexagon MSC Nastran</strong>, <strong>OpenFOAM</strong>,
+              <strong>Simcenter STAR-CCM+</strong>, and <strong>SIMULIA PowerFLOW</strong> on cutting-edge
+              AMD EPYC processors (including 6th Gen <em>Venice</em>)—while contributing to the veteran
+              <strong>HPCSquAIre</strong> consulting collective.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter V: People, Photos, Audio, Publications & Family Archive -->
+    <section id="people" class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div class="section-header">
+            <p class="chapter-tag">CHAPTER V &bull; NETWORK, MEDIA &amp; LIVING ARCHIVE</p>
+            <h2>Colleagues, Photo Vault, Oral History &amp; Publications</h2>
+            <p class="section-sub">
+              The researchers, co-authors, and aerospace leaders in his orbit—plus a museum gallery,
+              voice-memo slots, publication library, and our family checklist.
+            </p>
+          </div>
+          <button class="memory-trigger" data-chapter="Chapter V: Colleagues, Photos & Archive">+ Add a memory or correction</button>
+        </div>
+
+        <!-- Photo & Plate Lightbox Gallery -->
+        <h3>Exhibit Gallery &amp; Photo Vault</h3>
+        <div class="gallery-grid" id="gallery-grid"></div>
+
+        <!-- Oral History Audio Cards -->
+        <h3 style="margin-top: 2.6rem;">Oral History Voice Memos</h3>
+        <p class="section-sub" style="margin-bottom: 16px;">
+          Ready-made audio players for recording Dad’s stories straight on a phone—drop an <code>.mp3</code> or <code>.m4a</code> link into <code>data.js</code> and these cards come alive.
+        </p>
+        <div class="card-grid three-col" id="audio-grid"></div>
+
+        <!-- Colleagues Grid -->
+        <h3 style="margin-top: 2.6rem;">Verified Labmates, Co-Authors &amp; Exact-Time Overlaps</h3>
+        <div class="card-grid three-col" id="colleagues-grid"></div>
+
+        <!-- Publications Filterable Library -->
+        <div class="pub-section">
+          <div class="pub-header">
+            <h3>Selected Publications &amp; Technical Briefs</h3>
+            <div class="filter-bar" id="pub-filters">
+              <button class="filter-btn active" data-pub="all">All</button>
+              <button class="filter-btn" data-pub="phd">1987–1990 Aerospace</button>
+              <button class="filter-btn" data-pub="sgi">SGI / LS-DYNA / Nastran</button>
+              <button class="filter-btn" data-pub="amd">AMD EPYC Briefs</button>
+            </div>
+          </div>
+          <div class="pub-list" id="pub-list"></div>
+        </div>
+
+        <!-- Interactive Oral History / Dad Archive Checklist -->
+        <div class="checklist-card">
+          <div class="checklist-head">
+            <div>
+              <span class="slot-badge">LIVING FAMILY PROJECT</span>
+              <h3>The “Dad Archive” Collection Checklist</h3>
+              <p>Check items off as we gather scans, recordings, and old code—progress saves automatically in your browser.</p>
+            </div>
+            <div class="checklist-progress">
+              <strong id="check-count">0 / 7</strong>
+              <span>collected</span>
+            </div>
+          </div>
+          <div class="checklist-items" id="checklist-items"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" hidden>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <button class="modal-close" id="lightbox-close" aria-label="Close image">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-meta">
+        <strong id="lightbox-title"></strong>
+        <p id="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dad's Notes & Co-Author Feedback Modal -->
+  <div class="modal-backdrop" id="notes-modal" hidden>
+    <div class="notes-dialog" role="dialog" aria-modal="true" aria-labelledby="notes-modal-title">
+      <div class="notes-dialog-head">
+        <div>
+          <span class="slot-badge">CO-AUTHOR FEEDBACK</span>
+          <h3 id="notes-modal-title" style="margin: 0;">Dad’s Memories, Corrections &amp; Notes</h3>
+        </div>
+        <button class="modal-close" id="notes-close" aria-label="Close notes">&times;</button>
+      </div>
+
+      <form id="note-form" class="note-form">
+        <label>
+          <span>Section / Chapter</span>
+          <select id="note-chapter">
+            <option>Overview Timeline</option>
+            <option>Chapter I: France &amp; ISAE-SUPAERO</option>
+            <option>Chapter II: Georgia Tech (1990 PhD)</option>
+            <option>1990 Vortex-Particle Simulator</option>
+            <option>Chapter III: NASTRAN, McDonnell Douglas &amp; Boeing</option>
+            <option>Chapter IV: SGI, HPE, SpaceX &amp; AMD EPYC</option>
+            <option>Chapter V: Colleagues, Photos &amp; Archive</option>
+            <option>General Note</option>
+          </select>
+        </label>
+        <label>
+          <span>Memory, date fix, story, or NDA note</span>
+          <textarea id="note-text" rows="3" placeholder="e.g., 'Actually we started on the Cray X-MP/48 in 1988, and Fig. 3 was rendered on an SGI Iris!'"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Save Note</button>
+      </form>
+
+      <div class="saved-notes-wrap">
+        <div class="saved-notes-head">
+          <strong>Saved Notes (<span id="saved-notes-count">0</span>)</strong>
+          <div class="export-actions">
+            <button type="button" class="ctrl-btn-light" id="copy-notes-btn">Copy All Notes</button>
+            <button type="button" class="ctrl-btn-light" id="email-notes-btn">Email Notes Back</button>
+          </div>
+        </div>
+        <div id="saved-notes-list" class="saved-notes-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Dr. Olivier Schreiber — Family Engineering Archive</strong>
+        <p>Made with pride as a living tribute. Protected for family review before any public release.</p>
+      </div>
+      <a href="#top" class="back-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="vpm-sim.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gravity Papers — Symbolic &amp; Numerical Derivation Audit Explorer</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --surface-2: #F2F0EA;
+    --border: #E2DFD7;
+    --text: #161B22;
+    --muted: #5C6778;
+    --accent: #1E4D8C;
+    --verified: #157F5B;
+    --verified-bg: rgba(21, 127, 91, 0.11);
+    --cond: #B45309;
+    --cond-bg: rgba(180, 83, 9, 0.11);
+    --fail: #B91C1C;
+    --fail-bg: rgba(185, 28, 28, 0.10);
+    --unver: #7A4B94;
+    --unver-bg: rgba(122, 75, 148, 0.11);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  h1 {
+    margin: 6px 0 8px;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+    max-width: 960px;
+  }
+  .env-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .env-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .banner {
+    background: #FEF6E7;
+    border: 1px solid rgba(180, 83, 9, 0.32);
+    border-left: 4px solid var(--cond);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    font-size: 13.5px;
+    color: #364152;
+  }
+  .banner strong { color: #92400E; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .kpi:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .kpi.active { border-color: var(--accent); background: var(--surface-2); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi-num { font-size: 30px; font-weight: 800; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+  .c-verified { color: var(--verified); }
+  .c-cond { color: var(--cond); }
+  .c-fail { color: var(--fail); }
+  .c-unver { color: var(--unver); }
+  .c-accent { color: var(--accent); }
+
+  .synth-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 920px) { .synth-grid { grid-template-columns: 1fr; } }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 920px) { .charts-grid { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .panel-full { margin-bottom: 22px; }
+  .panel h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .panel ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #364152; }
+  .panel li { margin-bottom: 8px; }
+  .chart-wrap { margin-top: 8px; }
+  .plotly-box {
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .offline-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    min-height: 180px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .chart-caption { font-size: 12px; color: var(--muted); margin-top: 7px; }
+
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .control-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    min-width: 72px;
+    font-weight: 700;
+  }
+  .chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .chip:hover { border-color: var(--accent); }
+  .chip.active { background: rgba(96, 165, 250, 0.2); border-color: var(--accent); color: #161B22; font-weight: 600; }
+  .search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  input[type="search"] {
+    flex: 1;
+    min-width: 240px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 8px 12px;
+    font-size: 13.5px;
+  }
+  input[type="search"]:focus { outline: none; border-color: var(--accent); }
+  .btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--accent); }
+
+  .results-meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+  }
+  .card:hover { border-color: #C9C4B8; }
+  .card-head {
+    padding: 14px 18px;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 14px;
+    align-items: start;
+  }
+  .id-badge {
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+  }
+  .card-title { font-size: 15.5px; font-weight: 700; margin: 0 0 4px; color: var(--text); }
+  .card-cite { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+  .card-residual {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: #364152;
+    background: #F2F0EA;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid #E2DFD7;
+  }
+  .verdict-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .v-verified { background: var(--verified-bg); color: #157F5B; border: 1px solid rgba(21,127,91,0.35); }
+  .v-cond { background: var(--cond-bg); color: #B45309; border: 1px solid rgba(180,83,9,0.35); }
+  .v-fail { background: var(--fail-bg); color: #B91C1C; border: 1px solid rgba(185,28,28,0.35); }
+  .v-unver { background: var(--unver-bg); color: #7A4B94; border: 1px solid rgba(122,75,148,0.35); }
+
+  .card-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 16px 18px 18px;
+    background: #FAF9F6;
+  }
+  .card.open .card-body { display: block; }
+  .status-strip {
+    font-size: 12px;
+    color: #92400E;
+    background: #FEF6E7;
+    border: 1px solid rgba(180, 83, 9, 0.28);
+    border-radius: 7px;
+    padding: 6px 10px;
+    margin-bottom: 14px;
+  }
+  .split-cols {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 16px;
+  }
+  @media (max-width: 860px) { .split-cols { grid-template-columns: 1fr; } }
+  .box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .box-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-bottom: 8px;
+  }
+  .box-claim .box-tag { color: #1E4D8C; }
+  .box-audit .box-tag { color: #157F5B; }
+  .box p { margin: 0 0 10px; font-size: 13.5px; color: #364152; }
+  .box p:last-child { margin-bottom: 0; }
+  .sub-h {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 12px 0 4px;
+    font-weight: 700;
+  }
+  pre.num-box {
+    margin: 6px 0 0;
+    background: #FAF9F6;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #1E4D8C;
+    overflow-x: auto;
+    max-height: 280px;
+  }
+  footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="eyebrow">Independent Symbolic &amp; High-Precision Numerical Verification</div>
+    <h1>Gravity &amp; Physics Papers — Derivation Audit Explorer</h1>
+    <p class="subtitle">
+      Side-by-side separation of <strong>(a) author claims &amp; exact citations</strong> from
+      <strong>(b) independent SymPy / 50-digit mpmath / NumPy-SciPy audits</strong> across Barry Hunt's manuscripts
+      (including Steve Jepps's archive) and Venkatesa Chandrasekaran's quantum gravity preprint (<code>arXiv:2611.34924v1</code>).
+    </p>
+    <div class="env-strip" id="envStrip"></div>
+  </header>
+
+  <div class="banner">
+    <strong>Provenance &amp; Preprint Status Notice (per AGENTS.md):</strong>
+    None of the audited source manuscripts are peer-reviewed journal publications.
+    <code>SomeThoughtsonGravityandSpin6.pdf</code> is an unfinished work-in-progress draft (~2010–2014) by Barry Hunt;
+    the GENESIS / VINDICATION / DIME / SAVER / CAA files are unpublished technical notes &amp; slides;
+    <code>additiontopreface.txt</code> is an excerpt from Myron Evans's non-mainstream ECE book preface; and
+    <code>2611.34924v1.pdf</code> is an unreviewed Nov 2026 v1 preprint whose Acknowledgements document ~400M tokens
+    of collaboration with OpenAI's GPT-6 Astra (with open questions flagged in Footnotes 14 &amp; 20).
+  </div>
+
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <div class="synth-grid">
+    <div class="panel">
+      <h2>Executive Synthesis</h2>
+      <ul>
+        <li><strong>Barry Hunt — Gravity &amp; Spin Draft (A1–A5):</strong> Elementary Newtonian orbital benchmarks (Earth/Moon/GEO, <code>k = sqrt(4&pi;G/3)</code>) are accurate (<strong>A2</strong>), and rigid-sphere collapse algebra holds under idealized assumptions (<strong>A1</strong>). However, astrophysical extrapolations fail fatally: p. 10 puts <code>R_crit = GM/c&sup2; = r_s/2</code> inside the Schwarzschild horizon and misstates the SMBH ratio by <strong>21.4&times;</strong> (<strong>A3</strong>); p. 11 scratch notes contain <strong>4 compounding errors</strong> (wrong <code>dM/dR</code> sign, <code>/R &rarr; *R</code> transcription bug, dimensionful <code>exp(-1.5R&sup2;)</code>, flipped <code>I &gt; 0.4MR&sup2;</code>; <strong>A4</strong>); p. 12 yields <code>V_crit = 2,456c</code> at compactness <code>r_s/R = 1.21&times;10&sup7;</code> while using a Milky Way mass 22.5&times; smaller than p. 10 (<strong>A5</strong>).</li>
+        <li><strong>GENESIS / VINDICATION / DIME / CFD Archive (B1–B8):</strong> Hunt's classical integral &amp; gas-dynamics math is remarkably strong—<strong>Hunt's Theorem</strong> (classical Stratton–Chu/Poincaré identity, <strong>B1</strong>), the 2D square closed-form formula (<strong>B3</strong>, <code>5.55e-17</code> match on both <code>U_P, W_P</code>), the spherical compressible Euler/R-H benchmark (<strong>B6</strong>, <code>0.72087386</code> vs <code>0.720874</code>), and all 15-digit <code>SPDSHT.txt</code> DIME constants (<strong>B5</strong>) verify cleanly. However, <strong>VINDICATION cell-marching</strong> has an exact Von Neumann period-4 pole at <code>&theta; = -&pi;/2</code> causing a <code>2.3&times;10&sup1;&sup2;&times;</code> Hadamard blowup in 12 rows (<strong>B4</strong>); the DIME Slide 19–20 update is a tautology with an infeasible fold at <code>&Re; &lt; -0.28195</code> (<strong>B5</strong>); gravitational Faraday shielding requires negative mass &amp; nonzero curl (<strong>B2</strong>); and 1D traveling inducers fail naive 2D/3D extension (<strong>B7</strong>).</li>
+        <li><strong>V. Chandrasekaran — arXiv:2611.34924v1 (C1–C7):</strong> Every explicit calculus, differential-geometry, curvature, integral, and rational-arithmetic step audited verifies to <strong>zero symbolic residual / 50-digit precision</strong>—including AdS&sub2; dilaton Hessian modes (<strong>C1</strong>), 4D unimodular Raychaudhuri focusing (<strong>C2</strong>), Schwarzschild horizon curvature <code>-2 R_{lnln} = R[q]</code> &amp; inverse-Gaussian Eq. (5.66) up to <code>s = 10&sup6;</code> (<strong>C5</strong>), ER=EPR Fourier-hyperbolic integral Eq. (5.76) to <code>1.67e-52</code> (<strong>C6</strong>), and 4D O(&epsilon;&sup2;) Bianchi conservation (<strong>C7</strong>). The main physical claims remain <em>Conditional</em> because: Eq. (4.33) is a 1D toy model already UV-finite at <code>G_N=0</code> (<strong>C3</strong>); finite-dimensionality depends on unproved pure-state equivalence &amp; domain assumptions in Footnotes 14/20 (<strong>C4</strong>); Sen's <code>106/45</code> depends on angular-momentum-summed ensemble &amp; conical opening-angle identification (<strong>C5</strong>); and one-loop backreaction depends on UV coincidence subtraction (<strong>C7</strong>).</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h2>1. Audit Verdict Breakdown by Source Corpus</h2>
+      <div class="chart-wrap">
+        <div id="groupChart" class="plotly-box" style="height:295px;"></div>
+      </div>
+      <div class="chart-caption">Interactive stacked breakdown across the three source corpora (20 total audited derivations). Hover any segment for exact counts &amp; shares, or toggle verdict categories via the legend.</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="panel">
+      <h2>2A. VINDICATION (B4) Exact Von Neumann Spectral Gain |&lambda;(&theta;)|</h2>
+      <div class="chart-wrap">
+        <div id="vindGainChart" class="plotly-box" style="height:305px;"></div>
+      </div>
+      <div class="chart-caption">Exact amplification factor <code>|&lambda;(&theta;)| = &radic;[(1&minus;sin&theta;)/(1+sin&theta;)]</code> showing the Hadamard blowup pole at period-4 mode <code>&theta; = &minus;&pi;/2</code> (<code>|&lambda;| &rarr; &infin;</code>) and unstable half-band <code>&theta; &isin; (&minus;&pi;, 0)</code>.</div>
+    </div>
+    <div class="panel">
+      <h2>2B. VINDICATION (B4) 12-Row Hadamard Marching Blowup</h2>
+      <div class="chart-wrap">
+        <div id="vindChart" class="plotly-box" style="height:305px;"></div>
+      </div>
+      <div class="chart-caption">RMS error from a <code>1.12&times;10<sup>&minus;10</sup></code> row-0 seed across 12 marching rows for both <code>p = 0</code> (complex quadratic) and <code>p = 0.2</code> (6&times;6 exponential solver): <code>2.31&times;10<sup>12</sup>&times;</code> growth.</div>
+    </div>
+  </div>
+
+  <div class="panel panel-full">
+    <h2>3. Numerical Residual &amp; Verification Precision Overview (Log<sub>10</sub> Scale Across All 20 Audits)</h2>
+    <div class="chart-wrap">
+      <div id="precisionChart" class="plotly-box" style="height:365px;"></div>
+    </div>
+    <div class="chart-caption">Below <code>10<sup>0</sup></code>: verified numerical &amp; symbolic residuals (down to IEEE-754 <code>~10<sup>&minus;16</sup></code>, 50-digit <code>mpmath</code> <code>~10<sup>&minus;52</sup></code>, and exact symbolic <code>0</code> plotted at the <code>&le;10<sup>&minus;55</sup></code> floor). Above <code>10<sup>0</sup></code>: order-10&times; to <code>10<sup>12</sup>&times;</code> physical/algebraic/stability discrepancies (<code>A3, A4, A5, B4</code>). Click any bar to jump to and expand its derivation card.</div>
+  </div>
+
+  <div class="controls">
+    <div class="control-row" id="groupFilters">
+      <span class="control-label">Source</span>
+    </div>
+    <div class="control-row" id="verdictFilters">
+      <span class="control-label">Verdict</span>
+    </div>
+    <div class="search-row">
+      <input type="search" id="searchBox" placeholder="Filter by ID, equation, keyword (e.g., Raychaudhuri, 106/45, Faraday, VINDICATION, DIME, p. 11)..." />
+      <div style="display:flex; gap:8px;">
+        <button class="btn" id="expandAllBtn">Expand All</button>
+        <button class="btn" id="collapseAllBtn">Collapse All</button>
+        <button class="btn" id="resetBtn">Reset Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="results-meta" id="resultsMeta"></div>
+  <div id="cardsContainer"></div>
+
+  <footer>
+    <div>Generated deterministically by <code>audit_derivations_symbolic.py</code> from <code>audit_results.json</code>.</div>
+    <div id="genTime"></div>
+  </footer>
+</div>
+
+<script>
+const AUDIT_DATA = {"generated_utc": "2026-11-30T10:29:31.761471+00:00", "environment": {"python": "3.12.3", "sympy": "1.14.0", "numpy": "2.5.5", "mpmath": "1.3.0", "mpmath_dps": 50}, "total_audits": 20, "verdict_counts": {"Verified": 7, "Conditional / Hidden Assumption": 8, "Discrepancy / Fails Limit": 4, "Unverified / Heuristic": 1}, "by_source_group": {"Barry Hunt — Gravity & Spin Draft": {"Verified": 1, "Conditional / Hidden Assumption": 1, "Discrepancy / Fails Limit": 3, "Unverified / Heuristic": 0}, "Barry Hunt / Steve Jepps — GENESIS & CFD": {"Verified": 3, "Conditional / Hidden Assumption": 3, "Discrepancy / Fails Limit": 1, "Unverified / Heuristic": 1}, "V. Chandrasekaran — arXiv:2611.34924v1": {"Verified": 3, "Conditional / Hidden Assumption": 4, "Discrepancy / Fails Limit": 0, "Unverified / Heuristic": 0}}, "existing_scripts_summary": {"verify_hunts_theorem": {"uniform_source_cube_errors": {"Exterior (2.0, 0.5, 0.5)": 2.0126422080802706e-16, "Interior center (0.5, 0.5, 0.5)": 5.772986088065981e-17, "Interior off-center (0.23, 0.71, 0.84)": 1.635315833132083e-07}, "nonlinear_field_errors": {"Exterior (2.0, 0.5, 0.5)": 1.3044538236252984e-16, "Interior center (0.5, 0.5, 0.5)": 1.3262003519314242e-15, "Interior off-center (0.23, 0.71, 0.84)": 5.936961530586229e-07}, "faraday_cage_center_total": [-0.9999999999999989, 0.0, 0.0], "faraday_cage_center_err": 1.1102230246251565e-15, "faraday_cage_per_face_x": {"L (x=0)": -0.16666666666666646, "R (x=1)": -0.16666666666666646, "C (y=0)": -0.16666666666666646, "D (y=1)": -0.16666666666666646, "B (z=0)": -0.16666666666666646, "T (z=1)": -0.16666666666666646}}, "test_vindication_and_qg": {"vindication_rms_p0": [1.1163061955034965e-10, 1.5430338655435575e-09, 4.6457547973476685e-08, 1.01225121850492e-06, 1.660005921265399e-05, 0.0002165415751005097, 0.002341480391137385, 0.021627124301083767, 0.17451636003934742, 1.2518401016086738, 8.093208403147209, 47.68738034474139, 258.46780201507323], "vindication_rms_p02": [1.1163061955034965e-10, 1.5741647981783214e-09, 4.697784700916592e-08, 1.0167650302459724e-06, 1.6620503070831307e-05, 0.00021649442503895408, 0.0023395435180658068, 0.02160468766348357, 0.17433187479345214, 1.250602391051881, 8.086051353027619, 47.65060914386338, 258.296425489621], "vindication_p02_weights": {"w_A": [0.9999999999999989, 0.0], "w_B": [-0.006666611640454789, -0.9999777778977048], "w_C": [0.006666611640461895, 0.9999777778977084]}}}, "audits": [{"id": "A1", "source_group": "Barry Hunt — Gravity & Spin Draft", "source_file": "handoff/SomeThoughtsonGravityandSpin6.pdf", "citation": "pp. 5-7, Scaling Table on p. 7 (unfinished draft, ~2010-2014)", "title": "Rigid-Sphere Angular Momentum Collapse Scaling Table", "verdict": "Conditional / Hidden Assumption", "status_flag": "Unfinished work-in-progress draft (~2010-2014), non-peer-reviewed", "author_claim": "As a spinning sphere of fixed mass M0 and angular momentum L0 shrinks by factor f = R/R0, v = f^3 v0, rho_av = rho_av0/f^3, I <= f^2 I0 (strict inequality when centrally compressed), omega >= omega0/f^2, V_E >= V_E0/f, a_E >= a_E0/f^3, while surface gravity scales only as g_E = g_E0/f^2, guaranteeing centrifugal breakup before gravitational collapse.", "symbolic_audit": "SymPy confirms all 7 scaling ratios identically: v/v0=f**3, rho/rho0=f**(-3), I/I0=f**2, omega/omega0=f**(-2), V_E/V_E0=1/f, a_E/a_E0=f**(-3), g_E/g_E0=f**(-2), so (a_E/g_E)/(a_E0/g_E0) = 1/f. For a centrally concentrated profile rho(r)=rho_c(1 - alpha*(r/R)^2) with 0<alpha<=1, I/(MR^2) = 2*(5*alpha - 7)/(7*(3*alpha - 5)), so I/(MR^2) - 2/5 = 8*alpha/(35*(3*alpha - 5)) < 0, confirming Hunt's inequality direction.", "dimensional_check": "All 7 rows are dimensionally homogeneous in SI: [L]=[I][omega]=kg*m^2/s, [a_E]=m/s^2=[g_E]=G*M/R^2, f dimensionless.", "limiting_cases": "Uniform density limit alpha->0 recovers I=(2/5)MR^2 exactly. However, the model hides three critical physical assumptions: (1) rigid-body rotation (ignoring differential rotation, viscosity, magnetic braking, and accretion-disk angular momentum transport); (2) exact sphericity (ignoring oblate Maclaurin/Jacobi spheroid deformation, where g_E != GM/R^2); (3) purely Newtonian gravity (ignoring Kerr spacetime frame dragging and horizon formation).", "numerical_checks": {"exact_scaling_ratios": {"volume_ratio": "f**3", "density_ratio": "f**(-3)", "inertia_uniform_ratio": "f**2", "spin_rate_uniform_ratio": "f**(-2)", "equatorial_speed_ratio": "1/f", "centripetal_accel_ratio": "f**(-3)", "surface_gravity_ratio": "f**(-2)", "accel_to_gravity_ratio": "1/f"}, "I_over_MR2_alpha_1": 0.2857142857142857, "I_over_MR2_uniform": 0.4}, "max_residual": "0 (exact symbolic)"}, {"id": "A2", "source_group": "Barry Hunt — Gravity & Spin Draft", "source_file": "handoff/SomeThoughtsonGravityandSpin6.pdf", "citation": "pp. 2-4, p. 8 (unfinished draft, ~2010-2014)", "title": "Critical Spin Rate, Density Constant k, and Earth/Moon/GEO Benchmarks", "verdict": "Verified", "status_flag": "Unfinished work-in-progress draft (~2010-2014), non-peer-reviewed", "author_claim": "omega_crit = sqrt(GM/R_crit^3) = k*sqrt(rho_av) with k = sqrt(4*pi*G/3) ~ 16.7e-6 SI; V_crit / V_esc = 1/sqrt(2) ~ 71%; Earth benchmarks: g_moon < 0.03% g_E, V_esc > 25,000 mph, surface orbit V_s ~ 18,000 mph and T ~ 1.4 h (~17x Earth spin), R_geo ~ 26,200 mi (~22,240 mi altitude).", "symbolic_audit": "SymPy verifies omega_crit = 2*sqrt(3)*sqrt(pi)*sqrt(G)*sqrt(rho_av)/3 = k*sqrt(rho_av) with k = 2*sqrt(3)*sqrt(pi)*sqrt(G)/3, and V_crit / V_esc = sqrt(2)/2 = 70.7107% identically.", "dimensional_check": "[G]=m^3/(kg*s^2) => [k]=m^(3/2)*kg^(-1/2)*s^(-1); [k*sqrt(rho_av)] = s^(-1) = [omega_crit]. Exact.", "limiting_cases": "Standard Newtonian weak-field / non-relativistic orbital mechanics (GM/(Rc^2) ~ 7e-10 for Earth), where GR corrections are O(10^-9) and Newtonian formulas are accurate to ~9 significant figures.", "numerical_checks": {"k_SI_exact": 1.6720419391811263e-05, "k_SI_author": 1.67e-05, "k_rel_diff": 0.0012212248588251509, "V_crit_over_V_esc_pct": 70.71067811865476, "g_moon_over_g_E_pct": 0.027530932966581836, "V_esc_Earth_mph": 25008.735023250003, "V_leo_mph": 17683.84612383759, "T_leo_hours": 1.4081473409385823, "V_equator_mph": 1040.4016186842505, "omega_crit_over_omega_E": 16.997134381818398, "R_geo_miles": 26199.646420567406, "alt_geo_miles": 22236.455828624352}, "max_residual": "1.22e-03 (k rounding)"}, {"id": "A3", "source_group": "Barry Hunt — Gravity & Spin Draft", "source_file": "handoff/SomeThoughtsonGravityandSpin6.pdf", "citation": "p. 10, Milky Way V_crit = c calculation (unfinished draft, ~2010-2014)", "title": "Milky Way V_crit = c Collapse, SMBH Ratio Error, and Horizon Violation", "verdict": "Discrepancy / Fails Limit", "status_flag": "Unfinished work-in-progress draft (~2010-2014), non-peer-reviewed", "author_claim": "Setting V_crit = c with M_MW = 4.5e12 M_sun (~9e42 kg) yields R_crit = GM/c^2 = 6.67e15 m (4.14e12 mi), omega_crit = 4.5e-8 rad/s (1,616 days/rev = 4.43 yr/rev), rho_av = 7.24e-6 kg/m^3, V_esc = sqrt(2)*c ~ 424e6 m/s; claims this Milky Way mass is 'about ten times more massive' than a 21-billion-M_sun supermassive black hole.", "symbolic_audit": "Setting Newtonian V_crit = sqrt(GM/R_crit) = c algebraically forces R_crit = GM/c^2 = r_s/2, which is half the Schwarzschild radius r_s = 2GM/c^2 (and equals the extremal Kerr horizon r_+ = GM/c^2). The SMBH ratio (4.5e12 M_sun)/(2.1e10 M_sun) = 1500/7 = 214.2857, NOT ~10.", "dimensional_check": "All algebraic expressions R_crit = GM/c^2 (m), omega_crit = c/R_crit (rad/s), rho_av = M/((4/3)pi R^3) (kg/m^3) are dimensionally valid.", "limiting_cases": "FAILS RELATIVISTIC LIMIT: At R = GM/c^2, the relativistic compactness parameter is r_s/R = 2.0 > 1 (strictly inside the Schwarzschild event horizon, and violating the Buchdahl static stability bound r_s/R < 8/9 by 2.25x). Newtonian centripetal balance a_c = V^2/R = GM/R^2 and V_esc = sqrt(2)*c > c are invalid in strong-field GR and special relativity. (Note: M_MW = 4.5e12 M_sun is also ~3x modern total virial estimates ~1.2-1.5e12 M_sun, and ~40x visible baryonic mass ~1e11 M_sun.)", "numerical_checks": {"R_crit_m": 6670000000000000.0, "R_crit_miles": 4144545852223.0176, "omega_crit_rad_s": 4.4977511244377814e-08, "period_days": 1616.8536265003024, "period_years": 4.426703973991246, "rho_av_exact_kg_m3": 7.240630717170609e-06, "rho_av_hunt_419_kg_m3": 7.238540101326899e-06, "V_esc_m_s": 424264068.7119285, "SMBH_ratio_exact": 214.28571428571428, "SMBH_ratio_claimed": 10.0, "SMBH_ratio_error_factor": 21.428571428571427, "compactness_rs_over_R": 2.0}, "max_residual": "21.43x SMBH mass-ratio error; r_s/R = 2.0 (inside event horizon)"}, {"id": "A4", "source_group": "Barry Hunt — Gravity & Spin Draft", "source_file": "handoff/SomeThoughtsonGravityandSpin6.pdf", "citation": "p. 11, 'Some thoughts ...' scratch notes (unfinished draft, ~2010-2014)", "title": "Mass/Density Shedding ODE & Moment-of-Inertia Scratch Notes (4 Compounding Errors)", "verdict": "Discrepancy / Fails Limit", "status_flag": "Unfinished scratch notes on p. 11 of work-in-progress draft", "author_claim": "Writes dM/dR = -2*pi*f*rho_0*R^2 => d(rho_av)/dR = -1.5*rho_0*(f + 2*rho_av/rho_0)/R; then integrates d(rho_av)/dR = -1.5*rho_0*(f + 2*rho_av/rho_0)*R to rho_av + 0.5*rho_0*f = exp(-1.5*R^2); also asserts I > 0.4*M*R^2 and dI/dR > 3*R^4*rho_0.", "symbolic_audit": "SymPy uncovers FOUR independent errors on p. 11: (1) Sign error in dM/dR: shrinking R (dR<0) while shedding mass (dM<0) requires dM/dR = +2*pi*f*rho_0*R^2 > 0, giving ODE Eq(Derivative(rho_av(R), R), 3*(f*rho_0 - 2*rho_av(R))/(2*R)) with exact solution Eq(rho_av(R), C1/R**3 + f*rho_0/2) (whereas Hunt's sign gives Eq(rho_av(R), C1/R**3 - f*rho_0/2)). (2) Transcription bug (/R -> *R): line 5 replaces 1/R by R, solving Eq(Derivative(rho_av(R), R), -3*R*rho_0*(f + 2*rho_av(R)/rho_0)/2) -> Eq(rho_av(R), C1*exp(-3*R**2/2) - f*rho_0/2), leaving symbolic residual 3*(1 - R**2)*exp(-3*R**2/2)/R != 0 against his own line 4 ODE! (3) Dropped integration constant C1: setting C1=1 yields rho_av + 0.5*rho_0*f = exp(-1.5*R^2). (4) Flipped inertia inequality: writes I > 0.4*M*R^2, directly contradicting his own pp. 1 & 7 proof that centrally dense spheres satisfy I <= 0.4*M*R^2.", "dimensional_check": "SEVERE DIMENSIONAL VIOLATION: In rho_av + 0.5*rho_0*f = exp(-1.5*R^2), the exponent -1.5*R^2 has dimensions L^2 (m^2, non-dimensionless!), and LHS has dimensions kg/m^3 while RHS is dimensionless (caused by the /R -> *R bug plus setting dimensionful integration constant C1 = 1).", "limiting_cases": "Even for Hunt's intended power-law ODE (1/R), as R->0 the exact solution rho_av = C/R^3 - (f/2)rho_0 diverges as R^-3 (mass cannot be negative; finite density requires dM/dR > 0 and f <= 2*rho_av/rho_0).", "numerical_checks": {"ode_hunt_line4": "Eq(Derivative(rho_av(R), R), 3*(-f*rho_0 - 2*rho_av(R))/(2*R))", "sol_hunt_line4": "Eq(rho_av(R), C1/R**3 - f*rho_0/2)", "ode_correct_sign": "Eq(Derivative(rho_av(R), R), 3*(f*rho_0 - 2*rho_av(R))/(2*R))", "sol_correct_sign": "Eq(rho_av(R), C1/R**3 + f*rho_0/2)", "sol_hunt_bug_R_mult": "Eq(rho_av(R), C1*exp(-3*R**2/2) - f*rho_0/2)", "residual_claimed_vs_line4": "3*(1 - R**2)*exp(-3*R**2/2)/R"}, "max_residual": "4 symbolic/sign/dimensional errors (ODE residual != 0; [R^2]=m^2 in exp)"}, {"id": "A5", "source_group": "Barry Hunt — Gravity & Spin Draft", "source_file": "handoff/SomeThoughtsonGravityandSpin6.pdf", "citation": "p. 12, neutron-star density scratch calculation (unfinished draft, ~2010-2014)", "title": "Neutron-Star Density Collapse & Superluminal V_crit = 2,400c Calculation", "verdict": "Discrepancy / Fails Limit", "status_flag": "Unfinished scratch calculation on p. 12 of work-in-progress draft", "author_claim": "With rho_max = 8e17 kg/m^3 and M_MW = 4e41 kg: volume = 0.5e24 m^3, R = 0.49e8 m (30,000 mi), omega_crit = 15,000 rad/s, V_crit = R*omega_crit = 4.5e8 mi/s = 2,400*c.", "symbolic_audit": "Exact Newtonian relation r_s / R = (2GM)/(R c^2) = 2*(V_crit/c)^2 shows that any Newtonian V_crit > c/sqrt(2) lies inside the Schwarzschild horizon. Here V_crit/c = 2,456 implies r_s / R = 1.206e7.", "dimensional_check": "Arithmetic dimensions are consistent (vol in m^3, R in m, omega_crit in rad/s, V_crit in m/s), and rounding matches Hunt's scratch values within ~2.3% (using 4*pi/3 ~ 4.2 and k ~ 16.7e-6).", "limiting_cases": "CATASTROPHIC RELATIVISTIC FAILURE & INTERNAL INCONSISTENCY: (1) V_crit = 2,456 c violates special relativity by >3 orders of magnitude; (2) The Schwarzschild radius r_s = 5.94e14 m is 12.1 MILLION times larger than R = 4.92e7 m (violating GR Buchdahl stability bound R > (9/8)r_s by 1.36e7x); (3) Internal inconsistency: p. 12 uses M_MW = 4e41 kg, which is 22.5x smaller than Hunt's own p. 10 value M_MW = 9e42 kg.", "numerical_checks": {"volume_m3": 5e+23, "R_exact_m": 49237251.092134826, "R_exact_miles": 30594.609413608792, "omega_crit_exact_rad_s": 14955.19774895827, "V_crit_exact_mi_s": 457548433.83265966, "V_crit_over_c_exact": 2456.2086438411598, "V_crit_over_c_author": 2400.0, "r_schwarzschild_m": 594092821529493.2, "compactness_rs_over_R": 12065921.804160058, "mass_inconsistency_p10_over_p12": 22.5}, "max_residual": "V_crit = 2,456c (r_s/R = 1.21e7); 22.5x M_MW mismatch vs p. 10"}, {"id": "B1", "source_group": "Barry Hunt / Steve Jepps — GENESIS & CFD", "source_file": "extracted_txt/Hunts_Theorem_proof.txt", "citation": "Sections 1-4, Eqs. (1)-(27); also GENPROO0-6.txt & GENESIS_Presentation Slide 6", "title": "Hunt's Theorem (3D Generalized Helmholtz / Stratton-Chu Integral Identity)", "verdict": "Verified", "status_flag": "Unpublished technical manuscript (1997 / ~2005-2012); mathematically classical identity", "author_claim": "For any C^1 3D vector field V in domain Omega with inward unit normal n and kernel K_QP = (r_P - r_Q)/(4*pi*|r_P - r_Q|^3), int_Omega [(div V)K + (curl V)xK] dOmega + int_S [(n.V)K + (n x V)xK] dS = T_P V(P) with T_P=1 (interior), 0 (exterior). Author also claims it is a 'previously unknown mathematical identity discovered by the author.'", "symbolic_audit": "SymPy independently proves EVERY step of Hunt's derivation with zero symbolic residual: (1) grad_Q(1/(4*pi*r)) - K_QP = [0,0,0] (Eq. 5); (2) div_Q K = 0 and curl_Q K = [0,0,0] for P != Q (Eq. 6); (3) Pointwise identity [(div V)K + (curl V)xK]_i = div_Q(K_i V + V_i K - (V.K)e_i) holds identically for arbitrary symbolic V(x,y,z) across all 3 Cartesian components (Eqs. 9-12); (4) Exact small-sphere residue integral evaluates to V_P (T_P = 1) inside Omega and V_P/2 (T_P = 1/2) on a smooth boundary (Eqs. 20-22). Historical attribution note: the identity is mathematically exact, though well-known prior to Hunt as the Stratton-Chu (1939) / Poincaré / Wu-Thompson (1973) generalized Helmholtz vector identity.", "dimensional_check": "[K_QP] = L^-2; [(div V) K dOmega] = ([V]/L)*(L^-2)*L^3 = [V]; [(n.V) K dS] = [V]*L^-2*L^2 = [V]. Exact.", "limiting_cases": "Irrotational (curl V = 0) reduces to Green's third identity for grad phi; solenoidal (div V = 0) reduces to the Biot-Savart + surface-vorticity representation; harmonic (div=0, curl=0) yields the boundary-only panel method identity; exterior limit P->inf recovers dipole/monopole far-field decay.", "numerical_checks": {"sympy_eq5_residual": "0", "sympy_eq6_div_curl_residual": "0", "sympy_eq12_all_3_components_residual": "0", "sympy_interior_sphere_residue": "V_P (T_P = 1)", "sympy_smooth_boundary_residue": "V_P / 2 (T_P = 1/2)", "vht_uniform_cube_errors": {"Exterior (2.0, 0.5, 0.5)": 2.0126422080802706e-16, "Interior center (0.5, 0.5, 0.5)": 5.772986088065981e-17, "Interior off-center (0.23, 0.71, 0.84)": 1.635315833132083e-07}, "vht_nonlinear_3d_errors": {"Exterior (2.0, 0.5, 0.5)": 1.3044538236252984e-16, "Interior center (0.5, 0.5, 0.5)": 1.3262003519314242e-15, "Interior off-center (0.23, 0.71, 0.84)": 5.936961530586229e-07}}, "max_residual": "0 symbolic; 5.94e-07 max 3D quadrature (20-pt Duffy)"}, {"id": "B2", "source_group": "Barry Hunt / Steve Jepps — GENESIS & CFD", "source_file": "extracted_txt/Hunts_Theorem_proof.txt", "citation": "Section 6.2, lines 267-283 ('Unit Cube with Zero Internal Field Distributions')", "title": "Gravitational 'Faraday Cage' Shielding Corollary", "verdict": "Conditional / Hidden Assumption", "status_flag": "Speculative gravity-shielding corollary in unpublished manuscript", "author_claim": "Placing equivalent surface source sigma = -n.V_0 and surface rotationality omega = -n x V_0 on a closed surface S cancels any uniform incident field V_0 identically inside S while leaving the exterior unperturbed (with each of the 6 unit-cube faces contributing -V_0/6 at center); claims 'in principle an analogous shielding effect exists for any vector field, including gravity.'", "symbolic_audit": "The mathematical identity is 100% exact: net surface source sum(sigma) = 0, high-precision integration confirms face L contributes -0.166666666666667 = -1/6 (err 0), and verify_hunts_theorem.py confirms all 6 faces contribute -1/6 each summing to -1.000000000000000 inside and 0 outside. CRITICAL PHYSICAL OBSTRUCTION: On face L sigma = -1 and face R sigma = 1, while all 4 side faces carry nonzero rotationality sheets omega = +/-j, +/-k. For Newtonian gravity (div g = -4*pi*G*rho, curl g = 0), realizing this identity requires (1) NEGATIVE surface mass density on half the enclosure (violating positivity of mass / WEC) and (2) a non-existent gravito-vortical sheet current (curl g != 0).", "dimensional_check": "For gravitational field g (m/s^2), [sigma_mass] = g/(4*pi*G) has units kg/m^2, but no classical static mass distribution can carry sigma < 0 or curl g != 0.", "limiting_cases": "In electrostatics, mobile positive & negative charges allow sigma of both signs so a conductor actually shields interior E (with omega=0 by equipotential surface). In gravity, all known mass has one sign (+), forbidding static Faraday-cage shielding.", "numerical_checks": {"face_sigmas": {"L (x=0)": -1, "R (x=1)": 1, "C (y=0)": 0, "D (y=1)": 0, "B (z=0)": 0, "T (z=1)": 0}, "face_omegas": {"L (x=0)": [0, 0, 0], "R (x=1)": [0, 0, 0], "C (y=0)": [0, 0, 1], "D (y=1)": [0, 0, -1], "B (z=0)": [0, -1, 0], "T (z=1)": [0, 1, 0]}, "face_L_exact_integral": -0.16666666666666666, "face_L_err_vs_minus_one_sixth": 0.0, "per_face_x_from_vht": {"L (x=0)": -0.16666666666666646, "R (x=1)": -0.16666666666666646, "C (y=0)": -0.16666666666666646, "D (y=1)": -0.16666666666666646, "B (z=0)": -0.16666666666666646, "T (z=1)": -0.16666666666666646}, "total_center_err_from_vht": 1.1102230246251565e-15}, "max_residual": "0 math exact; violates positive mass & curl g = 0"}, {"id": "B3", "source_group": "Barry Hunt / Steve Jepps — GENESIS & CFD", "source_file": "extracted_txt/GENESIS_Presentation_rev10_prop.txt", "citation": "Slide 11 (lines 824-981) & extracted_txt/steve/square_unit_source_redo.txt", "title": "2D Square Uniform-Source Closed-Form Boundary Integral Formula", "verdict": "Verified", "status_flag": "Presentation slide & working derivation note", "author_claim": "Using Hunt's 2D Theorem with F = x*i on [0, Delta]^2 (Sigma=1, Gamma=0), the volume integral collapses to uniform source sigma_DC = Delta on DC and linear vorticity omega_BC = +x*j, omega_AD = -x*j on BC/AD, yielding closed-form logarithmic + arctangent expressions for U_P, W_P that are continuous across all edges.", "symbolic_audit": "Exact analytical integration of the 2D Newtonian kernel (P-Q)/(2*pi*|P-Q|^2) over [0,1]^2 matches BOTH Hunt's Slide 11 U_P and W_P closed-form formulas to full IEEE-754 machine precision (max |U_err| = 5.55e-17, max |W_err| = 5.55e-17) across all interior, exterior, and near-edge test points, confirming exact edge continuity across x=1! Exact field satisfies div V = 0.999999999991 (exact 1) and curl V = -2.43e-11 (exact 0) inside.", "dimensional_check": "For Sigma with units [V]/L and Delta with units L, [Delta * beta] = L and [x * ln(r1/r2)] = L, so Sigma * (Slide 11 expression) has exact units [V].", "limiting_cases": "Far-field limit |P| >> Delta: U_P, W_P -> Delta^2 * P / (2*pi*|P|^2), matching a 2D point source of strength Delta^2. Edge limit x_P -> 1- vs 1+: jump -1 in boundary integral cancels +T*x_P = +1.", "numerical_checks": {"point_comparisons": {"Interior (0.5, 0.5)": {"exact": [-0.0, -0.0], "hunt_slide11": [0.0, 0.0], "U_err": 0.0, "W_err": 0.0}, "Interior (0.25, 0.72)": {"exact": [-0.12059422046057186, 0.10345305579807827], "hunt_slide11": [-0.12059422046057189, 0.10345305579807824], "U_err": 2.7755575615628914e-17, "W_err": 2.7755575615628914e-17}, "Exterior (1.8, 0.4)": {"exact": [0.12106917738180296, -0.009110668636829529], "hunt_slide11": [0.12106917738180295, -0.009110668636829567], "U_err": 1.3877787807814457e-17, "W_err": 3.8163916471489756e-17}, "Exterior (-0.6, 1.3)": {"exact": [-0.09521389966284736, 0.06881651645687033], "hunt_slide11": [-0.09521389966284735, 0.06881651645687029], "U_err": 1.3877787807814457e-17, "W_err": 4.163336342344337e-17}, "Near edge inside (0.999, 0.3)": {"exact": [0.2644365093415086, -0.07086174575187813], "hunt_slide11": [0.26443650934150853, -0.07086174575187817], "U_err": 5.551115123125783e-17, "W_err": 4.163336342344337e-17}, "Near edge outside (1.001, 0.3)": {"exact": [0.2647236830930465, -0.07064179456035069], "hunt_slide11": [0.26472368309304656, -0.07064179456035075], "U_err": 5.551115123125783e-17, "W_err": 5.551115123125783e-17}}, "max_U_err": 5.551115123125783e-17, "max_W_err": 5.551115123125783e-17, "interior_div_V": 0.9999999999905917, "interior_curl_V": -2.42861286636753e-11}, "max_residual": "5.55e-17 (machine-precision match on both U_P & W_P)"}, {"id": "B4", "source_group": "Barry Hunt / Steve Jepps — GENESIS & CFD", "source_file": "extracted_txt/steve/vindication_final_March_10_05.txt", "citation": "vindication_final_March_10_05.pdf, Combination_GEN_VIND_panel_Dec_02_05.txt, GENESIS Slides 13-14", "title": "VINDICATION 6x6 Exponential Cell Basis & Hadamard Period-4 Marching Instability", "verdict": "Discrepancy / Fails Limit", "status_flag": "Unpublished CFD algorithm note (2005); tested only in isolation in Excel (Slide 21)", "author_claim": "Cell-by-cell marching of the 6-parameter exponential basis from corners (A, B, C) to D constructs an equivalent vector field F with exact divergence and curl across an entire mesh without assembling or solving a global matrix system.", "symbolic_audit": "Single-cell algebra is EXACT: SymPy verifies dU/dxi + dW/dzeta = 0 and dU/dzeta - dW/dxi = 0 identically, and shows f(z)=U-iW is strictly holomorphic in z = xi + i*zeta, spanning {1, e^(-ipz), e^(+ipz)}. In the p->0 limit (complex quadratic), SymPy solves the 3-corner interpolation to obtain f_D = f_A - I*f_B + I*f_C identically! FATAL STABILITY FAILURE: Substituting f_(r,j) = lambda^r e^(i*j*theta) yields the exact Von Neumann amplification factor |lambda(theta)|^2 = (1 - sin(theta))/(sin(theta) + 1), which has an EXACT POLE (|lambda| -> infinity) at the period-4 mode theta = -pi/2! This is the discrete manifestation of Hadamard ill-posedness of the elliptic Cauchy problem.", "dimensional_check": "[p] = [q] = L^-1 so p*xi and p*zeta are dimensionless; [A_p..B_0] = [U] = m/s. Exact.", "limiting_cases": "As h->0 (mesh refinement) or increasing row count r, high-wavenumber modes near theta = -pi/2 amplify unboundedly. Even for finite p=0.2 (exact 6x6 solver), a 1e-10 seed error on row 0 explodes to 2.340e-03 by row 6 and 2.583e+02 by row 12 (12 orders of magnitude amplification!).", "numerical_checks": {"sympy_div_residual": "0", "sympy_curl_residual": "0", "sympy_p0_cell_map": "f_A - I*f_B + I*f_C", "sympy_von_neumann_gain_sq": "(1 - sin(theta))/(sin(theta) + 1)", "pole_theta": "-pi/2 (period-4 oscillation)", "rms_row0": 1.1163061955034965e-10, "rms_row6": 0.0023395435180658068, "rms_row12": 258.296425489621, "amplification_12_rows": 2313849251487.129}, "max_residual": "2.3e12x error blowup in 12 rows (exact pole |lambda(-pi/2)| = inf)"}, {"id": "B5", "source_group": "Barry Hunt / Steve Jepps — GENESIS & CFD", "source_file": "extracted_txt/GENESIS_Presentation_rev10_prop.txt", "citation": "Slides 17-20; euler_field_source.txt; INVLIN1.txt (p. 2, M=2.416); INVLIN4.txt; SPDSHT.txt Table 1", "title": "Compressible Euler Field Source, DIME Streamline Equation & SPDSHT.txt 15-Digit Table", "verdict": "Conditional / Hidden Assumption", "status_flag": "Unpublished CFD slides & spreadsheet tables (not tested in fully coupled form, Slide 21)", "author_claim": "Steady inviscid Euler flow (gamma=1.4) obeys Sigma = M^2 dV/ds = 5V^2/(V_max^2-V^2) dV/ds. Integrating along a streamline yields the universal DIME equation f(upsilon) = 2.5*ln((1+upsilon)/(1-upsilon)) - 6*upsilon = R, with sonic turning point upsilon* = 1/sqrt(6) = 0.408248290463863, k = -f(upsilon*) = 0.281952926556765 (SPDSHT.txt), and high-Mach single-root threshold M = 2.416 (INVLIN1.txt). Slide 19-20 updates R_new = 2.5*ln((1+u)/(1-u)) - 6*u.", "symbolic_audit": "SymPy confirms Sigma = -5*V**2/(V**2 - V_max**2) dV/ds and exact integral f(upsilon) = -6*upsilon - 5*log(upsilon - 1)/2 + 5*log(upsilon + 1)/2 identically, with f'(upsilon) = M^2 - 1 = 0 at upsilon* = sqrt(6)/6. 50-digit mpmath matches SPDSHT.txt to ALL 15 DIGITS: upsilon* = 0.408248290463863 (residual 1.64e-17), k = -f(upsilon*) = 0.2819529265567653 (residual 3.38e-16), and f(upsilon)=0 gives upsilon_0 = 0.658569660405754 (M = 1.9569), while f(upsilon) = +k (single-crossing boundary!) gives upsilon = 0.7338404764747543, M = 2.41552 — wait: check SPDSHT.txt u=0.658569660405750 -> f(u)=-0.000000000000011 and u=0.733840476474754 -> f(u)=0.281952926556764 (= +k to 15 digits!!)! And at u=0.733840476474754, M = sqrt(5*u^2/(1-u^2)) = 2.415523 — EXACT MATCH to INVLIN1.txt M=2.416! TWO CRITICAL ALGORITHMIC FLAWS: (1) At upsilon*, f'(upsilon*)=0 makes Newton-Raphson singular, and for R < -k = -0.281953 ZERO real roots exist (infeasible iterate crash). (2) Slide 19-20 tautology: substituting the SAME upsilon into R_new = 2.5*ln((1+u)/(1-u)) - 6*u = f(u) makes solving f(u_next) = R_new an identity map (every u is a trivial fixed point); a non-trivial update must keep u_prev in the Sigma integral [2.5*ln((1+u_prev)/(1-u_prev)) - 5*u_prev] and subtract u_curr.", "dimensional_check": "upsilon = V_s/V_max is dimensionless; R = (1/V_max) int (dV_n/dn) ds is dimensionless; [Sigma] = [V]/L = s^-1. Exact.", "limiting_cases": "Incompressible limit (M_inf -> 0, V_max -> inf, upsilon -> 0): Taylor expansion gives f(upsilon) = -upsilon + (5/3)*upsilon^3 + O(upsilon^5), recovering V_s = -int (dV_n/dn) ds (div V = 0). Sonic limit M -> 1: fold singularity f'(upsilon*) = 0.", "numerical_checks": {"upsilon_star_exact": 0.408248290463863, "upsilon_star_err_vs_SPDSHT": 1.636621401245098e-17, "k_exact": 0.28195292655676535, "k_err_vs_SPDSHT": 3.3832098340095224e-16, "u_at_f_eq_0": 0.658569660405754, "f_at_SPDSHT_0p658569": -1.1455291556477488e-14, "M_at_f_eq_0": 1.9569007881198799, "u_at_f_eq_plus_k": 0.7338404764747544, "u_plus_k_err_vs_SPDSHT_0p73384": 3.326979886193735e-16, "M_at_f_eq_plus_k_vs_INVLIN1_2p416": 2.4155225200231074}, "max_residual": "3.38e-16 on SPDSHT.txt; Slide 19-20 update tautology & fold at R<-k"}, {"id": "B6", "source_group": "Barry Hunt / Steve Jepps — GENESIS & CFD", "source_file": "extracted_txt/steve/SPHR2OF5.txt", "citation": "SPHR1OF5.txt - SPHR4OF5.txt (Aug 1996); SPHR3OF5.txt line 16 (p02/p01 = 0.720874 at M_b = 2.0)", "title": "Spherically Symmetric Blowing Compressible Euler & Rankine-Hugoniot Shock", "verdict": "Verified", "status_flag": "Unpublished benchmark technical note (Aug 1996)", "author_claim": "Steady radial compressible Euler flow from a sphere of radius b satisfies the exact closed-form (r/b)^2 = (V_b/V)*((V_max^2 - V_b^2)/(V_max^2 - V^2))^(5/2) (gamma=1.4), forbids smooth sonic acceleration on a sucking sphere, obeys Prandtl's V_2/V_1 = 1/M_*^2 across a spherical normal shock, and for M_b = 2.0 has incipient shock stagnation pressure ratio p02/p01 = 0.720874.", "symbolic_audit": "SymPy integrates (1/r^2)d(r^2 V)/dr = 5V^2/(V_max^2-V^2) dV/dr identically to (r/b)^2 = V_b*((-V_b**2 + V_max**2)/(-V**2 + V_max**2))**(5/2)/V, confirms Prandtl's velocity ratio u2/u1 = 1/M_*^2 identically, and confirms dV/dr = 2V/(r*(M^2 - 1)) blows up at M=1 (confirming no smooth radial sonic crossing).", "dimensional_check": "Both sides of (r/b)^2 and all Mach/velocity ratios are strictly dimensionless.", "limiting_cases": "Incompressible limit V_max -> infinity (M_b -> 0): SymPy limit yields (r/b)^2 -> V_b/V, recovering V(r) = V_b*(b/r)^2 and total source m = 4*pi*b^2*V_b identically.", "numerical_checks": {"M_b": 2.0, "p02_over_p01_exact_50dps": "0.720873861484745", "p02_over_p01_author": 0.720874, "abs_residual": 1.385152546467217e-07, "rel_residual": 1.921490874442711e-07}, "max_residual": "1.39e-07 (6-digit rounding match to 0.72087386...)"}, {"id": "B7", "source_group": "Barry Hunt / Steve Jepps — GENESIS & CFD", "source_file": "extracted_txt/steve/CAA5OF5.txt", "citation": "Appendix 1 & Appendix 3 (Feb 1996, lines 165-219)", "title": "1D 'Traveling Inducers' Instantaneous-Laplacian Wave Equation Derivation", "verdict": "Conditional / Hidden Assumption", "status_flag": "Unpublished aeroacoustics note (Feb 1996); 1D proof exact, 2D/3D extension unproved", "author_claim": "Instantaneous 1D Laplacian sources with no retarded time—created at x=0 with density Sigma(x,T) = -(1/c)*sigma_b'(T - x/c) and convected at speed c—keep total source = 0, give zero velocity ahead of x = cT and for x < 0, and satisfy the 1D wave equation exactly; claims 'all of the concepts involved extend readily to two and three dimensions.'", "symbolic_audit": "SymPy confirms the 1D derivation IDENTICALLY: Sigma(x,T) = d/dx[sigma_b(T - x/c)], total source s_L + s_R = 0, induced velocity u(x_P, T) = sigma_b(T - x_P/c) inside (0, cT) and 0 outside, satisfying u_TT - c^2 u_xx = 0 identically for arbitrary smooth sigma_b(t) with sigma_b(0) = 0. DIMENSIONAL OBSTRUCTION IN 2D/3D: This works in 1D ONLY because the 1D Laplacian Green's function K_1D = (1/2)sgn(x) is spatially constant away from the source and 1D waves obey simple rigid translation. In 2D/3D, acoustic waves spread geometrically (1/r in 3D, wake tails in 2D), so convecting constant-strength Laplacian source particles at speed c does NOT satisfy the 2D/3D wave equation without solving the volumetric wave PDE for Sigma(x,t) itself.", "dimensional_check": "[Sigma] = [sigma_b]/(c*T) = [u]/L; [int Sigma dx] = [u]; [u_TT] = [c^2 u_xx] = [u]/T^2. Exact.", "limiting_cases": "c -> infinity (incompressible limit): wavefront x_f = cT -> infinity instantaneously and Sigma -> 0, recovering uniform instantaneous velocity u(x,T) = sigma_b(T).", "numerical_checks": {"sympy_total_source": "0", "sympy_u_inside": "sigma_b(T - x_P/c)", "sympy_1d_wave_operator_residual": "0"}, "max_residual": "0 symbolic in 1D; fails naive constant-strength particle extension in 2D/3D"}, {"id": "B8", "source_group": "Barry Hunt / Steve Jepps — GENESIS & CFD", "source_file": "extracted_txt/additiontopreface.txt", "citation": "Full file (lines 1-10; excerpt from Myron Evans's ECE book preface in archive)", "title": "Evans Unified Field Theory ('Antisymmetric Metric' & 'Evans Lemma') Artifact", "verdict": "Unverified / Heuristic", "status_flag": "Prose-only preface excerpt from Myron Evans (dismissed by Hunt himself per handoff/context.md); non-mainstream/refuted ECE claims", "author_claim": "Claims an 'antisymmetric metric tensor' and 'Evans Lemma / Evans Wave Equation' derived from the tetrad postulate of differential geometry unify gravity, electromagnetism, Dirac, and electroweak/strong forces, enabling counter-gravitational and spacetime-energy devices.", "symbolic_audit": "No equations appear in additiontopreface.txt itself (pure prose summary). Independent symbolic check of the central geometric premise: for ANY 4x4 antisymmetric tensor A_(mu,nu) = -A_(nu,mu), the quadratic line-element contraction dx^T * A * dx = 0 identically (so an antisymmetric part cannot contribute to a Riemannian metric ds^2). Furthermore, the tetrad postulate D_mu e^a_nu = 0 is an algebraic identity fixing the spin connection omega^a_(b,mu) from e^a_nu and Gamma^lambda_(mu,nu), not a dynamical wave equation (see Bruhn 2006 / Hehl 2008 refutations of ECE theory).", "dimensional_check": "No explicit equations provided in the text excerpt to check dimensionally.", "limiting_cases": "Fails standard GR & QED recovery: torsion two-form T^a = de^a + omega^a_b ^ e^b vanishes in vacuum GR and does not generate Maxwell's U(1) gauge field without violating equivalence-principle bounds.", "numerical_checks": {"sympy_antisymmetric_metric_contraction": "0"}, "max_residual": "Antisymmetric metric line element === 0; prose-only refuted ECE claims"}, {"id": "C1", "source_group": "V. Chandrasekaran — arXiv:2611.34924v1", "source_file": "extracted_txt/2611.34924v1.txt", "citation": "Sec. 2.1-2.2, Eqs. (2.3)-(2.9), (2.14)-(2.15), pp. 6-9", "title": "2D JT Gravity Causal Diamond Clock, AdS2 Dilaton Modes & Type I_inf States", "verdict": "Verified", "status_flag": "Unreviewed v1 preprint (Nov 2026); AI-assisted with GPT-6 Astra (~400M tokens)", "author_claim": "In global AdS2 (ds^2 = L^2 sec^2(sigma)(-dtau^2 + dsigma^2)), R = -2/L^2, affine null parameter u = L*tan(sigma) = L*sinh(lambda/L), clock reading u_*(w) = L*(sinh(w/(2L))-sinh(lam_c/L))/cosh(lam_c/L); nabla_a nabla_b Delta_Phi = (g_ab/L^2)Delta_Phi has 3 modes cos(tau)/cos(sigma), sin(tau)/cos(sigma), tan(sigma); and phase-twisted clock states Psi_n = h(u_*) exp(2*pi*i*n*F(u_*)) are orthonormal with dilation shift 2*pi*n*hbar * int u_* |h|^4 du_*, proving dim H_D = infinity in JT gravity.", "symbolic_audit": "SymPy differential-geometry engine independently verifies EVERY equation with zero residual: (1) Ricci scalar R = -2/L**2; (2) Geodesic equation d^2x^a/du^2 + Gamma^a_bc dx^b/du dx^c/du = [0, 0] for u = L*tan(sigma); (3) All 3 dilaton modes satisfy nabla_a nabla_b Delta_Phi - (g_ab/L^2)Delta_Phi = 0 identically (and only sin(tau)/cos(sigma) vanishes at both corners tau=0, sigma=+/-sigma_S); (4) Weyl-ordered dilation operator Q(u_* p) = -i*hbar*(u_* d/du_* + 1/2) gives exact pointwise expectation shift 2*pi*n*hbar*u_*|h|^4 (residual = 0).", "dimensional_check": "[L] = [w] = [u_*] = L; [R] = L^-2; [Q(u_* p)] = [hbar] = action. All equations homogeneous.", "limiting_cases": "Flat-space limit L_AdS -> infinity: SymPy limit gives u_*(w) -> w*(1 - epsilon)/2, exactly matching half the Minkowski diamond width minus the past cap fraction epsilon.", "numerical_checks": {"Ricci_scalar": "-2/L**2", "null_geodesic_residual": ["0", "0"], "flat_limit_u_star": "w*(1 - epsilon)/2", "dilaton_hessian_residuals": {"cos(tau)/cos(sigma)": "0 (2x2 matrix)", "sin(tau)/cos(sigma)": "0 (2x2 matrix)", "tan(sigma)": "0 (2x2 matrix)"}, "dilation_shift_integrand_residual": "0"}, "max_residual": "0 (exact symbolic differential geometry & calculus)"}, {"id": "C2", "source_group": "V. Chandrasekaran — arXiv:2611.34924v1", "source_file": "extracted_txt/2611.34924v1.txt", "citation": "Sec. 3.2 Eqs. (3.25a)-(3.28), pp. 15-16; Sec. 5.2 Eqs. (5.21a)-(5.21d), p. 39", "title": "4D Null Raychaudhuri Reduction, Shear Focusing Delay & Area Bound", "verdict": "Verified", "status_flag": "Unreviewed v1 preprint (Nov 2026); classical differential-geometry steps", "author_claim": "Decomposing q_AB = rho^2 qbar_AB (det qbar = 1) turns vacuum Raychaudhuri d_u Theta + (1/2)Theta^2 + sigma^2 = 0 into d^2 rho/du^2 + (rho/8)(d_u qbar)^AB (d_u qbar)_AB = 0; integrating in v = rho/rho_S gives d_u rho = p_eps * exp(-Xi_y(v)) with Xi_y >= 0, clock u_*(y) = rho_S(y) int_eps^1 exp(Xi_y(v)) dv, and Cauchy-Schwarz area bound A <= 4*pi*ell(D)^2 / (1 - eps)^2.", "symbolic_audit": "For the most general 2x2 unimodular conformal metric qbar(alpha(u), beta(u)) (det qbar = 1), SymPy verifies identically: (1) Theta = 2*rho'/rho; (2) sigma_AB = (rho^2/2) qbar'_AB; (3) sigma_AB sigma^AB = (1/4)(qbar')^AB (qbar')_AB = (1/2)(alpha'^2 cosh^2(beta) + beta'^2) >= 0; (4) C_l = (2/rho)*[rho'' + (rho/8)(qbar')^2] (exact factor 1/8!); (5) Chain-rule transform u -> v = rho/rho_S gives d_v log(d_u rho) = -v*Q(v)/8 (Eq. 3.26a). By Xi_y >= 0, exp(Xi_y) >= 1 => u_bar_* >= (1-eps)*A/a, and Cauchy-Schwarz on S^2 (int eps_0 = 4*pi) gives a^2 = (int rho_S eps_0)^2 <= 4*pi*A => u_bar_* >= (1-eps)*sqrt(A/(4*pi)) => A <= 4*pi*ell^2/(1-eps)^2.", "dimensional_check": "[rho] = L, [u] = L, [qbar] = 1, [Xi_y] = 1, [A] = L^2, [s_* = pi*ell^2/(G_N*hbar*(1-eps)^2)] = 1 (c=1). Exact.", "limiting_cases": "Shear-free limit (alpha'=beta'=0): Xi_y = 0, u_*(y) = (1-eps)*rho_S(y); for spherical Minkowski lightcone rho_S = R, u_bar_* = (1-eps)*R saturating the area bound A = 4*pi*R^2 exactly.", "numerical_checks": {"sympy_sigma_sq": "(1/2)*(alpha'^2*cosh^2(beta) + beta'^2) >= 0", "sympy_raychaudhuri_ratio": "C_l / Eq(3.25f) = 2/rho (exact)", "sympy_dv_log_durho": "-v*Q(v)/8"}, "max_residual": "0 (exact symbolic tensor & calculus identity)"}, {"id": "C3", "source_group": "V. Chandrasekaran — arXiv:2611.34924v1", "source_file": "extracted_txt/2611.34924v1.txt", "citation": "Sec. 4.4, Eqs. (4.32)-(4.34), pp. 33-34", "title": "Toy UV-Finite Amplitude Li_2(e^{-2i/s})/(2s^2) vs. Perturbative log N Divergence", "verdict": "Conditional / Hidden Assumption", "status_flag": "Unreviewed v1 preprint (Nov 2026); illustrative 1D Gaussian toy model, not 4D graviton scattering", "author_claim": "With (Delta q_k)^2 = 1/(2sk) and s = A/(4 G_N hbar), the connected two-point sum equals Li_2(e^{-2i/s})/(2s^2) (absolutely convergent for all s > 0), whereas differentiating to O(G_N^3) before taking N -> inf yields -(i/s^3) sum_{k=1}^N (1/k) = -(i/s^3)[log N + O(1)], and summing before expanding replaces log N with the finite term -i log(s)/s^3.", "symbolic_audit": "All algebra and asymptotics in Eqs. (4.32)-(4.34) are 100% EXACT: SymPy verifies (1/(2s^2 k^2)) exp(-2ik/s) = 1/(2*k**2)/s^2 + (-I/k)/s^3 + O(s^-4), and 50-digit mpmath confirms Li_2(e^{-2i/s})/(2s^2) = pi^2/(12 s^2) - i*ln(s)/s^3 - pi/(2s^3) + i*(ln 2 - 1)/s^3 + 1/(2s^4) + O(s^-5) (at s=10^4, residual * s^4 = 0.5000000000 -> 1/2!). CRITICAL PHYSICAL CAVEAT: The unshifted G_N -> 0 (phase -> 1) sum sum_{k=1}^inf 1/k^2 = pi^2/6 is ALREADY UV-CONVERGENT! The log N divergence in Eq. (4.34) is purely a limit-exchange artifact from Taylor-expanding a bounded oscillatory phase exp(-2ik/s) inside an already convergent 1/k^2 series; it does NOT resolve actual 4D two-loop Goroff-Sagnotti R^3 UV divergences in 2->2 graviton scattering.", "dimensional_check": "s = A/(4 G_N hbar) is dimensionless (c=1); q_k is dimensionless; Li_2(e^{-2i/s})/(2s^2) is dimensionless.", "limiting_cases": "Classical limit hbar -> 0 (or G_N -> 0): s -> infinity, amplitude -> pi^2/(12 s^2) = O(G_N^2 hbar^2 / A^2) -> 0 with a non-analytic -i*(ln s)/s^3 branch-point correction (hence 3rd derivative in G_N diverges at G_N=0+).", "numerical_checks": {"sympy_x2_coeff": "1/(2*k**2)", "sympy_x3_coeff": "-I/k", "asymptotic_checks_50dps": {"s=10": {"exact_re": 0.006703874007446236, "exact_im": -0.0026099935791511868, "err_after_O_s3": 5.000308755967453e-05, "err_after_O_s4": 5.556667170866072e-07, "scaled_err_s4": 0.5000308755967453}, "s=100": {"exact_re": 8.068090701561643e-05, "exact_im": -4.912028560994813e-06, "err_after_O_s3": 5.000003086431146e-09, "err_after_O_s4": 5.555566666717057e-12, "scaled_err_s4": 0.5000003086431146}, "s=1000": {"exact_re": 8.208967370973183e-07, "exact_im": -7.214608153977748e-09, "err_after_O_s3": 5.000000030864199e-13, "err_after_O_s4": 5.555555666666671e-17, "scaled_err_s4": 0.5000000030864199}, "s=10000": {"exact_re": 8.223099587914338e-09, "exact_im": -9.517193191971794e-12, "err_after_O_s3": 5.000000000308642e-17, "err_after_O_s4": 5.555555556666667e-22, "scaled_err_s4": 0.5000000000308642}}}, "max_residual": "5.56e-22 (math exact; toy 1/k^2 already UV-finite)"}, {"id": "C4", "source_group": "V. Chandrasekaran — arXiv:2611.34924v1", "source_file": "extracted_txt/2611.34924v1.txt", "citation": "Sec. 5.2, Eqs. (5.22)-(5.32), pp. 39-41; Footnotes 14 & 20", "title": "Relative Boost Correlator Ratio, tanh^2(eta/2) Reduction & Area Weight e^{-A/(4G_N hbar)}", "verdict": "Conditional / Hidden Assumption", "status_flag": "Unreviewed v1 preprint (Nov 2026); open questions explicitly flagged in Footnotes 14 & 20", "author_claim": "Boosting the right-sided graviton shear insertion by rapidity eta gives e^eta G_{sigma,0}(-d, e^eta d) / G_{sigma,0}(-d, d) = 4 e^eta / (1 + e^eta)^2, reducing the two-point magnitude by tanh^2(eta/2); analytically continuing the corner boost generator K = A/(8*pi*G_N) to eta = i*pi yields C_D^dagger C_D = P_D exp(-A/(4*G_N*hbar)) P_D, and contradiction with an infinite-dimensional narrow-area subspace proves dim H_D < infinity.", "symbolic_audit": "SymPy verifies every algebraic step with zero residual: (1) Boost ratio = cosh(eta/2)**(-2) = sech^2(eta/2); (2) Reduction 1 - sech^2(eta/2) = tanh^2(eta/2) identically; (3) Boost exponent i*eta*K/hbar = i*eta*s/(2*pi), and setting eta = i*pi yields exp(-A/(8*G_N*hbar)) for C_D and exp(-A/(4*G_N*hbar)) = exp(-A/(4*G_N*hbar)) for C_D^dagger C_D. CRITICAL CAVEATS (flagged by author): The main finiteness claim dim H_D < infinity depends on (a) unproved unitary equivalence across choices of pure state omega (Footnote 20 explicitly defers this); (b) dense-domain self-adjointness of the quadratic-form clock operator u_bar_* (Footnote 14); (c) validity of analytic continuation eta -> i*pi in the nonperturbative gluing amplitude.", "dimensional_check": "[K/hbar] = [A/(8*pi*G_N*hbar)] = 1 (dimensionless rapidity generator in c=1 units). Exact.", "limiting_cases": "Zero boost eta -> 0: ratio -> 1, reduction -> 0. Infinite boost |eta| -> infinity: ratio -> 0, reduction -> 1 (correlator completely suppressed across boosted separation).", "numerical_checks": {"sympy_boost_ratio": "cosh(eta/2)**(-2)", "sympy_reduction_identity": "1 - 4*e^eta/(1+e^eta)^2 == tanh^2(eta/2)", "sympy_C_D_exponent": "-A/(8*G_N*hbar)", "sympy_C_D_dag_C_D_exponent": "-A/(4*G_N*hbar)", "ratio_at_eta_1": 0.7864477329659274, "tanh_sq_at_eta_0p5": 0.2135522670340726}, "max_residual": "0 symbolic; finiteness theorem conditional on Footnotes 14 & 20"}, {"id": "C5", "source_group": "V. Chandrasekaran — arXiv:2611.34924v1", "source_file": "extracted_txt/2611.34924v1.txt", "citation": "Sec. 5.3, Eqs. (5.50)-(5.69), pp. 45-49", "title": "Black Hole Entropy, Inverse-Gaussian Identity (5.66), Schwarzschild Gauss Eq & Sen 106/45", "verdict": "Conditional / Hidden Assumption", "status_flag": "Unreviewed v1 preprint (Nov 2026); AI-assisted one-loop entropy derivation", "author_claim": "Inverse-Gaussian integral (5.66) equals 1 for all s > 0; Schwarzschild Gauss equation (5.67b) gives -2 R_abcd l^a n^b l^c n^d = R[q] on the bifurcation sphere; one-loop heat-kernel opening-angle variation yields log Tr(C_b^dag C_b) = (106/45) log s_b + O(1), fixing q = 257/302; changing from area to fixed mass (with angular momenta summed) gives (106/45) log s_b in agreement with Sen [34].", "symbolic_audit": "SymPy & 50-digit mpmath verify ALL internal equations identically: (1) Eq. (5.66) evaluates symbolically to 1 for all s > 0 (fixing naive scipy.quad's underflow at s=500 in test_vindication_and_qg.py: 50-digit error <= 0 up to s=10^6!); (2) Footnote 23 Eqs. (5.60)-(5.61): identity holds identically, giving q = 2*x**2/(x**2 + 1) and q/(2(1-q)) = -x**2/(x**2 - 1); (3) Exact 4D Schwarzschild Riemann check: R_trtr|_horizon = -1/r_h**2 => -2 R_lnln = 2/r_h**2 = R[q] (residual = 0!); (4) Exact rational algebra: (53/(45*(4pi)^2))*(8pi*8pi)*(1/2) = 106/45, solving q/(2(1-q)) = 106/45 + 1/2 yields q = 257/302 (implying x = sqrt(257/347) = 0.860601 < 1), and subtracting 1/2 for ds_b/sqrt(s_b) ~ dM yields 106/45. CAVEAT: Matching Sen's +106/45*ln(A) (= +212/45*ln(r_h)) relies on (a) using the local pure-gravity heat-kernel coefficient 53/45 (from Fursaev-Patrushev-Solodukhin [73]) and (b) summing over angular momenta rather than fixing J=0 (which otherwise shifts the coefficient by rotational zero modes), plus the unreviewed Lorentzian-to-conical opening-angle identification at S.", "dimensional_check": "s_b = A/(4 G_N hbar) = 4*pi*G_N*M^2/hbar is dimensionless (c=1); [R[q]*dA] = L^-2 * L^2 = 1; q dimensionless.", "limiting_cases": "Large black hole limit r_h / ell_P -> infinity (s -> infinity): log(Z_D,1)/<s> = O(log s / s) -> 0, so S(rho_D) / (A/(4 G_N hbar)) -> 1 (leading Bekenstein-Hawking area law).", "numerical_checks": {"eq566_symbolic": "1", "eq566_mpmath_50dps": {"s=0.5": {"value_50dps": "1.0", "abs_err": 0.0}, "s=5.0": {"value_50dps": "1.0", "abs_err": 0.0}, "s=50.0": {"value_50dps": "1.0", "abs_err": 0.0}, "s=500.0": {"value_50dps": "1.0", "abs_err": 0.0}, "s=1000000.0": {"value_50dps": "1.0", "abs_err": 0.0}}, "schwarzschild_R_lnln_horizon": "-1/r_h**2", "eq567b_residual": "0", "eq567c_coeff": "106/45", "eq568_q_exact": "257/302", "eq569_sen_coeff": "106/45", "implied_x_ratio": 0.8606009561717258}, "max_residual": "0 (50-digit exact; ensemble/conical assumptions)"}, {"id": "C6", "source_group": "V. Chandrasekaran — arXiv:2611.34924v1", "source_file": "extracted_txt/2611.34924v1.txt", "citation": "Sec. 5.4, Eqs. (5.75)-(5.77), pp. 50-51", "title": "Algebraic ER=EPR Thermofield Pairing & Horizon Correlator Integral (5.76)", "verdict": "Verified", "status_flag": "Unreviewed v1 preprint (Nov 2026); exact free-field/quadrupole TFD identities", "author_claim": "In the entangled Hartle-Hawking state |Psi_omega> ~ sum e^{-nb*omega}|n>_L|n*>_R, <a_L a_R> = 1/(2 sinh(b*omega)), and summing over horizon frequencies yields the exact integral -(c_perp/(u_L u_R)) int_0^inf nu*cos[nu*ln(u_L/u_R)]/sinh(pi*nu) dnu = -c_perp/(u_L + u_R)^2, reproducing the connected horizon two-point function and area-fluctuation correlator 2*c_perp^2/(u_L+u_R)^4.", "symbolic_audit": "SymPy verifies BOTH identities with zero symbolic residual: (1) Normalizing |Psi_omega> gives <a_L a_R> = 1/(2*sinh(bw)) = 1/(2*sinh(b*omega)); (2) Differentiating int_0^inf sin(alpha*nu)/sinh(pi*nu) dnu = (1/2)tanh(alpha/2) with respect to alpha = ln(u_L/u_R) yields (1/4)*sech^2(alpha/2) = u_L*u_R/(u_L + u_R)**2 = u_L*u_R/(u_L+u_R)^2 identically, so multiplying by -c_perp/(u_L*u_R) gives -c_perp/(u_L+u_R)^2! 50-digit mpmath quadrature confirms all 4 test pairs to <= 1.67e-52.", "dimensional_check": "[b*omega] = 1, [nu] = 1, [u_L] = [u_R] = L, [G_sigma] = [c_perp]/L^2, [(d^2 A/du^2)^2] = [c_perp^2]/L^4. Exact.", "limiting_cases": "Symmetric cut u_L = u_R = u: int_0^inf nu/sinh(pi*nu) dnu = 1/4 => G_sigma = -c_perp/(4 u^2) = -c_perp/(2u)^2. Zero-temperature limit b*omega -> inf: <a_L a_R> ~ e^{-b*omega} -> 0 (disentangled).", "numerical_checks": {"sympy_tfd_expect": "1/(2*sinh(b*omega)) (exact)", "sympy_integral_576": "u_L*u_R/(u_L+u_R)^2 (exact)", "mpmath_50dps_checks": {"uL=1.0,uR=1.0": {"lhs": "-0.25", "rhs": "-0.25", "abs_err": 0.0}, "uL=0.3,uR=2.7": {"lhs": "-0.1111111111111111", "rhs": "-0.1111111111111111", "abs_err": 1.6704779438076223e-52}, "uL=5.0,uR=0.2": {"lhs": "-0.03698224852071006", "rhs": "-0.03698224852071006", "abs_err": 8.352389719038111e-53}, "uL=10.0,uR=1.5": {"lhs": "-0.007561436672967864", "rhs": "-0.007561436672967864", "abs_err": 0.0}}}, "max_residual": "1.67e-52 (exact symbolic & 50-digit quadrature)"}, {"id": "C7", "source_group": "V. Chandrasekaran — arXiv:2611.34924v1", "source_file": "extracted_txt/2611.34924v1.txt", "citation": "Sec. 6.1-6.2, Eqs. (6.1)-(6.15), pp. 52-54", "title": "Semiclassical Limit, One-Loop Backreaction (6.13) & Contracted Bianchi Conservation (6.15)", "verdict": "Conditional / Hidden Assumption", "status_flag": "Unreviewed v1 preprint (Nov 2026); classical expansion exact, UV coincidence subtraction conditional", "author_claim": "Expanding E_ab[g_0 + eps*h] = eps*E^(1)[h] + eps^2*E^(2)[h,h] + O(eps^3) about a vacuum solution yields E^(1)[delta' delta g] = -2 E^(2)[delta g, delta' g] (Eq. 6.12), so the O(hbar) coherent-state expectation value obeys E_ab[g_bar] + <E^(2)_ab[h,h]>_G = O(hbar^2) (Eq. 6.13) with conserved quadratic source nabla^a E^(2)_ab[h,h] = 0 (Eq. 6.15).", "symbolic_audit": "SymPy explicitly expands the 4D Einstein tensor G_ab[eta + eps*h] through O(eps^2) for a transverse-traceless gravitational wave h_xx = -h_yy = f(t-z): (1) Linearized Einstein tensor E^(1)_ab[h] = 0 identically (4x4 zero matrix); (2) Quadratic backreaction source E^(2)_tt = f(t - z)*Subs(Derivative(f(_xi_1), (_xi_1, 2)), _xi_1, t - z) + Subs(Derivative(f(_xi_1), _xi_1), _xi_1, t - z)**2/2, E^(2)_tz = -f(t - z)*Subs(Derivative(f(_xi_1), (_xi_1, 2)), _xi_1, t - z) - Subs(Derivative(f(_xi_1), _xi_1), _xi_1, t - z)**2/2, E^(2)_zz = f(t - z)*Subs(Derivative(f(_xi_1), (_xi_1, 2)), _xi_1, t - z) + Subs(Derivative(f(_xi_1), _xi_1), _xi_1, t - z)**2/2 (exact Isaacson effective graviton stress-energy!); (3) Contracted background Bianchi divergence eta^(ac) d_c E^(2)_ab = [0, 0, 0, 0] identically (Eq. 6.15); (4) The factor of 1/2 in g_bar = g_0 + (1/2)(delta_I delta_J g) Sigma^IJ cancels the -2 in Eq. (6.12) to give +1 in Eq. (6.13). CAVEAT: Defining the coincidence limit <nabla_e h_ab nabla_f h_cd>_G (Eq. 6.14) without UV divergences requires fixed smearing / Hadamard vacuum subtraction (Appendix D.2), which remains unreviewed in this v1 preprint.", "dimensional_check": "[E_ab] = L^-2; [h] = 1 (dimensionless metric perturbation); [Sigma^IJ] = O(hbar); with c=1, [G_N hbar / L^2] = (ell_P/L)^2 is dimensionless, so O(hbar) backreaction scales as (ell_P/L)^2.", "limiting_cases": "Classical limit hbar -> 0: Sigma^IJ = O(hbar) -> 0, <E^(2)[h,h]>_G -> 0, recovering exact nonlinear vacuum Einstein equations G_ab[g_0] + Lambda g_0ab = 0 (Eq. 6.4).", "numerical_checks": {"sympy_E1_plane_wave": "0 (4x4 zero matrix)", "sympy_E2_tt": "f(t - z)*Subs(Derivative(f(_xi_1), (_xi_1, 2)), _xi_1, t - z) + Subs(Derivative(f(_xi_1), _xi_1), _xi_1, t - z)**2/2", "sympy_E2_tz": "-f(t - z)*Subs(Derivative(f(_xi_1), (_xi_1, 2)), _xi_1, t - z) - Subs(Derivative(f(_xi_1), _xi_1), _xi_1, t - z)**2/2", "sympy_E2_zz": "f(t - z)*Subs(Derivative(f(_xi_1), (_xi_1, 2)), _xi_1, t - z) + Subs(Derivative(f(_xi_1), _xi_1), _xi_1, t - z)**2/2", "sympy_bianchi_div_E2": ["0", "0", "0", "0"]}, "max_residual": "0 symbolic (4D Einstein tensor to O(eps^2)); UV coincidence renormalization unreviewed"}]};
+
+const VERDICT_META = {
+  "Verified": { cls: "v-verified", color: "#157F5B", kpiCls: "c-verified" },
+  "Conditional / Hidden Assumption": { cls: "v-cond", color: "#B45309", kpiCls: "c-cond" },
+  "Discrepancy / Fails Limit": { cls: "v-fail", color: "#C84B28", kpiCls: "c-fail" },
+  "Unverified / Heuristic": { cls: "v-unver", color: "#7A4B94", kpiCls: "c-unver" }
+};
+
+let state = {
+  group: "ALL",
+  verdict: "ALL",
+  query: "",
+  openIds: new Set(["A4", "B4", "C5"])
+};
+
+function esc(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderEnv() {
+  const e = AUDIT_DATA.environment;
+  document.getElementById("envStrip").innerHTML = [
+    `Python ${e.python}`,
+    `SymPy ${e.sympy}`,
+    `NumPy ${e.numpy}`,
+    `mpmath ${e.mpmath} (${e.mpmath_dps} digits)`,
+    `Total Audits: ${AUDIT_DATA.total_audits}`
+  ].map(s => `<span class="env-pill">${esc(s)}</span>`).join("");
+  document.getElementById("genTime").textContent = `Audit timestamp: ${AUDIT_DATA.generated_utc}`;
+}
+
+function renderKPIs() {
+  const vc = AUDIT_DATA.verdict_counts;
+  const items = [
+    { key: "ALL", label: "Total Audited", num: AUDIT_DATA.total_audits, sub: "Across 3 source corpora", cls: "c-accent" },
+    { key: "Verified", label: "Verified", num: vc["Verified"] || 0, sub: "Exact math & valid limits", cls: "c-verified" },
+    { key: "Conditional / Hidden Assumption", label: "Conditional", num: vc["Conditional / Hidden Assumption"] || 0, sub: "Math holds; caveats/assumptions", cls: "c-cond" },
+    { key: "Discrepancy / Fails Limit", label: "Discrepancy / Fails", num: vc["Discrepancy / Fails Limit"] || 0, sub: "Algebra, sign, limit, or stability fail", cls: "c-fail" },
+    { key: "Unverified / Heuristic", label: "Unverified / Heuristic", num: vc["Unverified / Heuristic"] || 0, sub: "Prose-only / refuted claim", cls: "c-unver" }
+  ];
+  const grid = document.getElementById("kpiGrid");
+  grid.innerHTML = items.map(it => `
+    <div class="kpi ${state.verdict === it.key ? "active" : ""}" data-verdict="${esc(it.key)}">
+      <div class="kpi-label">${esc(it.label)}</div>
+      <div class="kpi-num ${it.cls}">${it.num}</div>
+      <div class="kpi-sub">${esc(it.sub)}</div>
+    </div>
+  `).join("");
+  grid.querySelectorAll(".kpi").forEach(el => {
+    el.addEventListener("click", () => {
+      state.verdict = el.dataset.verdict;
+      renderAll();
+    });
+  });
+}
+
+function showChartFallback(id, htmlMsg) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.innerHTML = `<div class="offline-fallback"><div><strong style="color:#161B22;">Plotly.js CDN unavailable (offline mode)</strong><br/>${htmlMsg}</div></div>`;
+  }
+}
+
+function getAuditPrecisionMetric(a) {
+  const nc = a.numerical_checks || {};
+  switch (a.id) {
+    case "A1":
+      return { log10: -55, badge: "0 (exact symbolic)", detail: "All 7 rigid-sphere scaling ratios exact; conditional on Newtonian/rigid assumptions" };
+    case "A2":
+      return { log10: Math.log10(nc.k_rel_diff), badge: "1.22e-3 (k rounding)", detail: "k = 1.67e-5 vs 1.67204e-5 SI (0.12% rounding); Earth/Moon/GEO benchmarks match" };
+    case "A3":
+      return { log10: Math.log10(nc.SMBH_ratio_error_factor), badge: "21.43× SMBH error", detail: "SMBH ratio 214.3 vs ~10 (21.43× error); r_s/R = 2.0 strictly inside event horizon" };
+    case "A4":
+      return { log10: Math.log10(4.0), badge: "4× ODE/dim errors", detail: "4 compounding errors: dM/dR sign, /R→*R bug, dropped C1, flipped I > 0.4 MR²" };
+    case "A5":
+      return { log10: Math.log10(nc.compactness_rs_over_R), badge: "1.21e7× r_s/R", detail: "Compactness r_s/R = 1.21e7 (V_crit = 2,456c); 22.5× M_MW mismatch vs p. 10" };
+    case "B1": {
+      const err = nc.vht_nonlinear_3d_errors["Interior off-center (0.23, 0.71, 0.84)"];
+      return { log10: Math.log10(err), badge: "5.94e-7 (3D Duffy)", detail: "0 symbolic across Eqs. (5)-(22); 5.77e-17 center; 5.94e-7 20-pt Duffy off-center" };
+    }
+    case "B2":
+      return { log10: Math.log10(nc.total_center_err_from_vht), badge: "1.11e-15 (math exact)", detail: "Cube shielding math exact (1.11e-15); physically violates positive mass & curl g = 0" };
+    case "B3": {
+      const err = Math.max(nc.max_U_err, nc.max_W_err);
+      return { log10: Math.log10(err), badge: "5.55e-17 (float64)", detail: "Full IEEE-754 machine-precision match on both U_P & W_P across all 6 test points" };
+    }
+    case "B4":
+      return { log10: Math.log10(nc.amplification_12_rows), badge: "2.31e12× blowup", detail: "12-row Hadamard amplification = 2.31e12×; exact Von Neumann pole |λ(−π/2)| = ∞" };
+    case "B5":
+      return { log10: Math.log10(nc.k_err_vs_SPDSHT), badge: "3.38e-16 (SPDSHT)", detail: "All 15 SPDSHT.txt digits match (3.38e-16); conditional on Slide 19–20 tautology & fold" };
+    case "B6":
+      return { log10: Math.log10(nc.abs_residual), badge: "1.39e-7 (6-digit)", detail: "Exact Euler integral; p02/p01 = 0.72087386 vs 0.720874 (abs residual 1.39e-7)" };
+    case "B7":
+      return { log10: -55, badge: "0 (1D exact)", detail: "0 symbolic residual in 1D wave eq; fails naive constant-strength extension in 2D/3D" };
+    case "B8":
+      return { log10: 0, badge: "Unverified (ds²≡0)", detail: "Prose-only ECE excerpt; antisymmetric metric contraction dxᵀ·A·dx ≡ 0 identically" };
+    case "C1":
+      return { log10: -55, badge: "0 (exact symbolic)", detail: "Exact SymPy AdS2 Ricci scalar, null geodesics, 3 dilaton Hessian modes & dilation shift" };
+    case "C2":
+      return { log10: -55, badge: "0 (exact symbolic)", detail: "Exact SymPy 4D unimodular Raychaudhuri reduction (factor 1/8) & area bound" };
+    case "C3": {
+      const err = nc.asymptotic_checks_50dps["s=10000"].err_after_O_s4;
+      return { log10: Math.log10(err), badge: "5.56e-22 (50-dps)", detail: "50-digit Li_2 asymptotic check at s=10⁴; toy 1/k² sum already UV-finite at G_N=0" };
+    }
+    case "C4":
+      return { log10: -55, badge: "0 (exact symbolic)", detail: "Exact boost ratio sech²(η/2) & area weight; dim H_D < ∞ conditional on Footnotes 14 & 20" };
+    case "C5":
+      return { log10: -55, badge: "0 (50-dps exact)", detail: "Eq. (5.66)=1 to 50 digits up to s=10⁶ & Schwarzschild Gauss eq exact; Sen ensemble caveat" };
+    case "C6": {
+      const err = nc.mpmath_50dps_checks["uL=0.3,uR=2.7"].abs_err;
+      return { log10: Math.log10(err), badge: "1.67e-52 (50-dps)", detail: "Exact symbolic TFD pairing & 50-digit quadrature Eq. (5.76) ≤ 1.67e-52" };
+    }
+    case "C7":
+      return { log10: -55, badge: "0 (exact symbolic)", detail: "Exact 4D O(ε²) Einstein tensor & Bianchi conservation; UV coincidence subtraction unreviewed" };
+    default:
+      return { log10: 0, badge: a.max_residual || "N/A", detail: a.max_residual || "" };
+  }
+}
+
+function renderCharts() {
+  const groups = Object.keys(AUDIT_DATA.by_source_group);
+  const vOrder = ["Verified", "Conditional / Hidden Assumption", "Discrepancy / Fails Limit", "Unverified / Heuristic"];
+  const vShort = {
+    "Verified": "Verified",
+    "Conditional / Hidden Assumption": "Conditional",
+    "Discrepancy / Fails Limit": "Discrepancy / Fails",
+    "Unverified / Heuristic": "Unverified"
+  };
+
+  if (typeof Plotly === "undefined") {
+    const grpSummary = groups.map(g => {
+      const c = AUDIT_DATA.by_source_group[g];
+      return `${esc(g)}: ${c["Verified"] || 0}V / ${c["Conditional / Hidden Assumption"] || 0}C / ${c["Discrepancy / Fails Limit"] || 0}D / ${c["Unverified / Heuristic"] || 0}U`;
+    }).join("<br/>");
+    showChartFallback("groupChart", grpSummary);
+    showChartFallback("vindGainChart", "Exact Von Neumann spectral gain |&lambda;(&theta;)| = &radic;[(1&minus;sin&theta;)/(1+sin&theta;)] has an exact pole at &theta; = &minus;&pi;/2 (period-4 mode).");
+    showChartFallback("vindChart", "12-row Hadamard blowup: 1.12e-10 &rarr; 258.3 (2.31&times;10<sup>12</sup>&times; amplification for both p=0 and p=0.2).");
+    showChartFallback("precisionChart", "Verified/conditional symbolic &amp; numerical residuals span 0 to 1.22e-3; discrepancies span 4&times; (A4), 21.43&times; (A3), 1.21e7&times; (A5), and 2.31e12&times; (B4).");
+    return;
+  }
+
+  const plotCfg = { responsive: true, displaylogo: false };
+  const baseFont = { color: "#364152", family: "ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif", size: 11 };
+
+  // 1. Stacked horizontal bar chart by source corpus
+  const revGroups = [...groups].reverse();
+  const shortGroupLabels = revGroups.map(g => {
+    const total = Object.values(AUDIT_DATA.by_source_group[g]).reduce((a, b) => a + b, 0);
+    if (g.includes("Gravity & Spin")) return `Barry Hunt —<br>Gravity & Spin (${total})`;
+    if (g.includes("GENESIS")) return `Hunt / Jepps —<br>GENESIS & CFD (${total})`;
+    return `Chandrasekaran —<br>arXiv:2611.34924v1 (${total})`;
+  });
+
+  const groupTraces = vOrder.map(v => {
+    const xs = revGroups.map(g => AUDIT_DATA.by_source_group[g][v] || 0);
+    const custom = revGroups.map(g => {
+      const counts = AUDIT_DATA.by_source_group[g];
+      const tot = Object.values(counts).reduce((a, b) => a + b, 0);
+      const cnt = counts[v] || 0;
+      return `${g}<br>${v}: ${cnt} / ${tot} (${((100 * cnt) / tot).toFixed(1)}%)`;
+    });
+    return {
+      type: "bar",
+      orientation: "h",
+      name: vShort[v],
+      y: shortGroupLabels,
+      x: xs,
+      marker: { color: VERDICT_META[v].color, line: { color: "#FAF9F6", width: 1.2 } },
+      text: xs.map(c => (c > 0 ? String(c) : "")),
+      textposition: "inside",
+      insidetextanchor: "middle",
+      textfont: { color: "#FFFFFF", size: 12, weight: 700 },
+      customdata: custom,
+      hovertemplate: "%{customdata}<extra></extra>"
+    };
+  });
+
+  Plotly.react("groupChart", groupTraces, {
+    barmode: "stack",
+    paper_bgcolor: "#FFFFFF",
+    plot_bgcolor: "#FAF9F6",
+    font: baseFont,
+    margin: { l: 148, r: 16, t: 16, b: 64 },
+    xaxis: { title: "Number of Audited Derivations", dtick: 1, gridcolor: "#E8E5DD", zerolinecolor: "#C9C4B8", range: [0, 8.6] },
+    yaxis: { gridcolor: "rgba(0,0,0,0)", tickfont: { size: 10.8, color: "#161B22" } },
+    legend: { orientation: "h", x: 0.5, xanchor: "center", y: -0.26, bgcolor: "rgba(255,255,255,0.92)", font: { size: 10.2 } },
+    hovermode: "closest"
+  }, plotCfg);
+
+  // 2A. VINDICATION (B4) Exact Von Neumann Spectral Gain |lambda(theta)|
+  const thetaPi = [];
+  const gainVals = [];
+  const N = 400;
+  for (let i = 0; i <= N; i++) {
+    const tp = -1.0 + (2.0 * i) / N; // theta / pi in [-1, 1]
+    const th = tp * Math.PI;
+    if (Math.abs(tp + 0.5) < 0.008) {
+      thetaPi.push(tp);
+      gainVals.push(null); // clean asymptote break at theta = -pi/2
+    } else {
+      const s = Math.sin(th);
+      const g = Math.sqrt(Math.max(1 - s, 1e-12) / Math.max(1 + s, 1e-12));
+      thetaPi.push(tp);
+      gainVals.push(g);
+    }
+  }
+
+  Plotly.react("vindGainChart", [
+    {
+      x: thetaPi,
+      y: gainVals,
+      mode: "lines",
+      name: "|λ(θ)| = √[(1 − sin θ)/(1 + sin θ)]",
+      line: { color: "#C84B28", width: 2.6 },
+      hovertemplate: "θ = %{x:.3f}π rad<br>|λ(θ)| = %{y:.3g}<extra>Von Neumann Gain</extra>"
+    },
+    {
+      x: [-1, 1],
+      y: [1, 1],
+      mode: "lines",
+      name: "Neutral Stability |λ| = 1",
+      line: { color: "#157F5B", width: 1.6, dash: "dash" },
+      hoverinfo: "skip"
+    },
+    {
+      x: [-0.5, -0.5],
+      y: [0.05, 500],
+      mode: "lines",
+      name: "Period-4 Pole θ = −π/2 (|λ| → ∞)",
+      line: { color: "#B45309", width: 1.8, dash: "dot" },
+      hovertemplate: "Period-4 Pole: θ = −π/2<br>|λ(−π/2)| = ∞<extra></extra>"
+    }
+  ], {
+    paper_bgcolor: "#FFFFFF",
+    plot_bgcolor: "#FFFFFF",
+    font: baseFont,
+    margin: { l: 58, r: 16, t: 18, b: 46 },
+    xaxis: {
+      title: "Fourier Wavenumber θ / π",
+      range: [-1, 1],
+      tickvals: [-1, -0.5, 0, 0.5, 1],
+      ticktext: ["−π", "−π/2 (Pole)", "0", "+π/2", "+π"],
+      gridcolor: "#E8E5DD",
+      zerolinecolor: "#C9C4B8"
+    },
+    yaxis: {
+      title: "Amplification |λ(θ)| (Log)",
+      type: "log",
+      range: [-1.3, 2.7],
+      gridcolor: "#E8E5DD"
+    },
+    shapes: [
+      { type: "rect", xref: "x", yref: "paper", x0: -1, x1: 0, y0: 0, y1: 1, fillcolor: "rgba(239,68,68,0.09)", line: { width: 0 }, layer: "below" },
+      { type: "rect", xref: "x", yref: "paper", x0: 0, x1: 1, y0: 0, y1: 1, fillcolor: "rgba(34,197,94,0.05)", line: { width: 0 }, layer: "below" }
+    ],
+    annotations: [
+      {
+        xref: "x", yref: "paper", x: -0.47, y: 0.93, xanchor: "left", yanchor: "top", showarrow: false,
+        text: "Exact Pole θ = −π/2<br>(Period-4 Hadamard Blowup)",
+        font: { size: 10, color: "#92400E" },
+        bgcolor: "#FEF6E7", bordercolor: "#B45309", borderwidth: 1, borderpad: 4
+      },
+      {
+        xref: "x", yref: "paper", x: 0.5, y: 0.14, xanchor: "center", yanchor: "bottom", showarrow: false,
+        text: "Damped band |λ| ≤ 1",
+        font: { size: 9.8, color: "#157F5B" }
+      }
+    ],
+    legend: { x: 0.99, y: 0.99, xanchor: "right", yanchor: "top", bgcolor: "rgba(255,255,255,0.92)", bordercolor: "#C9C4B8", borderwidth: 1, font: { size: 9.4 } },
+    hovermode: "x unified"
+  }, plotCfg);
+
+  // 2B. VINDICATION (B4) 12-Row RMS Marching Explosion (p=0 & p=0.2)
+  const vData = AUDIT_DATA.existing_scripts_summary.test_vindication_and_qg;
+  const rows = vData.vindication_rms_p02.map((_, i) => i);
+  const rms0 = vData.vindication_rms_p0;
+  const rms02 = vData.vindication_rms_p02;
+  const amp02 = rms02.map(v => v / rms02[0]);
+
+  Plotly.react("vindChart", [
+    {
+      x: rows,
+      y: rms02,
+      mode: "lines+markers",
+      name: "p = 0.2 (6×6 Exponential Solver)",
+      line: { color: "#C84B28", width: 2.6 },
+      marker: { size: 6.5, color: "#C84B28" },
+      customdata: amp02,
+      hovertemplate: "Row %{x}<br>RMS (p=0.2): %{y:.3e}<br>Amplification: %{customdata:.2e}×<extra></extra>"
+    },
+    {
+      x: rows,
+      y: rms0,
+      mode: "lines+markers",
+      name: "p = 0 (Complex Quadratic Limit)",
+      line: { color: "#1E4D8C", width: 1.9, dash: "dash" },
+      marker: { size: 5, symbol: "square", color: "#1E4D8C" },
+      hovertemplate: "Row %{x}<br>RMS (p=0): %{y:.3e}<extra></extra>"
+    }
+  ], {
+    paper_bgcolor: "#FFFFFF",
+    plot_bgcolor: "#FFFFFF",
+    font: baseFont,
+    margin: { l: 62, r: 16, t: 18, b: 46 },
+    xaxis: { title: "Marching Row Index r", dtick: 2, gridcolor: "#E8E5DD", zerolinecolor: "#C9C4B8" },
+    yaxis: { title: "RMS Error (Log10 Scale)", type: "log", range: [-10.6, 3.0], gridcolor: "#E8E5DD" },
+    annotations: [{
+      xref: "x", yref: "y", x: 12, y: Math.log10(rms02[12]),
+      ax: -78, ay: 34, arrowcolor: "#B45309", arrowhead: 2,
+      text: `Row 12: ${rms02[12].toFixed(1)}<br>(2.31×10¹²× seed)`,
+      font: { size: 10.2, color: "#92400E" },
+      bgcolor: "#FEF6E7", bordercolor: "#B45309", borderwidth: 1, borderpad: 4
+    }],
+    legend: { x: 0.02, y: 0.98, xanchor: "left", yanchor: "top", bgcolor: "rgba(255,255,255,0.92)", bordercolor: "#C9C4B8", borderwidth: 1, font: { size: 9.5 } },
+    hovermode: "x unified"
+  }, plotCfg);
+
+  // 3. Numerical Residual & Verification Precision Overview (Log10 scale across all 20 audits)
+  const audits = AUDIT_DATA.audits;
+  const allIds = audits.map(a => a.id);
+  const precTraces = vOrder.map(v => {
+    const xs = [];
+    const ys = [];
+    const texts = [];
+    const customs = [];
+    audits.forEach(a => {
+      if (a.verdict !== v) return;
+      const m = getAuditPrecisionMetric(a);
+      xs.push(a.id);
+      ys.push(m.log10);
+      texts.push(m.badge);
+      customs.push(`<b>${a.id}: ${a.title}</b><br>Verdict: ${a.verdict}<br>Metric: ${m.badge}<br>${m.detail}<br><i>Click to open card</i>`);
+    });
+    if (v === "Unverified / Heuristic") {
+      return {
+        type: "scatter",
+        mode: "markers+text",
+        name: vShort[v],
+        x: xs,
+        y: ys,
+        marker: { color: VERDICT_META[v].color, size: 12, symbol: "diamond", line: { color: "#161B22", width: 1.4 } },
+        text: ["ds²≡0"],
+        textposition: "top center",
+        textfont: { color: "#7A4B94", size: 10 },
+        customdata: customs,
+        hovertemplate: "%{customdata}<extra></extra>"
+      };
+    }
+    return {
+      type: "bar",
+      name: vShort[v],
+      x: xs,
+      y: ys,
+      base: 0,
+      marker: { color: VERDICT_META[v].color, opacity: 0.88, line: { color: "#FAF9F6", width: 1 } },
+      customdata: customs,
+      hovertemplate: "%{customdata}<extra></extra>"
+    };
+  });
+
+  Plotly.react("precisionChart", precTraces, {
+    barmode: "overlay",
+    paper_bgcolor: "#FFFFFF",
+    plot_bgcolor: "#FFFFFF",
+    font: baseFont,
+    margin: { l: 88, r: 22, t: 24, b: 56 },
+    xaxis: {
+      title: "Audited Derivation ID (A1–A5 Hunt Draft · B1–B8 GENESIS/CFD · C1–C7 Chandrasekaran 2611.34924v1)",
+      categoryorder: "array",
+      categoryarray: allIds,
+      gridcolor: "#E8E5DD",
+      tickfont: { family: "ui-monospace, SFMono-Regular, Menlo, monospace", size: 11, color: "#161B22" }
+    },
+    yaxis: {
+      title: "Log₁₀ Residual / Discrepancy Factor",
+      range: [-59, 16],
+      tickvals: [-55, -50, -30, -16, -6, 0, 6, 12],
+      ticktext: ["0 (Exact)", "10⁻⁵⁰", "10⁻³⁰", "10⁻¹⁶ (fp64)", "10⁻⁶", "10⁰ (1×)", "10⁶×", "10¹²×"],
+      gridcolor: "#E8E5DD",
+      zeroline: true,
+      zerolinecolor: "#5C6778",
+      zerolinewidth: 1.6
+    },
+    shapes: [
+      { type: "line", xref: "paper", yref: "y", x0: 0, x1: 1, y0: -15.65, y1: -15.65, line: { color: "#1E4D8C", width: 1.2, dash: "dot" } },
+      { type: "line", xref: "paper", yref: "y", x0: 0, x1: 1, y0: -50, y1: -50, line: { color: "#157F5B", width: 1.2, dash: "dot" } },
+      { type: "rect", xref: "paper", yref: "y", x0: 0, x1: 1, y0: 0, y1: 16, fillcolor: "rgba(239,68,68,0.06)", line: { width: 0 }, layer: "below" }
+    ],
+    annotations: [
+      { xref: "paper", yref: "y", x: 0.995, y: 14.5, xanchor: "right", yanchor: "top", showarrow: false, text: "▲ Physical / Stability Discrepancies (> 1×)", font: { size: 10, color: "#B91C1C" } },
+      { xref: "paper", yref: "y", x: 0.995, y: -14.2, xanchor: "right", yanchor: "bottom", showarrow: false, text: "IEEE-754 float64 (~2.2×10⁻¹⁶)", font: { size: 9.5, color: "#1E4D8C" } },
+      { xref: "paper", yref: "y", x: 0.995, y: -48.6, xanchor: "right", yanchor: "bottom", showarrow: false, text: "50-digit mpmath (10⁻⁵⁰) & Exact Symbolic 0", font: { size: 9.5, color: "#157F5B" } }
+    ],
+    legend: { orientation: "h", x: 0.5, xanchor: "center", y: 1.07, bgcolor: "rgba(0,0,0,0)", font: { size: 10.6 } },
+    hovermode: "closest"
+  }, plotCfg);
+
+  const precEl = document.getElementById("precisionChart");
+  if (precEl && typeof precEl.on === "function") {
+    precEl.on("plotly_click", ev => {
+      if (!ev || !ev.points || !ev.points.length) return;
+      const id = ev.points[0].x;
+      if (!id) return;
+      state.group = "ALL";
+      state.verdict = "ALL";
+      state.query = "";
+      document.getElementById("searchBox").value = "";
+      state.openIds.add(id);
+      renderAll();
+      const card = document.querySelector(`.card[data-id="${id}"]`);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+}
+
+function renderFilters() {
+  const groups = ["ALL", ...Object.keys(AUDIT_DATA.by_source_group)];
+  const verdicts = ["ALL", "Verified", "Conditional / Hidden Assumption", "Discrepancy / Fails Limit", "Unverified / Heuristic"];
+
+  const gf = document.getElementById("groupFilters");
+  gf.innerHTML = `<span class="control-label">Source</span>` + groups.map(g => `
+    <button class="chip ${state.group === g ? "active" : ""}" data-group="${esc(g)}">${g === "ALL" ? "All Sources" : esc(g)}</button>
+  `).join("");
+  gf.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+    state.group = b.dataset.group;
+    renderAll();
+  }));
+
+  const vf = document.getElementById("verdictFilters");
+  vf.innerHTML = `<span class="control-label">Verdict</span>` + verdicts.map(v => `
+    <button class="chip ${state.verdict === v ? "active" : ""}" data-verdict="${esc(v)}">${v === "ALL" ? "All Verdicts" : esc(v)}</button>
+  `).join("");
+  vf.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+    state.verdict = b.dataset.verdict;
+    renderAll();
+  }));
+}
+
+function filteredAudits() {
+  const q = state.query.trim().toLowerCase();
+  return AUDIT_DATA.audits.filter(a => {
+    if (state.group !== "ALL" && a.source_group !== state.group) return false;
+    if (state.verdict !== "ALL" && a.verdict !== state.verdict) return false;
+    if (q) {
+      const hay = [
+        a.id, a.title, a.source_group, a.source_file, a.citation,
+        a.author_claim, a.symbolic_audit, a.dimensional_check,
+        a.limiting_cases, a.max_residual, a.verdict
+      ].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderCards() {
+  const list = filteredAudits();
+  document.getElementById("resultsMeta").textContent =
+    `Showing ${list.length} of ${AUDIT_DATA.total_audits} audited derivations (click any card to inspect claim vs. symbolic/numerical proof).`;
+
+  const container = document.getElementById("cardsContainer");
+  if (!list.length) {
+    container.innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);">No derivations match the current filters.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(a => {
+    const vm = VERDICT_META[a.verdict] || VERDICT_META["Unverified / Heuristic"];
+    const isOpen = state.openIds.has(a.id);
+    return `
+      <article class="card ${isOpen ? "open" : ""}" data-id="${esc(a.id)}">
+        <div class="card-head">
+          <div class="id-badge">${esc(a.id)}</div>
+          <div>
+            <h3 class="card-title">${esc(a.title)}</h3>
+            <div class="card-cite">${esc(a.source_file)} &mdash; ${esc(a.citation)}</div>
+            <div class="card-residual"><strong>Residual / Key Result:</strong> ${esc(a.max_residual)}</div>
+          </div>
+          <div class="verdict-pill ${vm.cls}">${esc(a.verdict)}</div>
+        </div>
+        <div class="card-body">
+          <div class="status-strip"><strong>Document Status:</strong> ${esc(a.status_flag)}</div>
+          <div class="split-cols">
+            <div class="box box-claim">
+              <div class="box-tag">(a) Author Claim &amp; Source Attribution</div>
+              <p>${esc(a.author_claim)}</p>
+              <div class="sub-h">Exact Citation</div>
+              <p style="font-family:var(--mono);font-size:12.5px;color:#1E4D8C;">${esc(a.source_file)}<br/>${esc(a.citation)}</p>
+            </div>
+            <div class="box box-audit">
+              <div class="box-tag">(b) Independent Symbolic &amp; Numerical Verification</div>
+              <div class="sub-h" style="margin-top:0;">Symbolic Algebra / Calculus / Tensor Proof</div>
+              <p>${esc(a.symbolic_audit)}</p>
+              <div class="sub-h">Dimensional Analysis</div>
+              <p>${esc(a.dimensional_check)}</p>
+              <div class="sub-h">Limiting Cases &amp; Physical Scope</div>
+              <p>${esc(a.limiting_cases)}</p>
+              <div class="sub-h">Computed Numerical Checks &amp; Residuals</div>
+              <pre class="num-box">${esc(JSON.stringify(a.numerical_checks, null, 2))}</pre>
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  container.querySelectorAll(".card-head").forEach(h => {
+    h.addEventListener("click", () => {
+      const card = h.closest(".card");
+      const id = card.dataset.id;
+      if (state.openIds.has(id)) state.openIds.delete(id);
+      else state.openIds.add(id);
+      card.classList.toggle("open");
+    });
+  });
+}
+
+function renderAll() {
+  renderKPIs();
+  renderFilters();
+  renderCards();
+}
+
+document.getElementById("searchBox").addEventListener("input", e => {
+  state.query = e.target.value;
+  renderCards();
+});
+document.getElementById("expandAllBtn").addEventListener("click", () => {
+  filteredAudits().forEach(a => state.openIds.add(a.id));
+  renderCards();
+});
+document.getElementById("collapseAllBtn").addEventListener("click", () => {
+  state.openIds.clear();
+  renderCards();
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  state.group = "ALL";
+  state.verdict = "ALL";
+  state.query = "";
+  document.getElementById("searchBox").value = "";
+  renderAll();
+});
+
+renderEnv();
+renderCharts();
+renderAll();
+</script>
+</body>
+</html>

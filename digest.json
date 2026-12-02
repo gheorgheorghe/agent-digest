@@ -4,9 +4,9 @@
     "site_subtitle": "Automated daily snapshot of active engineering, hardware DSP, radar ML, and research agent streams.",
     "timezone_label": "PST (UTC-8)",
     "lookback_hours": 24,
-    "generated_utc": "2026-12-02T09:12:45.833533+00:00",
-    "generated_local": "2026-12-02 01:12",
-    "generated_short": "Dec 02, 01:12 AM",
+    "generated_utc": "2026-12-02T09:29:43.902355+00:00",
+    "generated_local": "2026-12-02 01:29",
+    "generated_short": "Dec 02, 01:29 AM",
     "date_slug": "2026-12-02"
   },
   "stats": {
@@ -15,9 +15,9 @@
     "idle_recent": 1,
     "projects_total": 9,
     "projects_touched": 7,
-    "total_files_touched": 136,
-    "total_thumbnails": 16,
-    "total_media_kb": 377
+    "total_files_touched": 144,
+    "total_thumbnails": 12,
+    "total_media_kb": 965
   },
   "conversations": {
     "active": [],
@@ -28,7 +28,7 @@
         "run_state": "RUN_STATE_IDLE",
         "updated_utc": "2026-12-02T09:11:49.940420+00:00",
         "updated_local": "2026-12-02 01:11",
-        "age": "just now",
+        "age": "17m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       }
@@ -36,13 +36,83 @@
   },
   "projects": [
     {
+      "path": "olivier-schreiber-archive",
+      "name": "Aerospace & Vortex-Particle Archive",
+      "category": "Aerospace & Sim",
+      "repo_url": "https://github.com/gheorgheorghe/olivier-schreiber-archive",
+      "description": "Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator (open the full studies below for crisp interactive figures and live 3D wake physics).",
+      "studies": [
+        {
+          "label": "Aerospace Engineering & Thesis Archive",
+          "url": "reports/olivier-schreiber-archive/index.html"
+        },
+        {
+          "label": "Interactive 3D WebGL Vortex-Particle Lab",
+          "url": "reports/olivier-schreiber-archive/vpm-3d-lab.html"
+        }
+      ],
+      "next_steps": [
+        "Run verify_vpm_physics.js checks across rotor-airframe wake regimes and verify browser frame rates.",
+        "Spot-check mobile layout and chapter navigation in index.html and vpm-3d-lab.html.",
+        "Enable GitHub Pages on the dedicated olivier-schreiber-archive repository when editorial review is complete."
+      ],
+      "thumbnails": [],
+      "files_touched_24h": 4,
+      "latest_age": "just now",
+      "latest_local": "2026-12-02 01:29",
+      "recent_files": [
+        {
+          "path": "olivier-schreiber-archive/vpm-physics.js",
+          "updated_local": "2026-12-02 01:29",
+          "age": "just now"
+        },
+        {
+          "path": "olivier-schreiber-archive/vpm-3d-lab.html",
+          "updated_local": "2026-12-02 01:29",
+          "age": "just now"
+        },
+        {
+          "path": "olivier-schreiber-archive/vpm-3d-webgl.js",
+          "updated_local": "2026-12-02 01:23",
+          "age": "6m ago"
+        },
+        {
+          "path": "olivier-schreiber-archive/verify_vpm_physics.js",
+          "updated_local": "2026-12-02 00:42",
+          "age": "47m ago"
+        }
+      ]
+    },
+    {
       "path": "zub1cg-dsp-lab",
       "name": "ZUBoard 1CG FPGA DSP & Control Lab",
       "category": "Hardware & FPGA",
       "repo_url": "https://github.com/gheorgheorghe/zub1cg-dsp-lab",
       "description": "Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEMS gyro HIL, and radar DSP studies.",
+      "studies": [
+        {
+          "label": "Interactive Study Index (28)",
+          "url": "https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/"
+        },
+        {
+          "label": "Stage 1 Master Summary",
+          "url": "https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/gyro_land_summary.html"
+        },
+        {
+          "label": "R5F SelfCal & GN",
+          "url": "https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/r5f_autonomous_selfcal_gn.html"
+        },
+        {
+          "label": "Run & Flash Guide",
+          "url": "https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/fpga_run_and_flash_guide.html"
+        },
+        {
+          "label": "Build From Scratch",
+          "url": "https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/fpga_build_from_scratch_guide.html"
+        }
+      ],
       "next_steps": [
-        "Review and publish the new HTML run/flash and build-from-scratch guides in studies/.",
+        "Push updated Observatory Light study pages and R5F benchmark results to GitHub Pages.",
         "Run live-silicon R5F Gauss-Newton self-calibration against the generated HIL IMU datasets.",
         "Begin Stage 2 FMCW / Pulse-Doppler radar RTL pipeline and resource closure on XCZU1CG."
       ],
@@ -51,301 +121,130 @@
           "src": "media/zub1cg-dsp-lab/r5f-selfcal-gn-comparison.webp",
           "caption": "R5F Selfcal GN Comparison",
           "source_rel": "zub1cg-dsp-lab/studies/r5f_selfcal_gn_comparison.png",
-          "width": 640,
-          "height": 363,
-          "size_kb": 27
+          "width": 1200,
+          "height": 681,
+          "size_kb": 87
         },
         {
           "src": "media/zub1cg-dsp-lab/fpga-vivado-utilization-timing.webp",
           "caption": "FPGA Vivado Utilization Timing",
           "source_rel": "zub1cg-dsp-lab/studies/fpga_vivado_utilization_timing.png",
-          "width": 640,
-          "height": 264,
-          "size_kb": 20
+          "width": 1200,
+          "height": 495,
+          "size_kb": 57
         },
         {
           "src": "media/zub1cg-dsp-lab/zub1cg-board-annotated.webp",
           "caption": "ZUB1CG Board Annotated",
           "source_rel": "zub1cg-dsp-lab/studies/zub1cg_board_annotated.png",
-          "width": 640,
-          "height": 386,
-          "size_kb": 40
+          "width": 1200,
+          "height": 724,
+          "size_kb": 125
         }
       ],
-      "files_touched_24h": 85,
+      "files_touched_24h": 91,
       "latest_age": "just now",
-      "latest_local": "2026-12-02 01:12",
+      "latest_local": "2026-12-02 01:29",
       "recent_files": [
         {
-          "path": "zub1cg-dsp-lab/studies/r5f_selfcal_gn_bench.json",
-          "updated_local": "2026-12-02 01:12",
+          "path": "zub1cg-dsp-lab/rtl/radar_rf/sv_bram_corner_turn.sv",
+          "updated_local": "2026-12-02 01:29",
           "age": "just now"
         },
         {
-          "path": "zub1cg-dsp-lab/sw/r5f_realtime/test_selfcal_gn.c",
-          "updated_local": "2026-12-02 01:12",
+          "path": "zub1cg-dsp-lab/rtl/radar_rf/sv_fft_radix2.sv",
+          "updated_local": "2026-12-02 01:29",
           "age": "just now"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/thumbs/r5f_selfcal_gn.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/bug03_split_reg_tear.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/bug01_ddr.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/bug02_rgmii.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/quad_vacuum.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/pi_vs_pid.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/cvg_crash.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/fpga_build_guide.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/fpga_run_flash.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/advanced_phys.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/fpga_v2.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/adev_compare.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/diff_pairs.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/electrode_pins.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/silicon_paths.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/nav_hurdles.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/ringdown.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/cloverleaf64.png",
-          "updated_local": "2026-12-02 01:12",
-          "age": "just now"
-        }
-      ]
-    },
-    {
-      "path": "gpu-dsp-ml-lab",
-      "name": "GPU DSP & ML Radar Lab",
-      "category": "Radar & ML",
-      "repo_url": "",
-      "description": "KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070.",
-      "next_steps": [
-        "Finish evaluation plots and ROC curves for 02_radar_rdm_tbd_3dcnn.py (checkpoint 02_rdm_tbd.pt saved).",
-        "Train and benchmark 03_gyro_thermal_hysteresis_tcn.py against classical polynomial thermal compensation.",
-        "Export best Split-KalmanNet weights to fixed-point C/HLS for ZUBoard 1CG latency testing."
-      ],
-      "thumbnails": [
-        {
-          "src": "media/gpu-dsp-ml-lab/01-kalmannet.webp",
-          "caption": "Kalmannet",
-          "source_rel": "gpu-dsp-ml-lab/out/01_kalmannet.png",
-          "width": 640,
-          "height": 446,
-          "size_kb": 33
-        },
-        {
-          "src": "media/gpu-dsp-ml-lab/02-rdm-tbd.webp",
-          "caption": "RDM TBD",
-          "source_rel": "gpu-dsp-ml-lab/out/02_rdm_tbd.png",
-          "width": 640,
-          "height": 448,
-          "size_kb": 40
-        },
-        {
-          "src": "media/gpu-dsp-ml-lab/03-gyro-tcn.webp",
-          "caption": "Gyro TCN",
-          "source_rel": "gpu-dsp-ml-lab/out/03_gyro_tcn.png",
-          "width": 640,
-          "height": 448,
-          "size_kb": 33
-        }
-      ],
-      "files_touched_24h": 36,
-      "latest_age": "2m ago",
-      "latest_local": "2026-12-02 01:10",
-      "recent_files": [
-        {
-          "path": "gpu-dsp-ml-lab/out/gpu_dsp_ml_dashboard.html",
-          "updated_local": "2026-12-02 01:10",
+          "path": "zub1cg-dsp-lab/model/test_r5f_tcn_integration.py",
+          "updated_local": "2026-12-02 01:26",
           "age": "2m ago"
         },
         {
-          "path": "gpu-dsp-ml-lab/out/06_zu1cg_split_kalmannet_int8.json",
-          "updated_local": "2026-12-02 01:10",
-          "age": "2m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/06_zu1cg_split_kalmannet_int8.png",
-          "updated_local": "2026-12-02 01:10",
-          "age": "2m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_resource_budget.json",
-          "updated_local": "2026-12-02 01:10",
-          "age": "2m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_c_kalmannet",
-          "updated_local": "2026-12-02 01:10",
-          "age": "2m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_c_kalmannet.c",
-          "updated_local": "2026-12-02 01:10",
-          "age": "2m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_vectors.h",
-          "updated_local": "2026-12-02 01:10",
-          "age": "2m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet.c",
-          "updated_local": "2026-12-02 01:10",
-          "age": "2m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet_weights.h",
-          "updated_local": "2026-12-02 01:10",
-          "age": "2m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet.h",
-          "updated_local": "2026-12-02 01:10",
-          "age": "2m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/01_kalmannet.png",
-          "updated_local": "2026-12-02 01:10",
-          "age": "2m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/export_kalmannet_zu1cg.py",
-          "updated_local": "2026-12-02 01:08",
-          "age": "3m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/build_gpu_lab_report.py",
-          "updated_local": "2026-12-02 01:08",
+          "path": "zub1cg-dsp-lab/sw/r5f_realtime/src/main.c",
+          "updated_local": "2026-12-02 01:25",
           "age": "4m ago"
         },
         {
-          "path": "gpu-dsp-ml-lab/01_kalmannet_radar_tracker.py",
-          "updated_local": "2026-12-02 01:08",
-          "age": "4m ago"
+          "path": "zub1cg-dsp-lab/studies/fpga_3d_architecture.html",
+          "updated_local": "2026-12-02 01:24",
+          "age": "5m ago"
         },
         {
-          "path": "gpu-dsp-ml-lab/out/05_zu1cg_gyro_tcn_int8.json",
-          "updated_local": "2026-12-02 01:03",
-          "age": "8m ago"
+          "path": "zub1cg-dsp-lab/studies/silicon_drg_improvement_paths.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
         },
         {
-          "path": "gpu-dsp-ml-lab/out/05_zu1cg_gyro_tcn_int8.png",
-          "updated_local": "2026-12-02 01:03",
-          "age": "8m ago"
+          "path": "zub1cg-dsp-lab/studies/selfcal_tob_temp_dynamics.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
         },
         {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/zu1cg_resource_budget.json",
-          "updated_local": "2026-12-02 01:03",
-          "age": "8m ago"
+          "path": "zub1cg-dsp-lab/studies/ringdown_qfit_and_bias_realism.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
         },
         {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_c_streaming",
-          "updated_local": "2026-12-02 01:03",
-          "age": "8m ago"
+          "path": "zub1cg-dsp-lab/studies/pl_ps_devicetree_crash_course.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
         },
         {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_c_streaming.c",
-          "updated_local": "2026-12-02 01:03",
-          "age": "8m ago"
+          "path": "zub1cg-dsp-lab/studies/pi_vs_pid_cvg_explainer.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
         },
         {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_vectors.h",
-          "updated_local": "2026-12-02 01:03",
-          "age": "8m ago"
-        }
-      ]
-    },
-    {
-      "path": "gravity_papers",
-      "name": "Quantum Gravity Symbolic Audit",
-      "category": "Physics & Research",
-      "repo_url": "",
-      "description": "Symbolic (SymPy) and 50-digit numerical (mpmath) verification suite across theoretical gravity manuscripts (20 audits completed: 7 Verified, 8 Conditional, 4 Discrepancy, 1 Heuristic).",
-      "next_steps": [
-        "Triage the 4 flagged Discrepancy / Fails Limit derivations and document exact counterexamples.",
-        "Tighten boundary assumptions on the 8 Conditional derivations with explicit symbolic proofs.",
-        "Generate a clean HTML/Markdown summary report from audit_results.json using the Observatory theme."
-      ],
-      "thumbnails": [],
-      "files_touched_24h": 2,
-      "latest_age": "3m ago",
-      "latest_local": "2026-12-02 01:09",
-      "recent_files": [
-        {
-          "path": "gravity_papers/derivation_audit_explorer.html",
-          "updated_local": "2026-12-02 01:09",
-          "age": "3m ago"
+          "path": "zub1cg-dsp-lab/studies/nav_grade_drg_hurdles.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
         },
         {
-          "path": "gravity_papers/AGENTS.md",
-          "updated_local": "2026-12-02 00:52",
-          "age": "20m ago"
+          "path": "zub1cg-dsp-lab/studies/mems_gyro_hardware_startup_feasibility.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/index.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/hil_imu_ins_startracker.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/gyro_land_video.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/gyro_land_summary.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/fpga_run_and_flash_guide.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/fpga_fixed_point_vs_float64.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/fpga_build_from_scratch_guide.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/drg_sign_flip_physics_brief.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "6m ago"
         }
       ]
     },
@@ -355,6 +254,24 @@
       "category": "Radar & ML",
       "repo_url": "",
       "description": "2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.",
+      "studies": [
+        {
+          "label": "Neural vs. Classical Showdown (Plotly)",
+          "url": "reports/tracking-harness/neural_vs_classical_showdown.html"
+        },
+        {
+          "label": "Closed-Loop TBD Report",
+          "url": "reports/tracking-harness/closed_loop_tbd_report.html"
+        },
+        {
+          "label": "Neural Benchmark Report",
+          "url": "reports/tracking-harness/neural_benchmark_report.html"
+        },
+        {
+          "label": "Interactive Radar Explainer",
+          "url": "reports/tracking-harness/explainer.html"
+        }
+      ],
       "next_steps": [
         "Synthesize exported zu1cg_neural_tracker.c in Vitis HLS and verify DSP48E2 / BRAM estimates against real Vivado reports.",
         "Validate crossing multi-target track maintenance under low-SNR clutter masking.",
@@ -365,65 +282,258 @@
           "src": "media/tracking-harness/showdown-scenarios-rmse-nees.webp",
           "caption": "Showdown Scenarios RMSE NEES",
           "source_rel": "tracking_harness/out/showdown_scenarios_rmse_nees.png",
-          "width": 640,
-          "height": 408,
-          "size_kb": 19
+          "width": 1200,
+          "height": 764,
+          "size_kb": 53
         },
         {
           "src": "media/tracking-harness/showdown-zu1cg-resources.webp",
           "caption": "Showdown ZU1CG Resources",
           "source_rel": "tracking_harness/out/showdown_zu1cg_resources.png",
-          "width": 640,
-          "height": 213,
-          "size_kb": 12
+          "width": 1200,
+          "height": 400,
+          "size_kb": 31
         },
         {
           "src": "media/tracking-harness/showdown-trajectories.webp",
           "caption": "Showdown Trajectories",
           "source_rel": "tracking_harness/out/showdown_trajectories.png",
-          "width": 640,
-          "height": 417,
-          "size_kb": 29
+          "width": 1200,
+          "height": 782,
+          "size_kb": 84
         }
       ],
-      "files_touched_24h": 7,
-      "latest_age": "4m ago",
-      "latest_local": "2026-12-02 01:08",
+      "files_touched_24h": 9,
+      "latest_age": "just now",
+      "latest_local": "2026-12-02 01:29",
       "recent_files": [
+        {
+          "path": "tracking_harness/rdm_sensor.py",
+          "updated_local": "2026-12-02 01:29",
+          "age": "just now"
+        },
+        {
+          "path": "tracking_harness/radar_model.py",
+          "updated_local": "2026-12-02 01:29",
+          "age": "just now"
+        },
+        {
+          "path": "tracking_harness/out/zu1cg_neural_tracker/test_c_inference",
+          "updated_local": "2026-12-02 01:26",
+          "age": "3m ago"
+        },
         {
           "path": "tracking_harness/out/explainer.html",
           "updated_local": "2026-12-02 01:08",
-          "age": "4m ago"
+          "age": "21m ago"
         },
         {
           "path": "tracking_harness/make_explainer.py",
           "updated_local": "2026-12-02 01:05",
-          "age": "6m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/test_c_inference",
-          "updated_local": "2026-12-02 00:58",
-          "age": "14m ago"
+          "age": "23m ago"
         },
         {
           "path": "tracking_harness/out/neural_vs_classical_showdown.html",
           "updated_local": "2026-12-02 00:57",
-          "age": "15m ago"
+          "age": "32m ago"
         },
         {
           "path": "tracking_harness/test_zu1cg_export.py",
           "updated_local": "2026-12-02 00:56",
-          "age": "16m ago"
+          "age": "32m ago"
         },
         {
           "path": "tracking_harness/neural/showdown.py",
           "updated_local": "2026-12-02 00:56",
-          "age": "16m ago"
+          "age": "33m ago"
         },
         {
           "path": "tracking_harness/AGENTS.md",
           "updated_local": "2026-12-02 00:52",
+          "age": "37m ago"
+        }
+      ]
+    },
+    {
+      "path": "gravity_papers",
+      "name": "Quantum Gravity Symbolic Audit",
+      "category": "Physics & Research",
+      "repo_url": "",
+      "description": "Symbolic (SymPy) and 50-digit numerical (mpmath) verification suite across theoretical gravity manuscripts (20 audits completed: 7 Verified, 8 Conditional, 4 Discrepancy, 1 Heuristic).",
+      "studies": [
+        {
+          "label": "Derivation Audit Explorer (Plotly)",
+          "url": "reports/gravity-papers/derivation_audit_explorer.html"
+        }
+      ],
+      "next_steps": [
+        "Triage the 4 flagged Discrepancy / Fails Limit derivations and document exact counterexamples.",
+        "Tighten boundary assumptions on the 8 Conditional derivations with explicit symbolic proofs.",
+        "Keep derivation_audit_explorer.html synced as new symbolic checks are added."
+      ],
+      "thumbnails": [],
+      "files_touched_24h": 2,
+      "latest_age": "7m ago",
+      "latest_local": "2026-12-02 01:22",
+      "recent_files": [
+        {
+          "path": "gravity_papers/derivation_audit_explorer.html",
+          "updated_local": "2026-12-02 01:22",
+          "age": "7m ago"
+        },
+        {
+          "path": "gravity_papers/AGENTS.md",
+          "updated_local": "2026-12-02 00:52",
+          "age": "37m ago"
+        }
+      ]
+    },
+    {
+      "path": "gpu-dsp-ml-lab",
+      "name": "GPU DSP & ML Radar Lab",
+      "category": "Radar & ML",
+      "repo_url": "",
+      "description": "3D Split-KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070 with ZU1CG INT8 C99/HLS exports.",
+      "studies": [
+        {
+          "label": "Interactive 24-Chart Plotly Dashboard",
+          "url": "reports/gpu-dsp-ml-lab/gpu_dsp_ml_dashboard.html"
+        }
+      ],
+      "next_steps": [
+        "Synthesize exported 3D Split-KalmanNet and Gyro TCN C99/HLS kernels in Vitis HLS for XCZU1CG latency confirmation.",
+        "Benchmark 3D-CNN Track-Before-Detect against multi-target crossing clutter tracks.",
+        "Couple real vibes baseband I/Q waveforms directly into the Lab 02 3D-CNN evaluation harness."
+      ],
+      "thumbnails": [
+        {
+          "src": "media/gpu-dsp-ml-lab/01-kalmannet.webp",
+          "caption": "Kalmannet",
+          "source_rel": "gpu-dsp-ml-lab/out/01_kalmannet.png",
+          "width": 1200,
+          "height": 836,
+          "size_kb": 102
+        },
+        {
+          "src": "media/gpu-dsp-ml-lab/02-rdm-tbd.webp",
+          "caption": "RDM TBD",
+          "source_rel": "gpu-dsp-ml-lab/out/02_rdm_tbd.png",
+          "width": 1200,
+          "height": 840,
+          "size_kb": 112
+        },
+        {
+          "src": "media/gpu-dsp-ml-lab/03-gyro-tcn.webp",
+          "caption": "Gyro TCN",
+          "source_rel": "gpu-dsp-ml-lab/out/03_gyro_tcn.png",
+          "width": 1200,
+          "height": 840,
+          "size_kb": 89
+        }
+      ],
+      "files_touched_24h": 36,
+      "latest_age": "19m ago",
+      "latest_local": "2026-12-02 01:10",
+      "recent_files": [
+        {
+          "path": "gpu-dsp-ml-lab/out/gpu_dsp_ml_dashboard.html",
+          "updated_local": "2026-12-02 01:10",
+          "age": "19m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/06_zu1cg_split_kalmannet_int8.json",
+          "updated_local": "2026-12-02 01:10",
+          "age": "19m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/06_zu1cg_split_kalmannet_int8.png",
+          "updated_local": "2026-12-02 01:10",
+          "age": "19m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_resource_budget.json",
+          "updated_local": "2026-12-02 01:10",
+          "age": "19m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_c_kalmannet",
+          "updated_local": "2026-12-02 01:10",
+          "age": "19m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_c_kalmannet.c",
+          "updated_local": "2026-12-02 01:10",
+          "age": "19m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_vectors.h",
+          "updated_local": "2026-12-02 01:10",
+          "age": "19m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet.c",
+          "updated_local": "2026-12-02 01:10",
+          "age": "19m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet_weights.h",
+          "updated_local": "2026-12-02 01:10",
+          "age": "19m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet.h",
+          "updated_local": "2026-12-02 01:10",
+          "age": "19m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/01_kalmannet.png",
+          "updated_local": "2026-12-02 01:10",
+          "age": "19m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/export_kalmannet_zu1cg.py",
+          "updated_local": "2026-12-02 01:08",
           "age": "20m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/build_gpu_lab_report.py",
+          "updated_local": "2026-12-02 01:08",
+          "age": "21m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/01_kalmannet_radar_tracker.py",
+          "updated_local": "2026-12-02 01:08",
+          "age": "21m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/05_zu1cg_gyro_tcn_int8.json",
+          "updated_local": "2026-12-02 01:03",
+          "age": "25m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/05_zu1cg_gyro_tcn_int8.png",
+          "updated_local": "2026-12-02 01:03",
+          "age": "25m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/zu1cg_resource_budget.json",
+          "updated_local": "2026-12-02 01:03",
+          "age": "25m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_c_streaming",
+          "updated_local": "2026-12-02 01:03",
+          "age": "25m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_c_streaming.c",
+          "updated_local": "2026-12-02 01:03",
+          "age": "25m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_vectors.h",
+          "updated_local": "2026-12-02 01:03",
+          "age": "25m ago"
         }
       ]
     },
@@ -433,6 +543,12 @@
       "category": "Radar & RF",
       "repo_url": "",
       "description": "80x80 phased-array link budget, LFM baseband I/Q echo generator, and Range-Doppler Map processor.",
+      "studies": [
+        {
+          "label": "End-to-End RDM & Tracking Explainer",
+          "url": "reports/tracking-harness/explainer.html"
+        }
+      ],
       "next_steps": [
         "Couple subarray beamforming AoA NLS estimator outputs directly into tracking_harness benchmarks.",
         "Add realistic multipath / clutter ridge profiles shared with gpu-dsp-ml-lab."
@@ -442,35 +558,35 @@
           "src": "media/vibes/rdm.webp",
           "caption": "RDM",
           "source_rel": "vibes/out/rdm.png",
-          "width": 640,
-          "height": 320,
-          "size_kb": 37
+          "width": 1200,
+          "height": 600,
+          "size_kb": 155
         },
         {
           "src": "media/vibes/birdseye.webp",
           "caption": "Birdseye",
           "source_rel": "vibes/out/birdseye.png",
-          "width": 640,
-          "height": 320,
-          "size_kb": 10
+          "width": 1200,
+          "height": 600,
+          "size_kb": 31
         },
         {
           "src": "media/vibes/snr-vs-range.webp",
           "caption": "SNR Vs Range",
           "source_rel": "vibes/out/snr_vs_range.png",
-          "width": 640,
-          "height": 222,
-          "size_kb": 13
+          "width": 1200,
+          "height": 416,
+          "size_kb": 39
         }
       ],
       "files_touched_24h": 1,
-      "latest_age": "20m ago",
+      "latest_age": "37m ago",
       "latest_local": "2026-12-02 00:52",
       "recent_files": [
         {
           "path": "vibes/AGENTS.md",
           "updated_local": "2026-12-02 00:52",
-          "age": "20m ago"
+          "age": "37m ago"
         }
       ]
     },
@@ -479,75 +595,26 @@
       "name": "Scientific Editorial Report Theme",
       "category": "Tooling",
       "repo_url": "",
-      "description": "Standardized light/dark editorial palettes (Observatory, Quanta) and typography templates for engineering reports.",
+      "description": "Standardized Observatory Light editorial palette, CSS tokens, and reusable Matplotlib/Plotly preset (`observatory_light.py`) across all workspace reports.",
+      "studies": [
+        {
+          "label": "Report Standard & Colorscheme Studio",
+          "url": "reports/report-theme/studio.html"
+        }
+      ],
       "next_steps": [
-        "Extract the Observatory CSS tokens into a reusable stylesheet shared across FPGA, radar, and digest HTML reports.",
-        "Add matching Matplotlib rcParams preset so PNG plots inherit the same palette automatically."
+        "Keep observatory_light.py and studio.html aligned as the single source of truth for new reports.",
+        "Add automated CI/pre-commit check verifying new HTML/PNG reports default to Light theme."
       ],
       "thumbnails": [],
       "files_touched_24h": 1,
-      "latest_age": "21m ago",
+      "latest_age": "38m ago",
       "latest_local": "2026-12-02 00:51",
       "recent_files": [
         {
           "path": "report-theme/observatory_light.py",
           "updated_local": "2026-12-02 00:51",
-          "age": "21m ago"
-        }
-      ]
-    },
-    {
-      "path": "olivier-schreiber-archive",
-      "name": "Aerospace & Vortex-Particle Archive",
-      "category": "Aerospace & Sim",
-      "repo_url": "",
-      "description": "Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator.",
-      "next_steps": [
-        "Run verify_vpm_physics.js checks across rotor-airframe wake regimes and verify browser frame rates.",
-        "Spot-check mobile layout and chapter navigation in index.html and vpm-3d-lab.html.",
-        "Publish static archive to a dedicated GitHub Pages site when editorial review is complete."
-      ],
-      "thumbnails": [
-        {
-          "src": "media/olivier-schreiber-archive/fig1-3d-wake-views.webp",
-          "caption": "3D Wake Views",
-          "source_rel": "olivier-schreiber-archive/assets/fig1_3d_wake_views.png",
-          "width": 640,
-          "height": 329,
-          "size_kb": 16
-        },
-        {
-          "src": "media/olivier-schreiber-archive/fig2-physics-deep-dive.webp",
-          "caption": "Physics Deep Dive",
-          "source_rel": "olivier-schreiber-archive/assets/fig2_physics_deep_dive.png",
-          "width": 640,
-          "height": 242,
-          "size_kb": 16
-        }
-      ],
-      "files_touched_24h": 4,
-      "latest_age": "30m ago",
-      "latest_local": "2026-12-02 00:42",
-      "recent_files": [
-        {
-          "path": "olivier-schreiber-archive/verify_vpm_physics.js",
-          "updated_local": "2026-12-02 00:42",
-          "age": "30m ago"
-        },
-        {
-          "path": "olivier-schreiber-archive/vpm-physics.js",
-          "updated_local": "2026-12-02 00:42",
-          "age": "30m ago"
-        },
-        {
-          "path": "olivier-schreiber-archive/vpm-3d-lab.html",
-          "updated_local": "2026-12-02 00:41",
-          "age": "31m ago"
-        },
-        {
-          "path": "olivier-schreiber-archive/vpm-3d-webgl.js",
-          "updated_local": "2026-12-02 00:40",
-          "age": "32m ago"
+          "age": "38m ago"
         }
       ]
     },
@@ -556,29 +623,18 @@
       "name": "3D Lagrangian Vortex-Particle Solver",
       "category": "Aerospace & Sim",
       "repo_url": "",
-      "description": "Standalone Python recreation of the 1990 3D rotor-airframe vortex-particle wake solver and report.",
+      "description": "Standalone Python recreation of the 1990 3D rotor-airframe vortex-particle wake solver and full-resolution illustrated study report.",
+      "studies": [
+        {
+          "label": "1990 Rotor-Airframe VPM Retrospective Report",
+          "url": "reports/schreiber-1990-vpm/schreiber_1990_vpm_report.html"
+        }
+      ],
       "next_steps": [
         "Cross-validate Python reference wake trajectories against the browser WebGL solver in olivier-schreiber-archive.",
         "Archive final rendered HTML report and figures alongside the thesis notes."
       ],
-      "thumbnails": [
-        {
-          "src": "media/schreiber-1990-vpm/fig1-3d-wake-views.webp",
-          "caption": "3D Wake Views",
-          "source_rel": "schreiber_1990_vpm/fig1_3d_wake_views.png",
-          "width": 640,
-          "height": 329,
-          "size_kb": 16
-        },
-        {
-          "src": "media/schreiber-1990-vpm/fig2-physics-deep-dive.webp",
-          "caption": "Physics Deep Dive",
-          "source_rel": "schreiber_1990_vpm/fig2_physics_deep_dive.png",
-          "width": 640,
-          "height": 242,
-          "size_kb": 16
-        }
-      ],
+      "thumbnails": [],
       "files_touched_24h": 0,
       "latest_age": "no changes in 24h",
       "latest_local": "\u2014",
@@ -590,6 +646,7 @@
       "category": "Tooling",
       "repo_url": "",
       "description": "Custom 2-line terminal statusline reporting session cost, CPU/RAM/disk, context window, and quota.",
+      "studies": [],
       "next_steps": [
         "Activate via `/statusline /gemini/agy_statusline.py` and verify live quota countdown & cost formatting.",
         "Add optional badge showing last agent-digest publish status."
