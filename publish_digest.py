@@ -1293,8 +1293,7 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       const root = document.documentElement;
       const btn = document.getElementById('themeBtn');
       const saved = localStorage.getItem('digest-theme');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const initial = saved || (prefersDark ? 'dark' : 'light');
+      const initial = saved === 'dark' ? 'dark' : 'light';
       function apply(t) {{
         root.setAttribute('data-theme', t);
         btn.textContent = t === 'dark' ? 'Light' : 'Dark';
