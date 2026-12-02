@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3D WebGL Rotor-Airframe Vortex-Particle Lab — Schreiber &amp; Komerath (1990)</title>
   <meta name="description" content="Real-time zero-dependency 3D WebGL Lagrangian vortex-particle rotor-airframe laboratory faithful to Dr. Olivier Schreiber's 1990 Georgia Tech PhD thesis." />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" async id="plotly-cdn-script"></script>
   <style>
-    :root {
+    :root,
+    html[data-theme="light"] {
       --bg-deep: #FAF9F6;
       --bg-panel: #FFFFFF;
       --bg-card: #F2F0EA;
@@ -23,6 +25,22 @@
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-serif: Georgia, "Times New Roman", serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg-deep: #0E131B;
+      --bg-panel: #151C28;
+      --bg-card: #1C2536;
+      --border: #28354B;
+      --border-hi: #3B4E6E;
+      --ink: #EEF2F7;
+      --ink-soft: #C8D3E3;
+      --muted: #8FA0B8;
+      --accent: #5FA8F5;
+      --accent-blue: #2563EB;
+      --coral: #F2724B;
+      --teal: #34D399;
+      --amber: #F59E0B;
     }
 
     * { box-sizing: border-box; }
@@ -90,7 +108,7 @@
       font-family: var(--font-serif);
       font-size: 1.05rem;
       font-weight: 700;
-      color: #161B22;
+      color: var(--ink);
     }
 
     .engine-badge {
@@ -217,14 +235,15 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
+      overflow-y: auto;
       position: relative;
-      background: #FAF9F6;
+      background: var(--bg-deep);
     }
 
     .stage-wrap {
-      flex: 1;
+      flex: 1 0 430px;
       position: relative;
-      min-height: 360px;
+      min-height: 410px;
       overflow: hidden;
     }
 
@@ -361,13 +380,252 @@
       font-family: var(--font-mono);
       font-size: 0.90rem;
       font-weight: 700;
-      color: #161B22;
+      color: var(--ink);
     }
 
     .telem-sub {
       font-family: var(--font-mono);
       font-size: 0.65rem;
       color: var(--accent);
+    }
+
+    /* Floating 2D Screen-Space Microphone Probe Labels */
+    #probe-labels-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 6;
+    }
+
+    .probe-pin-label {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -125%);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(22, 27, 34, 0.16);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: #161B22;
+      white-space: nowrap;
+      will-change: transform;
+    }
+    .probe-pin-label.selected {
+      box-shadow: 0 0 0 2.5px rgba(30, 77, 140, 0.28), 0 3px 8px rgba(22, 27, 34, 0.22);
+    }
+    .probe-pin-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Live Fuselage BVI Microphone Probes Panel */
+    .bvi-panel {
+      background: var(--bg-panel);
+      border-top: 2px solid var(--border);
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .bvi-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .bvi-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bvi-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bvi-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(21, 127, 91, 0.12);
+      color: var(--teal);
+      border: 1px solid rgba(21, 127, 91, 0.30);
+    }
+
+    .bvi-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bvi-tab-btn, .bvi-act-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s;
+      font-family: var(--font-sans);
+    }
+    .bvi-tab-btn:hover, .bvi-act-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .bvi-tab-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .bvi-chips-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .probe-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 0.73rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .probe-chip:hover {
+      border-color: var(--border-hi);
+      background: var(--bg-panel);
+    }
+    .probe-chip.selected {
+      box-shadow: 0 0 0 1.5px var(--accent);
+      background: var(--bg-panel);
+    }
+    .probe-chip-name {
+      font-weight: 700;
+    }
+    .probe-chip-val {
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      color: var(--ink-soft);
+    }
+    .probe-chip-p2p {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--muted);
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(30, 77, 140, 0.08);
+    }
+    .probe-chip-del {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.90rem;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .probe-chip-del:hover {
+      color: #B91C1C;
+      background: rgba(185, 28, 28, 0.10);
+    }
+
+    .probe-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--accent);
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px dashed rgba(30, 77, 140, 0.40);
+      background: rgba(30, 77, 140, 0.05);
+    }
+
+    .bvi-plots-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .bvi-plots-grid.mode-wave { grid-template-columns: 1fr; }
+    .bvi-plots-grid.mode-spec { grid-template-columns: 1fr; }
+    .bvi-plots-grid.mode-wave #bvi-spec-card { display: none; }
+    .bvi-plots-grid.mode-spec #bvi-wave-card { display: none; }
+
+    .bvi-plot-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px 4px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .bvi-plot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+      padding: 0 4px;
+    }
+    .bvi-plot-head strong {
+      color: var(--ink);
+      font-size: 0.72rem;
+    }
+
+    .bvi-plot-box {
+      width: 100%;
+      height: 225px;
+      position: relative;
+    }
+    .bvi-plot-box canvas.bvi-fallback-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .bvi-plots-grid { grid-template-columns: 1fr; }
     }
 
     /* Right Control Panel */
@@ -548,6 +806,7 @@
         <button class="pb-btn" id="lab-step">Step +9&deg;</button>
         <button class="pb-btn" id="lab-333" title="Exact Fig. 4 &amp; 7 azimuth">Snap &psi;=333&deg;</button>
         <button class="pb-btn" id="lab-reset">Reset</button>
+        <button class="pb-btn" id="theme-toggle" title="Toggle Observatory Light / Dark theme">Dark</button>
       </div>
     </div>
   </header>
@@ -556,6 +815,7 @@
     <section class="viewport-col">
       <div class="stage-wrap">
         <canvas id="lab-canvas"></canvas>
+        <div id="probe-labels-layer" aria-hidden="true"></div>
 
         <div class="overlay-top-left">
           <div class="event-pill" id="lab-event">Initializing 3D VPM wake...</div>
@@ -580,7 +840,7 @@
         </div>
 
         <div class="overlay-bottom-right">
-          Drag: Orbit &bull; Shift/Right-Drag: Pan &bull; Scroll/Pinch: Zoom &bull; Dbl-Click: Reset
+          Click Fuselage: Place Mic Probe &bull; Drag: Orbit &bull; Shift/Right-Drag: Pan &bull; Scroll: Zoom
         </div>
       </div>
 
@@ -616,6 +876,43 @@
           <span class="telem-sub" id="tel-inflow">&lambda; = 0.047</span>
         </div>
       </div>
+
+      <!-- Live Synchronized Plotly.js BVI Fuselage Microphone Probes Panel -->
+      <section class="bvi-panel" aria-label="Live Fuselage BVI Microphone Probes">
+        <div class="bvi-header">
+          <div class="bvi-title-group">
+            <h2 class="bvi-title">Live Fuselage BVI Microphone Probes — Unsteady C<sub>p</sub>(&psi;) &amp; Harmonic Spectrum</h2>
+            <span class="bvi-badge" id="bvi-engine-pill">Canvas Ready</span>
+          </div>
+          <div class="bvi-controls">
+            <button class="bvi-tab-btn active" data-bvimode="split">Split View</button>
+            <button class="bvi-tab-btn" data-bvimode="wave">Waveform C<sub>p</sub>(&psi;)</button>
+            <button class="bvi-tab-btn" data-bvimode="spec">Harmonic Spectrum</button>
+            <button class="bvi-act-btn" id="btn-reset-probes" title="Restore 3 preset microphone stations">Reset Probes</button>
+            <button class="bvi-act-btn" id="btn-clear-probes" title="Remove all microphone probes">Clear All</button>
+          </div>
+        </div>
+
+        <div class="bvi-chips-bar" id="bvi-probe-chips"></div>
+
+        <div class="bvi-plots-grid" id="bvi-plots-grid">
+          <div class="bvi-plot-card" id="bvi-wave-card">
+            <div class="bvi-plot-head">
+              <strong>Unsteady Surface Pressure C<sub>p</sub>(&psi;) vs. Rotor Azimuth</strong>
+              <span id="bvi-wave-meta">Rolling 720&deg; (2 rev) &bull; Unsteady Bernoulli</span>
+            </div>
+            <div class="bvi-plot-box" id="bvi-wave-plot"></div>
+          </div>
+
+          <div class="bvi-plot-card" id="bvi-spec-card">
+            <div class="bvi-plot-head">
+              <strong>Blade-Passage &amp; BVI Harmonic Spectrum (1P&ndash;10P)</strong>
+              <span id="bvi-spec-meta">BPF = 2/rev</span>
+            </div>
+            <div class="bvi-plot-box" id="bvi-spec-plot"></div>
+          </div>
+        </div>
+      </section>
     </section>
 
     <aside class="control-sidebar">
@@ -749,6 +1046,10 @@
             <input type="checkbox" id="chk-grid" checked />
             <span>BEM Surface Panel Grid Overlay</span>
           </label>
+          <label class="chk-row">
+            <input type="checkbox" id="chk-probes" checked />
+            <span>3D Fuselage BVI Microphone Probes</span>
+          </label>
         </div>
       </div>
 
@@ -773,6 +1074,14 @@
       "use strict";
       const canvas = document.getElementById("lab-canvas");
       const cpCanvas = document.getElementById("lab-cp-canvas");
+      const probeLabelsLayer = document.getElementById("probe-labels-layer");
+      const probeChipsEl = document.getElementById("bvi-probe-chips");
+      const wavePlotEl = document.getElementById("bvi-wave-plot");
+      const specPlotEl = document.getElementById("bvi-spec-plot");
+      const bviEnginePill = document.getElementById("bvi-engine-pill");
+      const bviWaveMeta = document.getElementById("bvi-wave-meta");
+      const bviSpecMeta = document.getElementById("bvi-spec-meta");
+      const bviPlotsGrid = document.getElementById("bvi-plots-grid");
 
       const sim = window.VPMPhysics.createSimulation({
         mu: 0.10,
@@ -786,6 +1095,38 @@
       // Exact 77 steps -> psi = 333 deg (Figs. 4 & 7 of Schreiber & Komerath 1990)
       sim.reset(77);
 
+      let selectedProbeId = null;
+      let lastPlotUpdateMs = 0;
+      let plotlyUpgraded = false;
+      const labelNodeMap = new Map();
+
+      function syncProbeLabelsOverlay(projected) {
+        const seen = new Set();
+        for (let i = 0; i < projected.length; i++) {
+          const item = projected[i];
+          seen.add(item.id);
+          let el = labelNodeMap.get(item.id);
+          if (!el) {
+            el = document.createElement("div");
+            el.className = "probe-pin-label";
+            el.innerHTML = `<span class="probe-pin-dot"></span><span class="probe-pin-id"></span>`;
+            probeLabelsLayer.appendChild(el);
+            labelNodeMap.set(item.id, el);
+          }
+          el.style.borderColor = item.color;
+          el.style.transform = `translate3d(${item.x.toFixed(1)}px, ${item.y.toFixed(1)}px, 0) translate(-50%, -125%)`;
+          el.classList.toggle("selected", Boolean(item.selected));
+          el.firstChild.style.backgroundColor = item.color;
+          el.lastChild.textContent = item.id;
+        }
+        labelNodeMap.forEach((el, id) => {
+          if (!seen.has(id)) {
+            el.remove();
+            labelNodeMap.delete(id);
+          }
+        });
+      }
+
       const scene = window.VPMWebGL.createScene(canvas, sim, {
         showCpHeatmap: true,
         showBemGrid: true,
@@ -794,7 +1135,34 @@
         showHalos: true,
         showStreamlines: false,
         showImageGhosts: false,
-        colorMode: "blade"
+        showProbes: true,
+        colorMode: "blade",
+        onOverlayUpdate: syncProbeLabelsOverlay,
+        onFuselageClick: function (hit) {
+          const added = sim.addProbe(hit);
+          if (added) {
+            selectedProbeId = added.id;
+            scene.setSelectedProbe(added.id);
+            renderProbeChips();
+            updateBviPlots(true);
+          } else {
+            // Briefly pulse hint badge when max probes reached
+            const hint = probeChipsEl.querySelector(".probe-hint-pill");
+            if (hint) {
+              hint.style.borderColor = "#C84B28";
+              hint.style.color = "#C84B28";
+              setTimeout(() => {
+                hint.style.borderColor = "";
+                hint.style.color = "";
+              }, 700);
+            }
+          }
+        },
+        onProbeSelect: function (probe) {
+          selectedProbeId = probe ? probe.id : null;
+          scene.setSelectedProbe(selectedProbeId);
+          renderProbeChips();
+        }
       });
 
       const badge = document.getElementById("engine-badge");
@@ -803,6 +1171,481 @@
       let playing = true;
       let speedMult = 1.0;
       let stepAccum = 0;
+
+      function getPlotThemeTokens() {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          return {
+            paper: "#151C28",
+            plot: "#151C28",
+            ink: "#EEF2F7",
+            inkSoft: "#C8D3E3",
+            grid: "#28354B",
+            zero: "#3B4E6E",
+            hoverBg: "#1C2536",
+            hoverBorder: "#3B4E6E",
+            cursor: "#5FA8F5",
+            bpfBand: "rgba(95, 168, 245, 0.14)"
+          };
+        }
+        return {
+          paper: "#FFFFFF",
+          plot: "#FFFFFF",
+          ink: "#161B22",
+          inkSoft: "#364152",
+          grid: "#E8E5DD",
+          zero: "#C9C4B8",
+          hoverBg: "#FFFFFF",
+          hoverBorder: "#C9C4B8",
+          cursor: "#1E4D8C",
+          bpfBand: "rgba(30, 77, 140, 0.09)"
+        };
+      }
+
+      function renderProbeChips() {
+        const maxP = window.VPMPhysics.MAX_PROBES || 6;
+        const probes = sim.probes || [];
+        probeChipsEl.innerHTML = "";
+
+        for (let i = 0; i < probes.length; i++) {
+          const p = probes[i];
+          const chip = document.createElement("div");
+          chip.className = "probe-chip" + (selectedProbeId === p.id ? " selected" : "");
+          chip.style.borderLeftColor = p.color;
+          chip.title = `3D Position (${p.x.toFixed(2)}, ${p.y.toFixed(2)}, ${p.z.toFixed(2)}) R — Click to highlight`;
+
+          const cpStr = `${p.lastCp >= 0 ? "+" : ""}${(p.lastCp || 0).toFixed(2)}`;
+          const p2pStr = `Δ${(p.cpP2P || 0).toFixed(2)}`;
+
+          chip.innerHTML =
+            `<span class="probe-pin-dot" style="background:${p.color};"></span>` +
+            `<span class="probe-chip-name">${p.id}</span>` +
+            `<span>${p.shortLabel}</span>` +
+            `<span class="probe-chip-val">C<sub>p</sub> ${cpStr}</span>` +
+            `<span class="probe-chip-p2p" title="Peak-to-peak unsteady ΔCp">${p2pStr}</span>` +
+            `<button type="button" class="probe-chip-del" aria-label="Remove ${p.id}" title="Remove ${p.id}">&times;</button>`;
+
+          chip.addEventListener("click", (ev) => {
+            if (ev.target && ev.target.classList.contains("probe-chip-del")) {
+              sim.removeProbe(p.id);
+              if (selectedProbeId === p.id) {
+                selectedProbeId = null;
+                scene.setSelectedProbe(null);
+              }
+              renderProbeChips();
+              updateBviPlots(true);
+              return;
+            }
+            selectedProbeId = (selectedProbeId === p.id) ? null : p.id;
+            scene.setSelectedProbe(selectedProbeId);
+            renderProbeChips();
+          });
+          probeChipsEl.appendChild(chip);
+        }
+
+        const hint = document.createElement("span");
+        hint.className = "probe-hint-pill";
+        hint.textContent = probes.length >= maxP
+          ? `Max ${maxP}/${maxP} probes active — remove one to add`
+          : `+ Click fuselage to place (${probes.length}/${maxP})`;
+        probeChipsEl.appendChild(hint);
+      }
+
+      function ensureFallbackCanvas(container) {
+        let c = container.querySelector("canvas.bvi-fallback-canvas");
+        if (!c) {
+          container.innerHTML = "";
+          c = document.createElement("canvas");
+          c.className = "bvi-fallback-canvas";
+          container.appendChild(c);
+        }
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = container.getBoundingClientRect();
+        const cssW = Math.max(240, Math.round(rect.width || 420));
+        const cssH = Math.max(160, Math.round(rect.height || 225));
+        if (c.width !== Math.round(cssW * dpr) || c.height !== Math.round(cssH * dpr)) {
+          c.width = Math.round(cssW * dpr);
+          c.height = Math.round(cssH * dpr);
+        }
+        return { canvas: c, ctx: c.getContext("2d"), W: cssW, H: cssH, dpr: dpr };
+      }
+
+      function drawBviWaveformFallback(probes, curPsiDeg, th) {
+        const { ctx, W, H, dpr } = ensureFallbackCanvas(wavePlotEl);
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.fillStyle = th.plot;
+        ctx.fillRect(0, 0, W, H);
+
+        const padL = 44, padR = 14, padT = 16, padB = 28;
+        const pw = W - padL - padR, ph = H - padT - padB;
+
+        if (!probes.length) {
+          ctx.fillStyle = th.inkSoft;
+          ctx.font = "12px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Click anywhere on the 3D fuselage to place a BVI microphone probe.", W * 0.5, H * 0.5);
+          ctx.restore();
+          return;
+        }
+
+        const xMax = Math.max(360, curPsiDeg);
+        const xMin = Math.max(0, xMax - 720);
+        let yMin = Infinity, yMax = -Infinity;
+        for (const p of probes) {
+          for (const pt of p.history) {
+            if (pt.cp < yMin) yMin = pt.cp;
+            if (pt.cp > yMax) yMax = pt.cp;
+          }
+        }
+        if (!Number.isFinite(yMin)) { yMin = -1.5; yMax = 1.5; }
+        const yPad = Math.max(0.35, (yMax - yMin) * 0.14);
+        yMin -= yPad; yMax += yPad;
+
+        const toX = (psi) => padL + ((psi - xMin) / Math.max(1e-3, xMax - xMin)) * pw;
+        const toY = (v) => padT + ((yMax - v) / Math.max(1e-3, yMax - yMin)) * ph;
+
+        // Gridlines
+        ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+        for (let i = 0; i <= 4; i++) {
+          const yv = yMin + ((yMax - yMin) * i) / 4;
+          const y = toY(yv);
+          ctx.strokeStyle = th.grid;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+          ctx.fillStyle = th.inkSoft;
+          ctx.textAlign = "right";
+          ctx.fillText(yv.toFixed(1), padL - 6, y + 3);
+        }
+        if (yMin < 0 && yMax > 0) {
+          const y0 = toY(0);
+          ctx.strokeStyle = th.zero;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath(); ctx.moveTo(padL, y0); ctx.lineTo(W - padR, y0); ctx.stroke();
+        }
+
+        // Live vertical azimuth cursor
+        const xCur = toX(curPsiDeg);
+        ctx.strokeStyle = th.cursor;
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(xCur, padT); ctx.lineTo(xCur, H - padB); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Probe waveforms
+        for (const p of probes) {
+          if (!p.history.length) continue;
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = selectedProbeId === p.id ? 2.6 : 1.9;
+          ctx.beginPath();
+          for (let i = 0; i < p.history.length; i++) {
+            const sx = toX(p.history[i].psiDeg);
+            const sy = toY(p.history[i].cp);
+            if (i === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.stroke();
+          const last = p.history[p.history.length - 1];
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(toX(last.psiDeg), toY(last.cp), 3.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // X axis labels
+        ctx.fillStyle = th.inkSoft;
+        ctx.textAlign = "left";
+        ctx.fillText(`${Math.round(xMin)}°`, padL, H - 8);
+        ctx.textAlign = "center";
+        ctx.fillText("Rotor Azimuth ψ (deg)", padL + pw * 0.5, H - 8);
+        ctx.textAlign = "right";
+        ctx.fillText(`${Math.round(xMax)}°`, W - padR, H - 8);
+        ctx.restore();
+      }
+
+      function drawBviSpectrumFallback(probes, nb, th) {
+        const { ctx, W, H, dpr } = ensureFallbackCanvas(specPlotEl);
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.fillStyle = th.plot;
+        ctx.fillRect(0, 0, W, H);
+
+        const padL = 40, padR = 12, padT = 16, padB = 28;
+        const pw = W - padL - padR, ph = H - padT - padB;
+        const nH = 10;
+
+        if (!probes.length) {
+          ctx.fillStyle = th.inkSoft;
+          ctx.font = "12px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("No active probes.", W * 0.5, H * 0.5);
+          ctx.restore();
+          return;
+        }
+
+        const specs = probes.map((p) => window.VPMPhysics.computeProbeHarmonics(p.history, nH));
+        let maxA = 0.05;
+        for (const s of specs) {
+          for (const a of s.amplitudes) if (a > maxA) maxA = a;
+        }
+        maxA *= 1.15;
+
+        const grpW = pw / nH;
+        // Highlight BPF multiples (Nb*P, 2*Nb*P, ...)
+        for (let k = 1; k <= nH; k++) {
+          if (nb > 0 && k % nb === 0) {
+            ctx.fillStyle = th.bpfBand;
+            ctx.fillRect(padL + (k - 1) * grpW + 1, padT, grpW - 2, ph);
+          }
+        }
+
+        // Y gridlines
+        ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+        for (let i = 0; i <= 3; i++) {
+          const val = (maxA * i) / 3;
+          const y = padT + ph * (1 - i / 3);
+          ctx.strokeStyle = th.grid;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+          ctx.fillStyle = th.inkSoft;
+          ctx.textAlign = "right";
+          ctx.fillText(val.toFixed(2), padL - 5, y + 3);
+        }
+
+        const innerPad = 3;
+        const barW = Math.max(2, (grpW - innerPad * 2) / Math.max(1, probes.length));
+        for (let k = 0; k < nH; k++) {
+          const gx = padL + k * grpW + innerPad;
+          for (let pi = 0; pi < probes.length; pi++) {
+            const amp = specs[pi].amplitudes[k];
+            const bh = (amp / maxA) * ph;
+            ctx.fillStyle = probes[pi].color;
+            ctx.fillRect(gx + pi * barW, padT + ph - bh, Math.max(1.5, barW - 1), bh);
+          }
+          ctx.fillStyle = (nb > 0 && (k + 1) % nb === 0) ? th.cursor : th.inkSoft;
+          ctx.textAlign = "center";
+          ctx.fillText(`${k + 1}P`, padL + (k + 0.5) * grpW, H - 8);
+        }
+        ctx.restore();
+      }
+
+      function updateBviPlots(force) {
+        const now = performance.now();
+        if (!force && now - lastPlotUpdateMs < 95) return;
+        lastPlotUpdateMs = now;
+
+        const probes = sim.probes || [];
+        const curPsiDeg = (sim.psi * 180.0) / Math.PI;
+        const nb = (sim.rotors && sim.rotors.length) ? sim.rotors[0].nBlades : sim.nBlades;
+        const th = getPlotThemeTokens();
+
+        const maxP2P = probes.reduce((m, p) => Math.max(m, p.cpP2P || 0), 0);
+        bviWaveMeta.textContent = `ψ=${Math.round(curPsiDeg % 360)}° • Peak ΔCp=${maxP2P.toFixed(2)} • 720° window`;
+        bviSpecMeta.textContent = `BPF = ${nb}P (${nb}/rev) & BVI harmonics`;
+
+        if (window.Plotly && typeof window.Plotly.react === "function") {
+          if (!plotlyUpgraded) {
+            wavePlotEl.innerHTML = "";
+            specPlotEl.innerHTML = "";
+            plotlyUpgraded = true;
+            bviEnginePill.textContent = "Plotly.js Interactive";
+          }
+
+          const xMax = Math.max(360, curPsiDeg);
+          const xMin = Math.max(0, xMax - 720);
+
+          const waveTraces = [];
+          for (let i = 0; i < probes.length; i++) {
+            const p = probes[i];
+            const xs = p.history.map((pt) => pt.psiDeg);
+            const ys = p.history.map((pt) => pt.cp);
+            const custom = p.history.map((pt) => [pt.cpSteady, pt.cpUnsteady]);
+            waveTraces.push({
+              type: "scatter",
+              mode: "lines",
+              name: `${p.id} ${p.shortLabel}`,
+              x: xs,
+              y: ys,
+              customdata: custom,
+              line: { color: p.color, width: selectedProbeId === p.id ? 2.8 : 1.9 },
+              hovertemplate:
+                `<b>${p.id} ${p.shortLabel}</b><br>` +
+                `ψ = %{x:.1f}°<br>` +
+                `C<sub>p</sub> = %{y:+.3f}<br>` +
+                `Steady: %{customdata[0]:+.3f} · Unsteady: %{customdata[1]:+.3f}<extra></extra>`
+            });
+            if (xs.length > 0) {
+              waveTraces.push({
+                type: "scatter",
+                mode: "markers",
+                showlegend: false,
+                hoverinfo: "skip",
+                x: [xs[xs.length - 1]],
+                y: [ys[ys.length - 1]],
+                marker: { color: p.color, size: 7, line: { color: th.paper, width: 1.5 } }
+              });
+            }
+          }
+
+          const waveLayout = {
+            paper_bgcolor: th.paper,
+            plot_bgcolor: th.plot,
+            font: { color: th.ink, size: 11, family: "ui-monospace, SFMono-Regular, Menlo, monospace" },
+            margin: { l: 46, r: 12, t: 8, b: 34 },
+            xaxis: {
+              title: { text: "Rotor Azimuth ψ (deg)", font: { size: 10, color: th.inkSoft } },
+              range: [xMin, xMax + 14],
+              gridcolor: th.grid,
+              zerolinecolor: th.zero
+            },
+            yaxis: {
+              title: { text: "C<sub>p</sub>(ψ)", font: { size: 10, color: th.inkSoft } },
+              gridcolor: th.grid,
+              zerolinecolor: th.zero,
+              zerolinewidth: 1.2
+            },
+            legend: {
+              orientation: "h",
+              y: 1.02,
+              yanchor: "bottom",
+              x: 0,
+              font: { size: 10, color: th.inkSoft },
+              bgcolor: "rgba(0,0,0,0)"
+            },
+            hoverlabel: { bgcolor: th.hoverBg, bordercolor: th.hoverBorder, font: { color: th.ink, size: 11 } },
+            shapes: [{
+              type: "line",
+              x0: curPsiDeg, x1: curPsiDeg,
+              y0: 0, y1: 1,
+              yref: "paper",
+              line: { color: th.cursor, width: 1.5, dash: "dot" }
+            }],
+            uirevision: "vpm-bvi-wave"
+          };
+
+          const plotCfg = { displayModeBar: false, responsive: true };
+          window.Plotly.react(wavePlotEl, waveTraces, waveLayout, plotCfg);
+
+          // Harmonic Spectrum (1P .. 10P)
+          const hLabels = ["1P", "2P", "3P", "4P", "5P", "6P", "7P", "8P", "9P", "10P"];
+          const specTraces = [];
+          for (let i = 0; i < probes.length; i++) {
+            const p = probes[i];
+            const sp = window.VPMPhysics.computeProbeHarmonics(p.history, 10);
+            specTraces.push({
+              type: "bar",
+              name: p.id,
+              x: hLabels,
+              y: sp.amplitudes,
+              customdata: sp.dB,
+              marker: { color: p.color },
+              hovertemplate:
+                `<b>${p.id} ${p.shortLabel}</b><br>` +
+                `Harmonic: %{x}<br>` +
+                `|ΔC<sub>p</sub>| = %{y:.3f} (%{customdata:.1f} dB)<extra></extra>`
+            });
+          }
+
+          const bpfShapes = [];
+          for (let k = nb; k <= 10; k += nb) {
+            if (k < 1) break;
+            bpfShapes.push({
+              type: "rect",
+              xref: "x", yref: "paper",
+              x0: k - 1.45, x1: k - 0.55,
+              y0: 0, y1: 1,
+              fillcolor: th.bpfBand,
+              line: { width: 0 },
+              layer: "below"
+            });
+          }
+
+          const specLayout = {
+            barmode: "group",
+            paper_bgcolor: th.paper,
+            plot_bgcolor: th.plot,
+            font: { color: th.ink, size: 11, family: "ui-monospace, SFMono-Regular, Menlo, monospace" },
+            margin: { l: 42, r: 10, t: 8, b: 34 },
+            xaxis: {
+              title: { text: `Harmonic Order (BPF = ${nb}P)`, font: { size: 10, color: th.inkSoft } },
+              gridcolor: th.grid
+            },
+            yaxis: {
+              title: { text: "|ΔC<sub>p,k</sub>|", font: { size: 10, color: th.inkSoft } },
+              rangemode: "tozero",
+              gridcolor: th.grid,
+              zerolinecolor: th.zero
+            },
+            legend: {
+              orientation: "h",
+              y: 1.02,
+              yanchor: "bottom",
+              x: 0,
+              font: { size: 10, color: th.inkSoft },
+              bgcolor: "rgba(0,0,0,0)"
+            },
+            hoverlabel: { bgcolor: th.hoverBg, bordercolor: th.hoverBorder, font: { color: th.ink, size: 11 } },
+            shapes: bpfShapes,
+            uirevision: "vpm-bvi-spec"
+          };
+
+          window.Plotly.react(specPlotEl, specTraces, specLayout, plotCfg);
+        } else {
+          bviEnginePill.textContent = "Offline Canvas";
+          drawBviWaveformFallback(probes, curPsiDeg, th);
+          drawBviSpectrumFallback(probes, nb, th);
+        }
+      }
+
+      // Upgrade cleanly to interactive Plotly.js as soon as async script finishes loading
+      const plotlyScript = document.getElementById("plotly-cdn-script");
+      if (plotlyScript) {
+        plotlyScript.addEventListener("load", () => {
+          updateBviPlots(true);
+        });
+      }
+
+      // BVI Panel view tabs & probe actions
+      document.querySelectorAll(".bvi-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".bvi-tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const mode = btn.dataset.bvimode;
+          bviPlotsGrid.classList.toggle("mode-wave", mode === "wave");
+          bviPlotsGrid.classList.toggle("mode-spec", mode === "spec");
+          updateBviPlots(true);
+          if (window.Plotly && window.Plotly.Plots) {
+            if (mode !== "spec") window.Plotly.Plots.resize(wavePlotEl);
+            if (mode !== "wave") window.Plotly.Plots.resize(specPlotEl);
+          }
+        });
+      });
+
+      document.getElementById("btn-reset-probes").addEventListener("click", () => {
+        sim.resetProbes(sim.aircraft);
+        selectedProbeId = null;
+        scene.setSelectedProbe(null);
+        renderProbeChips();
+        updateBviPlots(true);
+      });
+
+      document.getElementById("btn-clear-probes").addEventListener("click", () => {
+        sim.clearProbes();
+        selectedProbeId = null;
+        scene.setSelectedProbe(null);
+        renderProbeChips();
+        updateBviPlots(true);
+      });
+
+      // Optional Light / Dark toggle (always defaults to Observatory Light!)
+      const themeToggleBtn = document.getElementById("theme-toggle");
+      themeToggleBtn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        const next = cur === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        themeToggleBtn.textContent = next === "light" ? "Dark" : "Light";
+        updateBviPlots(true);
+      });
 
       function updateTelemetryUI() {
         const t = sim.telemetry;
@@ -873,6 +1716,8 @@
         scene.markCpDirty();
         window.VPMWebGL.drawCrownCpChart(cpCanvas, sim);
         updateTelemetryUI();
+        renderProbeChips();
+        updateBviPlots(true);
       });
 
       document.getElementById("lab-333").addEventListener("click", () => {
@@ -882,6 +1727,8 @@
         scene.markCpDirty();
         window.VPMWebGL.drawCrownCpChart(cpCanvas, sim);
         updateTelemetryUI();
+        renderProbeChips();
+        updateBviPlots(true);
       });
 
       document.getElementById("lab-reset").addEventListener("click", () => {
@@ -891,6 +1738,8 @@
         scene.markCpDirty();
         window.VPMWebGL.drawCrownCpChart(cpCanvas, sim);
         updateTelemetryUI();
+        renderProbeChips();
+        updateBviPlots(true);
       });
 
       const PRESET_TAKEAWAYS = {
@@ -972,9 +1821,13 @@
           syncSlidersToSim();
           syncAircraftChrome();
           setTakeaway(cid);
+          selectedProbeId = null;
+          scene.setSelectedProbe(null);
           scene.markCpDirty();
           window.VPMWebGL.drawCrownCpChart(cpCanvas, sim);
           updateTelemetryUI();
+          renderProbeChips();
+          updateBviPlots(true);
         });
       });
 
@@ -1012,6 +1865,8 @@
           scene.markCpDirty();
           window.VPMWebGL.drawCrownCpChart(cpCanvas, sim);
           updateTelemetryUI();
+          renderProbeChips();
+          updateBviPlots(true);
         });
       });
 
@@ -1029,6 +1884,8 @@
           scene.markCpDirty();
           window.VPMWebGL.drawCrownCpChart(cpCanvas, sim);
           updateTelemetryUI();
+          renderProbeChips();
+          updateBviPlots(true);
         });
       });
 
@@ -1112,10 +1969,16 @@
       document.getElementById("chk-grid").addEventListener("change", (e) => {
         scene.viewOpts.showBemGrid = e.target.checked;
       });
+      document.getElementById("chk-probes").addEventListener("change", (e) => {
+        scene.viewOpts.showProbes = e.target.checked;
+        if (!e.target.checked) syncProbeLabelsOverlay([]);
+      });
 
       // Initial render
       window.VPMWebGL.drawCrownCpChart(cpCanvas, sim);
       updateTelemetryUI();
+      renderProbeChips();
+      updateBviPlots(true);
 
       // Main 60 FPS animation loop (camera smoothly renders every frame; physics steps at ~15*speedMult Hz)
       function frame() {
@@ -1128,6 +1991,8 @@
             scene.markCpDirty();
             window.VPMWebGL.drawCrownCpChart(cpCanvas, sim);
             updateTelemetryUI();
+            renderProbeChips();
+            updateBviPlots(false);
           }
         }
         scene.render();

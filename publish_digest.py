@@ -575,6 +575,7 @@ def render_markdown(payload: dict[str, Any]) -> str:
     meta = payload["meta"]
     convs = payload["conversations"]
     projects = payload["projects"]
+    priorities = payload.get("priorities", [])
     stats = payload["stats"]
 
     lines = [
@@ -587,9 +588,29 @@ def render_markdown(payload: dict[str, Any]) -> str:
         "",
         "> Public allowlisted view — personal conversations and private paths are excluded.",
         "",
+    ]
+
+    if priorities:
+        lines.append("## Top Priorities & Progress")
+        lines.append("")
+        for idx, pr in enumerate(priorities, start=1):
+            rank = pr.get("rank", idx)
+            title = pr.get("title", "")
+            status = pr.get("status", "")
+            cat = pr.get("category", "")
+            lines.append(f"### #{rank} — {title} *({cat} · {status})*")
+            for b in pr.get("progress", []):
+                lines.append(f"- **Done:** {b}")
+            if pr.get("next"):
+                lines.append(f"- **Next:** {pr['next']}")
+            if pr.get("study_url") and pr.get("study_label"):
+                lines.append(f"- **Study:** [{pr['study_label']}]({pr['study_url']})")
+            lines.append("")
+
+    lines.extend([
         "## Agent Streams",
         "",
-    ]
+    ])
 
     for heading, key, tag in [
         ("Actively Running", "active", "ACTIVE"),
@@ -657,7 +678,61 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
     meta = payload["meta"]
     convs = payload["conversations"]
     projects = payload["projects"]
+    priorities = payload.get("priorities", [])
     stats = payload["stats"]
+
+    priority_cards: list[str] = []
+    for idx, pr in enumerate(priorities, start=1):
+        rank = pr.get("rank", idx)
+        status = (pr.get("status") or "Active").strip()
+        st_low = status.lower()
+        st_cls = "badge-ok" if st_low in ("active", "shipped", "done") else ("badge-warn" if st_low in ("triage", "polishing") else "badge-muted")
+        bullets_html = "\n".join(
+            f'<li><span class="prio-check" aria-hidden="true">✓</span><span>{esc(b)}</span></li>'
+            for b in pr.get("progress", [])
+        )
+        next_line = (
+            f'<div class="prio-next"><span class="next-label">Next:</span> {esc(pr["next"])}</div>'
+            if pr.get("next")
+            else ""
+        )
+        study_btn = (
+            f'<a class="study-link" href="{esc(pr["study_url"])}" target="_blank" rel="noopener noreferrer">{esc(pr.get("study_label") or "Open Study")} <span aria-hidden="true">↗</span></a>'
+            if pr.get("study_url")
+            else ""
+        )
+        priority_cards.append(
+            f"""
+            <article class="prio-card">
+              <div class="prio-rank mono">#{rank}</div>
+              <div class="prio-body">
+                <div class="prio-top">
+                  <div class="prio-heading">
+                    <h3 class="prio-title">{esc(pr.get("title", ""))}</h3>
+                    <span class="cat-pill">{esc(pr.get("category", ""))}</span>
+                    <span class="badge {st_cls}">{esc(status.upper())}</span>
+                  </div>
+                  {study_btn}
+                </div>
+                <ul class="prio-list">{bullets_html}</ul>
+                {next_line}
+              </div>
+            </article>"""
+        )
+    priorities_section_html = (
+        f"""
+    <section>
+      <div class="sec-head">
+        <h2>Top Priorities &amp; Progress</h2>
+        <span class="sec-note">Ranked engineering focus areas · recent verified milestones &amp; next steps</span>
+      </div>
+      <div class="prio-list-wrap">
+        {"".join(priority_cards)}
+      </div>
+    </section>"""
+        if priority_cards
+        else ""
+    )
 
     def stream_rows(items: list[dict[str, Any]], badge_cls: str, badge_label: str) -> str:
         if not items:
@@ -979,6 +1054,98 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
     .sec-note {{
       font-size: 0.82rem;
       color: var(--ink-muted);
+    }}
+
+    /* Ranked Top Priorities & Progress */
+    .prio-list-wrap {{
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }}
+    .prio-card {{
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 0.9rem;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-2);
+      border-radius: 12px;
+      padding: 0.95rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }}
+    .prio-rank {{
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }}
+    .prio-body {{
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }}
+    .prio-top {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }}
+    .prio-heading {{
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }}
+    .prio-title {{
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink);
+    }}
+    .prio-list {{
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }}
+    .prio-list li {{
+      display: flex;
+      align-items: baseline;
+      gap: 0.48rem;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+    }}
+    .prio-check {{
+      color: var(--ok);
+      font-weight: 700;
+      flex-shrink: 0;
+    }}
+    .prio-next {{
+      font-size: 0.83rem;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.42rem 0.68rem;
+      margin-top: 0.1rem;
+    }}
+    @media (max-width: 640px) {{
+      .prio-card {{ grid-template-columns: 1fr; gap: 0.5rem; }}
     }}
 
     .streams-box {{
@@ -1481,6 +1648,8 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       </div>
     </div>
 
+    {priorities_section_html}
+
     <section>
       <div class="sec-head">
         <h2>Agent Streams</h2>
@@ -1754,6 +1923,7 @@ def main() -> int:
             "date_slug": now_local.strftime("%Y-%m-%d"),
         },
         "stats": stats,
+        "priorities": cfg.get("priorities", []),
         "conversations": convs,
         "projects": projects,
     }
