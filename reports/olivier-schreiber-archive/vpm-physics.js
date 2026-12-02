@@ -66,9 +66,9 @@
   function getDefaultProbes(aircraftId) {
     if (aircraftId === "heli_detailed") {
       return [
-        { shortLabel: "Doghouse Crown", x: 0.02, y: 0.0, z: 0.268, nx: 0.0, ny: 0.0, nz: 1.0 },
-        { shortLabel: "Advancing (+90°)", x: -0.05, y: 0.212, z: -0.01, nx: 0.0, ny: 1.0, nz: 0.0 },
-        { shortLabel: "Retreating (−90°)", x: -0.05, y: -0.212, z: -0.01, nx: 0.0, ny: -1.0, nz: 0.0 }
+        { shortLabel: "Fwd Crown (0°)", x: -0.22, y: 0.0, z: 0.245, nx: 0.0, ny: 0.0, nz: 1.0 },
+        { shortLabel: "Advancing (+90°)", x: -0.22, y: 0.213, z: -0.01, nx: 0.0, ny: 1.0, nz: 0.0 },
+        { shortLabel: "Retreating (−90°)", x: -0.22, y: -0.213, z: -0.01, nx: 0.0, ny: -1.0, nz: 0.0 }
       ];
     }
     if (aircraftId === "osprey") {
@@ -94,9 +94,9 @@
     }
     // gt1990 canonical Georgia Tech microphone stations: Crown (0°), Advancing (+90°), Retreating (−90°)
     return [
-      { shortLabel: "Crown (0°)", x: 0.0, y: 0.0, z: FUS_RADIUS, nx: 0.0, ny: 0.0, nz: 1.0 },
-      { shortLabel: "Advancing (+90°)", x: 0.0, y: FUS_RADIUS, z: 0.0, nx: 0.0, ny: 1.0, nz: 0.0 },
-      { shortLabel: "Retreating (−90°)", x: 0.0, y: -FUS_RADIUS, z: 0.0, nx: 0.0, ny: -1.0, nz: 0.0 }
+      { shortLabel: "Crown Top (0°)", x: -0.35, y: 0.0, z: FUS_RADIUS, nx: 0.0, ny: 0.0, nz: 1.0 },
+      { shortLabel: "Advancing (+90°)", x: -0.35, y: FUS_RADIUS, z: 0.0, nx: 0.0, ny: 1.0, nz: 0.0 },
+      { shortLabel: "Retreating (−90°)", x: -0.35, y: -FUS_RADIUS, z: 0.0, nx: 0.0, ny: -1.0, nz: 0.0 }
     ];
   }
 

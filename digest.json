@@ -4,9 +4,9 @@
     "site_subtitle": "Automated daily snapshot of active engineering, hardware DSP, radar ML, and research agent streams.",
     "timezone_label": "PST (UTC-8)",
     "lookback_hours": 24,
-    "generated_utc": "2026-12-02T09:29:43.902355+00:00",
-    "generated_local": "2026-12-02 01:29",
-    "generated_short": "Dec 02, 01:29 AM",
+    "generated_utc": "2026-12-02T09:35:35.547018+00:00",
+    "generated_local": "2026-12-02 01:35",
+    "generated_short": "Dec 02, 01:35 AM",
     "date_slug": "2026-12-02"
   },
   "stats": {
@@ -15,9 +15,9 @@
     "idle_recent": 1,
     "projects_total": 9,
     "projects_touched": 7,
-    "total_files_touched": 144,
+    "total_files_touched": 205,
     "total_thumbnails": 12,
-    "total_media_kb": 965
+    "total_media_kb": 1130
   },
   "conversations": {
     "active": [],
@@ -28,61 +28,13 @@
         "run_state": "RUN_STATE_IDLE",
         "updated_utc": "2026-12-02T09:11:49.940420+00:00",
         "updated_local": "2026-12-02 01:11",
-        "age": "17m ago",
+        "age": "23m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       }
     ]
   },
   "projects": [
-    {
-      "path": "olivier-schreiber-archive",
-      "name": "Aerospace & Vortex-Particle Archive",
-      "category": "Aerospace & Sim",
-      "repo_url": "https://github.com/gheorgheorghe/olivier-schreiber-archive",
-      "description": "Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator (open the full studies below for crisp interactive figures and live 3D wake physics).",
-      "studies": [
-        {
-          "label": "Aerospace Engineering & Thesis Archive",
-          "url": "reports/olivier-schreiber-archive/index.html"
-        },
-        {
-          "label": "Interactive 3D WebGL Vortex-Particle Lab",
-          "url": "reports/olivier-schreiber-archive/vpm-3d-lab.html"
-        }
-      ],
-      "next_steps": [
-        "Run verify_vpm_physics.js checks across rotor-airframe wake regimes and verify browser frame rates.",
-        "Spot-check mobile layout and chapter navigation in index.html and vpm-3d-lab.html.",
-        "Enable GitHub Pages on the dedicated olivier-schreiber-archive repository when editorial review is complete."
-      ],
-      "thumbnails": [],
-      "files_touched_24h": 4,
-      "latest_age": "just now",
-      "latest_local": "2026-12-02 01:29",
-      "recent_files": [
-        {
-          "path": "olivier-schreiber-archive/vpm-physics.js",
-          "updated_local": "2026-12-02 01:29",
-          "age": "just now"
-        },
-        {
-          "path": "olivier-schreiber-archive/vpm-3d-lab.html",
-          "updated_local": "2026-12-02 01:29",
-          "age": "just now"
-        },
-        {
-          "path": "olivier-schreiber-archive/vpm-3d-webgl.js",
-          "updated_local": "2026-12-02 01:23",
-          "age": "6m ago"
-        },
-        {
-          "path": "olivier-schreiber-archive/verify_vpm_physics.js",
-          "updated_local": "2026-12-02 00:42",
-          "age": "47m ago"
-        }
-      ]
-    },
     {
       "path": "zub1cg-dsp-lab",
       "name": "ZUBoard 1CG FPGA DSP & Control Lab",
@@ -119,132 +71,353 @@
       "thumbnails": [
         {
           "src": "media/zub1cg-dsp-lab/r5f-selfcal-gn-comparison.webp",
+          "full_src": "media/zub1cg-dsp-lab/r5f-selfcal-gn-comparison-full.webp",
           "caption": "R5F Selfcal GN Comparison",
           "source_rel": "zub1cg-dsp-lab/studies/r5f_selfcal_gn_comparison.png",
           "width": 1200,
           "height": 681,
-          "size_kb": 87
+          "full_width": 2430,
+          "full_height": 1380,
+          "size_kb": 104,
+          "full_size_kb": 194
         },
         {
           "src": "media/zub1cg-dsp-lab/fpga-vivado-utilization-timing.webp",
+          "full_src": "media/zub1cg-dsp-lab/fpga-vivado-utilization-timing-full.webp",
           "caption": "FPGA Vivado Utilization Timing",
           "source_rel": "zub1cg-dsp-lab/studies/fpga_vivado_utilization_timing.png",
           "width": 1200,
           "height": 495,
-          "size_kb": 57
+          "full_width": 2016,
+          "full_height": 832,
+          "size_kb": 68,
+          "full_size_kb": 77
         },
         {
           "src": "media/zub1cg-dsp-lab/zub1cg-board-annotated.webp",
+          "full_src": "media/zub1cg-dsp-lab/zub1cg-board-annotated-full.webp",
           "caption": "ZUB1CG Board Annotated",
           "source_rel": "zub1cg-dsp-lab/studies/zub1cg_board_annotated.png",
           "width": 1200,
           "height": 724,
-          "size_kb": 125
+          "full_width": 2176,
+          "full_height": 1312,
+          "size_kb": 147,
+          "full_size_kb": 901
         }
       ],
-      "files_touched_24h": 91,
+      "files_touched_24h": 149,
       "latest_age": "just now",
-      "latest_local": "2026-12-02 01:29",
+      "latest_local": "2026-12-02 01:35",
       "recent_files": [
         {
-          "path": "zub1cg-dsp-lab/rtl/radar_rf/sv_bram_corner_turn.sv",
-          "updated_local": "2026-12-02 01:29",
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/test_radar_rdm_cfar_top.None",
+          "updated_local": "2026-12-02 01:35",
           "age": "just now"
         },
         {
-          "path": "zub1cg-dsp-lab/rtl/radar_rf/sv_fft_radix2.sv",
-          "updated_local": "2026-12-02 01:29",
+          "path": "zub1cg-dsp-lab/studies/stage2_radar_rdm_cfar_bench.json",
+          "updated_local": "2026-12-02 01:35",
           "age": "just now"
         },
         {
-          "path": "zub1cg-dsp-lab/model/test_r5f_tcn_integration.py",
-          "updated_local": "2026-12-02 01:26",
-          "age": "2m ago"
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/sv_radar_rdm_cfar_top",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
         },
         {
-          "path": "zub1cg-dsp-lab/sw/r5f_realtime/src/main.c",
-          "updated_local": "2026-12-02 01:25",
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop__ALL.a",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop__ALL.d",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop__ALL.cpp",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/verilated_threads.d",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/verilated_vpi.d",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/verilated_dpi.d",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/verilated.d",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/verilator.d",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop__verFiles.dat",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop.mk",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop__ver.d",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop_classes.mk",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop___024root__DepSet_heccd7ead__0.cpp",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop___024root__DepSet_h84412442__0.cpp",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop___024root__DepSet_heccd7ead__0__Slow.cpp",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop___024root__DepSet_h84412442__0__Slow.cpp",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        },
+        {
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop___024root__Slow.cpp",
+          "updated_local": "2026-12-02 01:35",
+          "age": "just now"
+        }
+      ]
+    },
+    {
+      "path": "olivier-schreiber-archive",
+      "name": "Aerospace & Vortex-Particle Archive",
+      "category": "Aerospace & Sim",
+      "repo_url": "https://github.com/gheorgheorghe/olivier-schreiber-archive",
+      "description": "Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator (open the full studies below for crisp interactive figures and live 3D wake physics).",
+      "studies": [
+        {
+          "label": "Aerospace Engineering & Thesis Archive",
+          "url": "reports/olivier-schreiber-archive/index.html"
+        },
+        {
+          "label": "Interactive 3D WebGL Vortex-Particle Lab",
+          "url": "reports/olivier-schreiber-archive/vpm-3d-lab.html"
+        }
+      ],
+      "next_steps": [
+        "Run verify_vpm_physics.js checks across rotor-airframe wake regimes and verify browser frame rates.",
+        "Spot-check mobile layout and chapter navigation in index.html and vpm-3d-lab.html.",
+        "Enable GitHub Pages on the dedicated olivier-schreiber-archive repository when editorial review is complete."
+      ],
+      "thumbnails": [],
+      "files_touched_24h": 4,
+      "latest_age": "just now",
+      "latest_local": "2026-12-02 01:34",
+      "recent_files": [
+        {
+          "path": "olivier-schreiber-archive/vpm-3d-webgl.js",
+          "updated_local": "2026-12-02 01:34",
+          "age": "just now"
+        },
+        {
+          "path": "olivier-schreiber-archive/vpm-physics.js",
+          "updated_local": "2026-12-02 01:30",
           "age": "4m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/fpga_3d_architecture.html",
-          "updated_local": "2026-12-02 01:24",
-          "age": "5m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/silicon_drg_improvement_paths.html",
-          "updated_local": "2026-12-02 01:22",
+          "path": "olivier-schreiber-archive/vpm-3d-lab.html",
+          "updated_local": "2026-12-02 01:29",
           "age": "6m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/selfcal_tob_temp_dynamics.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "path": "olivier-schreiber-archive/verify_vpm_physics.js",
+          "updated_local": "2026-12-02 00:42",
+          "age": "53m ago"
+        }
+      ]
+    },
+    {
+      "path": "gpu-dsp-ml-lab",
+      "name": "GPU DSP & ML Radar Lab",
+      "category": "Radar & ML",
+      "repo_url": "",
+      "description": "3D Split-KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070 with ZU1CG INT8 C99/HLS exports.",
+      "studies": [
+        {
+          "label": "Interactive 24-Chart Plotly Dashboard",
+          "url": "reports/gpu-dsp-ml-lab/gpu_dsp_ml_dashboard.html"
+        }
+      ],
+      "next_steps": [
+        "Synthesize exported 3D Split-KalmanNet and Gyro TCN C99/HLS kernels in Vitis HLS for XCZU1CG latency confirmation.",
+        "Benchmark 3D-CNN Track-Before-Detect against multi-target crossing clutter tracks.",
+        "Couple real vibes baseband I/Q waveforms directly into the Lab 02 3D-CNN evaluation harness."
+      ],
+      "thumbnails": [
+        {
+          "src": "media/gpu-dsp-ml-lab/01-kalmannet.webp",
+          "full_src": "media/gpu-dsp-ml-lab/01-kalmannet-full.webp",
+          "caption": "Kalmannet",
+          "source_rel": "gpu-dsp-ml-lab/out/01_kalmannet.png",
+          "width": 1200,
+          "height": 836,
+          "full_width": 2480,
+          "full_height": 1728,
+          "size_kb": 119,
+          "full_size_kb": 263
         },
         {
-          "path": "zub1cg-dsp-lab/studies/ringdown_qfit_and_bias_realism.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "src": "media/gpu-dsp-ml-lab/02-rdm-tbd.webp",
+          "full_src": "media/gpu-dsp-ml-lab/02-rdm-tbd-full.webp",
+          "caption": "RDM TBD",
+          "source_rel": "gpu-dsp-ml-lab/out/02_rdm_tbd.png",
+          "width": 1200,
+          "height": 840,
+          "full_width": 2400,
+          "full_height": 1680,
+          "size_kb": 132,
+          "full_size_kb": 121
         },
         {
-          "path": "zub1cg-dsp-lab/studies/pl_ps_devicetree_crash_course.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "src": "media/gpu-dsp-ml-lab/03-gyro-tcn.webp",
+          "full_src": "media/gpu-dsp-ml-lab/03-gyro-tcn-full.webp",
+          "caption": "Gyro TCN",
+          "source_rel": "gpu-dsp-ml-lab/out/03_gyro_tcn.png",
+          "width": 1200,
+          "height": 840,
+          "full_width": 2400,
+          "full_height": 1680,
+          "size_kb": 102,
+          "full_size_kb": 177
+        }
+      ],
+      "files_touched_24h": 37,
+      "latest_age": "just now",
+      "latest_local": "2026-12-02 01:34",
+      "recent_files": [
+        {
+          "path": "gpu-dsp-ml-lab/02b_distill_tbd_2p1d_zu1cg.py",
+          "updated_local": "2026-12-02 01:34",
+          "age": "just now"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/pi_vs_pid_cvg_explainer.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "path": "gpu-dsp-ml-lab/out/gpu_dsp_ml_dashboard.html",
+          "updated_local": "2026-12-02 01:10",
+          "age": "25m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/nav_grade_drg_hurdles.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "path": "gpu-dsp-ml-lab/out/06_zu1cg_split_kalmannet_int8.json",
+          "updated_local": "2026-12-02 01:10",
+          "age": "25m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/mems_gyro_hardware_startup_feasibility.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "path": "gpu-dsp-ml-lab/out/06_zu1cg_split_kalmannet_int8.png",
+          "updated_local": "2026-12-02 01:10",
+          "age": "25m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/index.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_resource_budget.json",
+          "updated_local": "2026-12-02 01:10",
+          "age": "25m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/hil_imu_ins_startracker.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_c_kalmannet",
+          "updated_local": "2026-12-02 01:10",
+          "age": "25m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/gyro_land_video.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_c_kalmannet.c",
+          "updated_local": "2026-12-02 01:10",
+          "age": "25m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/gyro_land_summary.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_vectors.h",
+          "updated_local": "2026-12-02 01:10",
+          "age": "25m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/fpga_run_and_flash_guide.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet.c",
+          "updated_local": "2026-12-02 01:10",
+          "age": "25m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/fpga_fixed_point_vs_float64.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet_weights.h",
+          "updated_local": "2026-12-02 01:10",
+          "age": "25m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/fpga_build_from_scratch_guide.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet.h",
+          "updated_local": "2026-12-02 01:10",
+          "age": "25m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/drg_sign_flip_physics_brief.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6m ago"
+          "path": "gpu-dsp-ml-lab/out/01_kalmannet.png",
+          "updated_local": "2026-12-02 01:10",
+          "age": "25m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/export_kalmannet_zu1cg.py",
+          "updated_local": "2026-12-02 01:08",
+          "age": "26m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/build_gpu_lab_report.py",
+          "updated_local": "2026-12-02 01:08",
+          "age": "27m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/01_kalmannet_radar_tracker.py",
+          "updated_local": "2026-12-02 01:08",
+          "age": "27m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/05_zu1cg_gyro_tcn_int8.json",
+          "updated_local": "2026-12-02 01:03",
+          "age": "31m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/05_zu1cg_gyro_tcn_int8.png",
+          "updated_local": "2026-12-02 01:03",
+          "age": "31m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/zu1cg_resource_budget.json",
+          "updated_local": "2026-12-02 01:03",
+          "age": "31m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_c_streaming",
+          "updated_local": "2026-12-02 01:03",
+          "age": "31m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_c_streaming.c",
+          "updated_local": "2026-12-02 01:03",
+          "age": "31m ago"
         }
       ]
     },
@@ -280,77 +453,99 @@
       "thumbnails": [
         {
           "src": "media/tracking-harness/showdown-scenarios-rmse-nees.webp",
+          "full_src": "media/tracking-harness/showdown-scenarios-rmse-nees-full.webp",
           "caption": "Showdown Scenarios RMSE NEES",
           "source_rel": "tracking_harness/out/showdown_scenarios_rmse_nees.png",
           "width": 1200,
           "height": 764,
-          "size_kb": 53
+          "full_width": 2025,
+          "full_height": 1290,
+          "size_kb": 59,
+          "full_size_kb": 59
         },
         {
           "src": "media/tracking-harness/showdown-zu1cg-resources.webp",
+          "full_src": "media/tracking-harness/showdown-zu1cg-resources-full.webp",
           "caption": "Showdown ZU1CG Resources",
           "source_rel": "tracking_harness/out/showdown_zu1cg_resources.png",
           "width": 1200,
           "height": 400,
-          "size_kb": 31
+          "full_width": 2025,
+          "full_height": 675,
+          "size_kb": 35,
+          "full_size_kb": 45
         },
         {
           "src": "media/tracking-harness/showdown-trajectories.webp",
+          "full_src": "media/tracking-harness/showdown-trajectories-full.webp",
           "caption": "Showdown Trajectories",
           "source_rel": "tracking_harness/out/showdown_trajectories.png",
           "width": 1200,
           "height": 782,
-          "size_kb": 84
+          "full_width": 2025,
+          "full_height": 1320,
+          "size_kb": 97,
+          "full_size_kb": 185
         }
       ],
-      "files_touched_24h": 9,
-      "latest_age": "just now",
-      "latest_local": "2026-12-02 01:29",
+      "files_touched_24h": 11,
+      "latest_age": "1m ago",
+      "latest_local": "2026-12-02 01:33",
       "recent_files": [
+        {
+          "path": "tracking_harness/neural/models.py",
+          "updated_local": "2026-12-02 01:33",
+          "age": "1m ago"
+        },
+        {
+          "path": "tracking_harness/neural/synthetic_data.py",
+          "updated_local": "2026-12-02 01:30",
+          "age": "4m ago"
+        },
         {
           "path": "tracking_harness/rdm_sensor.py",
           "updated_local": "2026-12-02 01:29",
-          "age": "just now"
+          "age": "6m ago"
         },
         {
           "path": "tracking_harness/radar_model.py",
           "updated_local": "2026-12-02 01:29",
-          "age": "just now"
+          "age": "6m ago"
         },
         {
           "path": "tracking_harness/out/zu1cg_neural_tracker/test_c_inference",
           "updated_local": "2026-12-02 01:26",
-          "age": "3m ago"
+          "age": "9m ago"
         },
         {
           "path": "tracking_harness/out/explainer.html",
           "updated_local": "2026-12-02 01:08",
-          "age": "21m ago"
+          "age": "27m ago"
         },
         {
           "path": "tracking_harness/make_explainer.py",
           "updated_local": "2026-12-02 01:05",
-          "age": "23m ago"
+          "age": "29m ago"
         },
         {
           "path": "tracking_harness/out/neural_vs_classical_showdown.html",
           "updated_local": "2026-12-02 00:57",
-          "age": "32m ago"
+          "age": "38m ago"
         },
         {
           "path": "tracking_harness/test_zu1cg_export.py",
           "updated_local": "2026-12-02 00:56",
-          "age": "32m ago"
+          "age": "38m ago"
         },
         {
           "path": "tracking_harness/neural/showdown.py",
           "updated_local": "2026-12-02 00:56",
-          "age": "33m ago"
+          "age": "38m ago"
         },
         {
           "path": "tracking_harness/AGENTS.md",
           "updated_local": "2026-12-02 00:52",
-          "age": "37m ago"
+          "age": "42m ago"
         }
       ]
     },
@@ -373,167 +568,18 @@
       ],
       "thumbnails": [],
       "files_touched_24h": 2,
-      "latest_age": "7m ago",
+      "latest_age": "13m ago",
       "latest_local": "2026-12-02 01:22",
       "recent_files": [
         {
           "path": "gravity_papers/derivation_audit_explorer.html",
           "updated_local": "2026-12-02 01:22",
-          "age": "7m ago"
+          "age": "13m ago"
         },
         {
           "path": "gravity_papers/AGENTS.md",
           "updated_local": "2026-12-02 00:52",
-          "age": "37m ago"
-        }
-      ]
-    },
-    {
-      "path": "gpu-dsp-ml-lab",
-      "name": "GPU DSP & ML Radar Lab",
-      "category": "Radar & ML",
-      "repo_url": "",
-      "description": "3D Split-KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070 with ZU1CG INT8 C99/HLS exports.",
-      "studies": [
-        {
-          "label": "Interactive 24-Chart Plotly Dashboard",
-          "url": "reports/gpu-dsp-ml-lab/gpu_dsp_ml_dashboard.html"
-        }
-      ],
-      "next_steps": [
-        "Synthesize exported 3D Split-KalmanNet and Gyro TCN C99/HLS kernels in Vitis HLS for XCZU1CG latency confirmation.",
-        "Benchmark 3D-CNN Track-Before-Detect against multi-target crossing clutter tracks.",
-        "Couple real vibes baseband I/Q waveforms directly into the Lab 02 3D-CNN evaluation harness."
-      ],
-      "thumbnails": [
-        {
-          "src": "media/gpu-dsp-ml-lab/01-kalmannet.webp",
-          "caption": "Kalmannet",
-          "source_rel": "gpu-dsp-ml-lab/out/01_kalmannet.png",
-          "width": 1200,
-          "height": 836,
-          "size_kb": 102
-        },
-        {
-          "src": "media/gpu-dsp-ml-lab/02-rdm-tbd.webp",
-          "caption": "RDM TBD",
-          "source_rel": "gpu-dsp-ml-lab/out/02_rdm_tbd.png",
-          "width": 1200,
-          "height": 840,
-          "size_kb": 112
-        },
-        {
-          "src": "media/gpu-dsp-ml-lab/03-gyro-tcn.webp",
-          "caption": "Gyro TCN",
-          "source_rel": "gpu-dsp-ml-lab/out/03_gyro_tcn.png",
-          "width": 1200,
-          "height": 840,
-          "size_kb": 89
-        }
-      ],
-      "files_touched_24h": 36,
-      "latest_age": "19m ago",
-      "latest_local": "2026-12-02 01:10",
-      "recent_files": [
-        {
-          "path": "gpu-dsp-ml-lab/out/gpu_dsp_ml_dashboard.html",
-          "updated_local": "2026-12-02 01:10",
-          "age": "19m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/06_zu1cg_split_kalmannet_int8.json",
-          "updated_local": "2026-12-02 01:10",
-          "age": "19m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/06_zu1cg_split_kalmannet_int8.png",
-          "updated_local": "2026-12-02 01:10",
-          "age": "19m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_resource_budget.json",
-          "updated_local": "2026-12-02 01:10",
-          "age": "19m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_c_kalmannet",
-          "updated_local": "2026-12-02 01:10",
-          "age": "19m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_c_kalmannet.c",
-          "updated_local": "2026-12-02 01:10",
-          "age": "19m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_vectors.h",
-          "updated_local": "2026-12-02 01:10",
-          "age": "19m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet.c",
-          "updated_local": "2026-12-02 01:10",
-          "age": "19m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet_weights.h",
-          "updated_local": "2026-12-02 01:10",
-          "age": "19m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet.h",
-          "updated_local": "2026-12-02 01:10",
-          "age": "19m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/01_kalmannet.png",
-          "updated_local": "2026-12-02 01:10",
-          "age": "19m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/export_kalmannet_zu1cg.py",
-          "updated_local": "2026-12-02 01:08",
-          "age": "20m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/build_gpu_lab_report.py",
-          "updated_local": "2026-12-02 01:08",
-          "age": "21m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/01_kalmannet_radar_tracker.py",
-          "updated_local": "2026-12-02 01:08",
-          "age": "21m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/05_zu1cg_gyro_tcn_int8.json",
-          "updated_local": "2026-12-02 01:03",
-          "age": "25m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/05_zu1cg_gyro_tcn_int8.png",
-          "updated_local": "2026-12-02 01:03",
-          "age": "25m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/zu1cg_resource_budget.json",
-          "updated_local": "2026-12-02 01:03",
-          "age": "25m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_c_streaming",
-          "updated_local": "2026-12-02 01:03",
-          "age": "25m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_c_streaming.c",
-          "updated_local": "2026-12-02 01:03",
-          "age": "25m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_vectors.h",
-          "updated_local": "2026-12-02 01:03",
-          "age": "25m ago"
+          "age": "42m ago"
         }
       ]
     },
@@ -556,37 +602,49 @@
       "thumbnails": [
         {
           "src": "media/vibes/rdm.webp",
+          "full_src": "media/vibes/rdm-full.webp",
           "caption": "RDM",
           "source_rel": "vibes/out/rdm.png",
           "width": 1200,
           "height": 600,
-          "size_kb": 155
+          "full_width": 1870,
+          "full_height": 935,
+          "size_kb": 184,
+          "full_size_kb": 526
         },
         {
           "src": "media/vibes/birdseye.webp",
+          "full_src": "media/vibes/birdseye-full.webp",
           "caption": "Birdseye",
           "source_rel": "vibes/out/birdseye.png",
           "width": 1200,
           "height": 600,
-          "size_kb": 31
+          "full_width": 1650,
+          "full_height": 825,
+          "size_kb": 37,
+          "full_size_kb": 59
         },
         {
           "src": "media/vibes/snr-vs-range.webp",
+          "full_src": "media/vibes/snr-vs-range-full.webp",
           "caption": "SNR Vs Range",
           "source_rel": "vibes/out/snr_vs_range.png",
           "width": 1200,
           "height": 416,
-          "size_kb": 39
+          "full_width": 1650,
+          "full_height": 572,
+          "size_kb": 46,
+          "full_size_kb": 80
         }
       ],
       "files_touched_24h": 1,
-      "latest_age": "37m ago",
+      "latest_age": "42m ago",
       "latest_local": "2026-12-02 00:52",
       "recent_files": [
         {
           "path": "vibes/AGENTS.md",
           "updated_local": "2026-12-02 00:52",
-          "age": "37m ago"
+          "age": "42m ago"
         }
       ]
     },
@@ -608,13 +666,13 @@
       ],
       "thumbnails": [],
       "files_touched_24h": 1,
-      "latest_age": "38m ago",
+      "latest_age": "44m ago",
       "latest_local": "2026-12-02 00:51",
       "recent_files": [
         {
           "path": "report-theme/observatory_light.py",
           "updated_local": "2026-12-02 00:51",
-          "age": "38m ago"
+          "age": "44m ago"
         }
       ]
     },

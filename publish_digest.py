@@ -291,8 +291,11 @@ def build_project_thumbnails(
 
     thumbs: list[dict[str, Any]] = []
     for src in selected:
-        dest_name = f"{slugify(src.stem)}.webp"
+        stem_slug = slugify(src.stem)
+        dest_name = f"{stem_slug}.webp"
         dest = (media_sub / dest_name).resolve()
+        full_name = f"{stem_slug}-full.webp"
+        full_dest = (media_sub / full_name).resolve()
         try:
             with Image.open(src) as im:
                 if im.mode in ("RGBA", "LA", "P"):
@@ -300,30 +303,44 @@ def build_project_thumbnails(
                     bg = Image.new("RGB", im.size, (255, 255, 255))
                     im_rgba = im.convert("RGBA")
                     bg.paste(im_rgba, mask=im_rgba.split()[-1])
-                    im_rgb = bg
+                    im_full = bg
                 else:
-                    im_rgb = im.convert("RGB")
+                    im_full = im.convert("RGB")
 
-                w, h = im_rgb.size
+                full_w, full_h = im_full.size
+                # Save native full-resolution lossless WebP for crisp tiny plot text;
+                # fall back to near-lossless Q=96 only for photo-heavy figures > 1.5 MB.
+                im_full.save(full_dest, format="WEBP", lossless=True, quality=85, method=6)
+                if full_dest.stat().st_size > 1_500_000:
+                    im_full.save(full_dest, format="WEBP", quality=96, method=6)
+
+                im_thumb = im_full
+                w, h = full_w, full_h
                 if w > max_width:
                     new_h = max(1, int(round(h * (max_width / w))))
-                    im_rgb = im_rgb.resize((max_width, new_h), Image.Resampling.LANCZOS)
-                    w, h = im_rgb.size
+                    im_thumb = im_full.resize((max_width, new_h), Image.Resampling.LANCZOS)
+                    w, h = im_thumb.size
 
-                im_rgb.save(dest, format="WEBP", quality=webp_quality, method=6)
+                im_thumb.save(dest, format="WEBP", quality=webp_quality, method=6)
         except Exception:
             continue
 
         kept_media.add(dest)
+        kept_media.add(full_dest)
         size_kb = max(1, round(dest.stat().st_size / 1024))
+        full_size_kb = max(1, round(full_dest.stat().st_size / 1024))
         thumbs.append(
             {
                 "src": f"media/{proj_slug}/{dest_name}",
+                "full_src": f"media/{proj_slug}/{full_name}",
                 "caption": pretty_caption(src.name),
                 "source_rel": src.relative_to(workspace.resolve()).as_posix(),
                 "width": w,
                 "height": h,
+                "full_width": full_w,
+                "full_height": full_h,
                 "size_kb": size_kb,
+                "full_size_kb": full_size_kb,
             }
         )
 
@@ -715,15 +732,18 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
         if p.get("thumbnails"):
             fig_items = []
             for th in p["thumbnails"]:
+                full_src = th.get("full_src") or th["src"]
+                fw = th.get("full_width") or th["width"]
+                fh = th.get("full_height") or th["height"]
                 fig_items.append(
                     f"""
-                    <figure class="thumb-card" data-src="{esc(th['src'])}" data-caption="{esc(p['name'] + ' — ' + th['caption'])}">
+                    <figure class="thumb-card" data-src="{esc(th['src'])}" data-full="{esc(full_src)}" data-w="{fw}" data-h="{fh}" data-caption="{esc(p['name'] + ' — ' + th['caption'])}">
                       <div class="thumb-frame">
                         <img src="{esc(th['src'])}" alt="{esc(th['caption'])}" width="{th['width']}" height="{th['height']}" loading="lazy" decoding="async" />
                       </div>
                       <figcaption>
                         <span class="thumb-cap">{esc(th['caption'])}</span>
-                        <span class="thumb-sz mono">{th['size_kb']} KB</span>
+                        <span class="thumb-sz mono">{fw}×{fh}</span>
                       </figcaption>
                     </figure>"""
                 )
@@ -1303,7 +1323,7 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       text-decoration: none;
     }}
 
-    /* Lightbox Modal */
+    /* Lightbox Modal — High-DPI Zoomable Figure Inspector */
     .lightbox {{
       position: fixed;
       inset: 0;
@@ -1311,14 +1331,17 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: 1rem;
       z-index: 999;
       backdrop-filter: blur(4px);
     }}
     .lightbox.open {{ display: flex; }}
     .lightbox-inner {{
-      max-width: 960px;
-      width: 100%;
+      width: 96vw;
+      max-width: 1800px;
+      height: 94vh;
+      display: flex;
+      flex-direction: column;
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
@@ -1329,23 +1352,76 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.65rem 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.9rem;
+      padding: 0.6rem 0.95rem;
       border-bottom: 1px solid var(--border);
       font-size: 0.86rem;
       font-weight: 600;
+      flex-shrink: 0;
+    }}
+    .lb-title-wrap {{
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+      flex-wrap: wrap;
+    }}
+    .lb-dims {{
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.14rem 0.45rem;
+      border-radius: 6px;
+    }}
+    .lb-controls {{
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }}
+    .lb-controls .btn {{
+      padding: 0.32rem 0.58rem;
+      font-size: 0.76rem;
+    }}
+    .lb-controls .btn.active {{
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
     }}
     .lightbox-img-wrap {{
+      flex: 1 1 auto;
       background: #FFFFFF;
-      display: flex;
-      justify-content: center;
-      max-height: 78vh;
       overflow: auto;
-      padding: 0.75rem;
+      padding: 0.85rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      cursor: zoom-in;
+      user-select: none;
+    }}
+    .lightbox-img-wrap.is-zoomed {{
+      justify-content: flex-start;
+      cursor: grab;
+    }}
+    .lightbox-img-wrap.is-dragging {{
+      cursor: grabbing;
     }}
     .lightbox-img-wrap img {{
-      max-width: 100%;
-      height: auto;
       display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      margin: auto;
+      image-rendering: auto;
+    }}
+    .lightbox-img-wrap.is-zoomed img {{
+      max-width: none;
+      max-height: none;
+      margin: 0;
     }}
 
     footer {{
@@ -1444,11 +1520,23 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Plot preview">
     <div class="lightbox-inner">
       <div class="lightbox-bar">
-        <span id="lbCaption"></span>
-        <button class="btn" id="lbClose" type="button">Close (Esc)</button>
+        <div class="lb-title-wrap">
+          <span id="lbCaption"></span>
+          <span id="lbDims" class="lb-dims mono"></span>
+        </div>
+        <div class="lb-controls">
+          <button class="btn" id="lbZoomOut" type="button" title="Zoom out (-)">−</button>
+          <button class="btn active" id="lbFit" type="button" title="Fit to screen (0)">Fit</button>
+          <button class="btn" id="lb100" type="button" title="Native 100% pixels (1)">100%</button>
+          <button class="btn" id="lb150" type="button" title="150% zoom">150%</button>
+          <button class="btn" id="lb200" type="button" title="200% zoom">200%</button>
+          <button class="btn" id="lbZoomIn" type="button" title="Zoom in (+)">+</button>
+          <a class="btn" id="lbRaw" href="#" target="_blank" rel="noopener noreferrer">Open Raw ↗</a>
+          <button class="btn" id="lbClose" type="button">Close (Esc)</button>
+        </div>
       </div>
-      <div class="lightbox-img-wrap">
-        <img id="lbImg" src="" alt="" />
+      <div class="lightbox-img-wrap" id="lbWrap">
+        <img id="lbImg" src="" alt="" draggable="false" />
       </div>
     </div>
   </div>
@@ -1471,21 +1559,121 @@ def render_html(payload: dict[str, Any], history_dates: list[str]) -> str:
       }});
 
       const lb = document.getElementById('lightbox');
+      const lbWrap = document.getElementById('lbWrap');
       const lbImg = document.getElementById('lbImg');
       const lbCap = document.getElementById('lbCaption');
+      const lbDims = document.getElementById('lbDims');
+      const lbRaw = document.getElementById('lbRaw');
       const lbClose = document.getElementById('lbClose');
+      const btnFit = document.getElementById('lbFit');
+      const btn100 = document.getElementById('lb100');
+      const btn150 = document.getElementById('lb150');
+      const btn200 = document.getElementById('lb200');
+      const btnOut = document.getElementById('lbZoomOut');
+      const btnIn = document.getElementById('lbZoomIn');
+
+      let natW = 0, natH = 0;
+      let zoomMode = 'fit'; // 'fit' or numeric scale (e.g. 1.0, 1.5, 2.0)
+
+      function updateZoomButtons() {{
+        [btnFit, btn100, btn150, btn200].forEach(function(b) {{ b.classList.remove('active'); }});
+        if (zoomMode === 'fit') btnFit.classList.add('active');
+        else if (Math.abs(zoomMode - 1.0) < 0.01) btn100.classList.add('active');
+        else if (Math.abs(zoomMode - 1.5) < 0.01) btn150.classList.add('active');
+        else if (Math.abs(zoomMode - 2.0) < 0.01) btn200.classList.add('active');
+      }}
+
+      function setZoom(mode) {{
+        zoomMode = mode;
+        if (mode === 'fit') {{
+          lbWrap.classList.remove('is-zoomed');
+          lbImg.style.width = '';
+          lbImg.style.height = '';
+        }} else {{
+          const w = lbImg.naturalWidth || natW;
+          const h = lbImg.naturalHeight || natH;
+          lbWrap.classList.add('is-zoomed');
+          if (w > 0 && h > 0) {{
+            lbImg.style.width = Math.round(w * mode) + 'px';
+            lbImg.style.height = Math.round(h * mode) + 'px';
+          }}
+        }}
+        updateZoomButtons();
+      }}
+
       document.querySelectorAll('.thumb-card').forEach(function(card) {{
         card.addEventListener('click', function() {{
-          lbImg.src = card.getAttribute('data-src');
+          const fullSrc = card.getAttribute('data-full') || card.getAttribute('data-src');
+          natW = parseInt(card.getAttribute('data-w') || '0', 10);
+          natH = parseInt(card.getAttribute('data-h') || '0', 10);
+          lbImg.src = fullSrc;
           lbImg.alt = card.getAttribute('data-caption') || '';
           lbCap.textContent = card.getAttribute('data-caption') || '';
+          lbDims.textContent = (natW && natH) ? (natW + ' × ' + natH + ' px · lossless') : '';
+          lbRaw.href = fullSrc;
+          setZoom('fit');
           lb.classList.add('open');
         }});
       }});
+
+      btnFit.addEventListener('click', function() {{ setZoom('fit'); }});
+      btn100.addEventListener('click', function() {{ setZoom(1.0); }});
+      btn150.addEventListener('click', function() {{ setZoom(1.5); }});
+      btn200.addEventListener('click', function() {{ setZoom(2.0); }});
+      btnIn.addEventListener('click', function() {{
+        const cur = zoomMode === 'fit' ? 0.75 : zoomMode;
+        setZoom(Math.min(3.0, Math.round((cur + 0.25) * 100) / 100));
+      }});
+      btnOut.addEventListener('click', function() {{
+        if (zoomMode === 'fit') return;
+        const next = Math.round((zoomMode - 0.25) * 100) / 100;
+        setZoom(next <= 0.6 ? 'fit' : next);
+      }});
+
+      // Click image to toggle Fit <-> 100% native pixels (unless user dragged to pan)
+      let dragging = false, moved = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
+      lbWrap.addEventListener('mousedown', function(e) {{
+        if (zoomMode === 'fit') return;
+        dragging = true; moved = false;
+        startX = e.clientX; startY = e.clientY;
+        scrollL = lbWrap.scrollLeft; scrollT = lbWrap.scrollTop;
+        lbWrap.classList.add('is-dragging');
+      }});
+      window.addEventListener('mousemove', function(e) {{
+        if (!dragging) return;
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+        lbWrap.scrollLeft = scrollL - dx;
+        lbWrap.scrollTop = scrollT - dy;
+      }});
+      window.addEventListener('mouseup', function() {{
+        if (!dragging) return;
+        dragging = false;
+        lbWrap.classList.remove('is-dragging');
+      }});
+      lbImg.addEventListener('click', function() {{
+        if (moved) {{ moved = false; return; }}
+        setZoom(zoomMode === 'fit' ? 1.0 : 'fit');
+      }});
+      lbWrap.addEventListener('wheel', function(e) {{
+        if (!e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        const cur = zoomMode === 'fit' ? 0.85 : zoomMode;
+        const next = Math.max(0.5, Math.min(3.0, Math.round((cur + (e.deltaY < 0 ? 0.25 : -0.25)) * 100) / 100));
+        setZoom(next <= 0.6 ? 'fit' : next);
+      }}, {{ passive: false }});
+
       function closeLb() {{ lb.classList.remove('open'); }}
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e) {{ if (e.target === lb) closeLb(); }});
-      document.addEventListener('keydown', function(e) {{ if (e.key === 'Escape') closeLb(); }});
+      document.addEventListener('keydown', function(e) {{
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === '0') setZoom('fit');
+        else if (e.key === '1') setZoom(1.0);
+        else if (e.key === '+' || e.key === '=') btnIn.click();
+        else if (e.key === '-') btnOut.click();
+      }});
     }})();
   </script>
 </body>

@@ -86,6 +86,70 @@
     return out;
   }
 
+  function mat4Invert(m) {
+    const out = new Float32Array(16);
+    const a00 = m[0], a01 = m[1], a02 = m[2], a03 = m[3];
+    const a10 = m[4], a11 = m[5], a12 = m[6], a13 = m[7];
+    const a20 = m[8], a21 = m[9], a22 = m[10], a23 = m[11];
+    const a30 = m[12], a31 = m[13], a32 = m[14], a33 = m[15];
+
+    const b00 = a00 * a11 - a01 * a10;
+    const b01 = a00 * a12 - a02 * a10;
+    const b02 = a00 * a13 - a03 * a10;
+    const b03 = a01 * a12 - a02 * a11;
+    const b04 = a01 * a13 - a03 * a11;
+    const b05 = a02 * a13 - a03 * a12;
+    const b06 = a20 * a31 - a21 * a30;
+    const b07 = a20 * a32 - a22 * a30;
+    const b08 = a20 * a33 - a23 * a30;
+    const b09 = a21 * a32 - a22 * a31;
+    const b10 = a21 * a33 - a23 * a31;
+    const b11 = a22 * a33 - a23 * a32;
+
+    let det = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06;
+    if (Math.abs(det) < 1e-12) return null;
+    det = 1.0 / det;
+
+    out[0]  = (a11 * b11 - a12 * b10 + a13 * b09) * det;
+    out[1]  = (a02 * b10 - a01 * b11 - a03 * b09) * det;
+    out[2]  = (a31 * b05 - a32 * b04 + a33 * b03) * det;
+    out[3]  = (a22 * b04 - a21 * b05 - a23 * b03) * det;
+    out[4]  = (a12 * b08 - a10 * b11 - a13 * b07) * det;
+    out[5]  = (a00 * b11 - a02 * b08 + a03 * b07) * det;
+    out[6]  = (a32 * b02 - a30 * b05 - a33 * b01) * det;
+    out[7]  = (a20 * b05 - a22 * b02 + a23 * b01) * det;
+    out[8]  = (a10 * b10 - a11 * b08 + a13 * b06) * det;
+    out[9]  = (a01 * b08 - a00 * b10 - a03 * b06) * det;
+    out[10] = (a30 * b04 - a31 * b02 + a33 * b00) * det;
+    out[11] = (a21 * b02 - a20 * b04 - a23 * b00) * det;
+    out[12] = (a11 * b07 - a10 * b09 - a12 * b06) * det;
+    out[13] = (a00 * b09 - a01 * b07 + a02 * b06) * det;
+    out[14] = (a31 * b01 - a30 * b03 - a32 * b00) * det;
+    out[15] = (a20 * b03 - a21 * b01 + a22 * b00) * det;
+    return out;
+  }
+
+  function mat4OrientOnNormal(px, py, pz, nx, ny, nz, sx, sy, sz) {
+    const nLen = Math.hypot(nx, ny, nz) || 1.0;
+    const zx = nx / nLen, zy = ny / nLen, zz = nz / nLen;
+    const ref = Math.abs(zz) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+    let xx = ref[1] * zz - ref[2] * zy;
+    let xy = ref[2] * zx - ref[0] * zz;
+    let xz = ref[0] * zy - ref[1] * zx;
+    const xLen = Math.hypot(xx, xy, xz) || 1.0;
+    xx /= xLen; xy /= xLen; xz /= xLen;
+    const yx = zy * xz - zz * xy;
+    const yy = zz * xx - zx * xz;
+    const yz = zx * xy - zy * xx;
+
+    const m = new Float32Array(16);
+    m[0] = xx * sx; m[1] = xy * sx; m[2]  = xz * sx; m[3]  = 0;
+    m[4] = yx * sy; m[5] = yy * sy; m[6]  = yz * sy; m[7]  = 0;
+    m[8] = zx * sz; m[9] = zy * sz; m[10] = zz * sz; m[11] = 0;
+    m[12] = px;     m[13] = py;     m[14] = pz;      m[15] = 1;
+    return m;
+  }
+
   function mat4TransformBlade(psi, tiltRad) {
     // Rotor hub at (0, 0, HUB_Z), tilted forward by tiltRad around Y, rotated by psi around tilted shaft
     // Matches bladePoint(psi, r): x = r*cos(psi)*cos(t), y = r*sin(psi), z = HUB_Z + r*cos(psi)*sin(t)
@@ -617,6 +681,46 @@
     pos.push(0, 0, zTop); norm.push(0, 0, 1); uv.push(0.5, 0.5); cpArr.push(0);
     for (let j = 0; j < nSeg; j++) {
       idx.push(topC, cols + j, cols + j + 1);
+    }
+    return {
+      positions: new Float32Array(pos),
+      normals: new Float32Array(norm),
+      uvs: new Float32Array(uv),
+      cps: new Float32Array(cpArr),
+      indices: new Uint16Array(idx),
+      vertCount: pos.length / 3
+    };
+  }
+
+  /**
+   * Build a UV sphere mesh of given radius centered at (0, 0, 0) for 3D acoustic microphone heads.
+   */
+  function buildSphereGeometry(radius, nLon, nLat) {
+    const lon = nLon || 14;
+    const lat = nLat || 10;
+    const pos = [], norm = [], uv = [], cpArr = [], idx = [];
+    const cols = lon + 1;
+    for (let il = 0; il <= lat; il++) {
+      const th = (Math.PI * il) / lat;
+      const st = Math.sin(th), ct = Math.cos(th);
+      for (let j = 0; j <= lon; j++) {
+        const ph = (2 * Math.PI * j) / lon;
+        const cp = Math.cos(ph), sp = Math.sin(ph);
+        const nx = st * cp, ny = st * sp, nz = ct;
+        pos.push(radius * nx, radius * ny, radius * nz);
+        norm.push(nx, ny, nz);
+        uv.push(j / lon, il / lat);
+        cpArr.push(0);
+      }
+    }
+    for (let il = 0; il < lat; il++) {
+      for (let j = 0; j < lon; j++) {
+        const a = il * cols + j;
+        const b = (il + 1) * cols + j;
+        const c = (il + 1) * cols + (j + 1);
+        const d = il * cols + (j + 1);
+        idx.push(a, b, d, b, c, d);
+      }
     }
     return {
       positions: new Float32Array(pos),
@@ -1255,6 +1359,7 @@
       showHalos: opts.showHalos !== undefined ? opts.showHalos : true,
       showStreamlines: opts.showStreamlines !== undefined ? opts.showStreamlines : false,
       showImageGhosts: opts.showImageGhosts !== undefined ? opts.showImageGhosts : false,
+      showProbes: opts.showProbes !== undefined ? opts.showProbes : true,
       colorMode: opts.colorMode || "blade" // "blade" | "age" | "circulation" | "velocity" | "helicity"
     };
 
@@ -1282,12 +1387,20 @@
     let fusGeo, fusVboPos, fusVboNorm, fusVboUv, fusVboCp, fusIbo;
     let trimGeo = null, trimBuf = null;
     let nacelleGeo = null, nacelleBuf = null;
+    let probeCollarGeo = null, probeCollarBuf = null;
+    let probeStemGeo = null, probeStemBuf = null;
+    let probeBallGeo = null, probeBallBuf = null;
     let bladeGeo, bladeVboPos, bladeVboNorm, bladeVboUv, bladeVboCp, bladeIbo;
     let mastGeo, mastVboPos, mastVboNorm, mastVboUv, mastVboCp, mastIbo;
     let hubGeo, hubVboPos, hubVboNorm, hubVboUv, hubVboCp, hubIbo;
     let gridData, gridVboPos, gridVboCol;
     let dynLineVboPos, dynLineVboCol;
     let partVboPos, partVboCol, partVboSize;
+
+    // Last frame camera matrices for exact raycasting and 2D screen-space label projection
+    let lastVP = null;
+    let lastCssW = 900, lastCssH = 520;
+    let selectedProbeId = null;
 
     // Cache streamlines so they recompute only when sim.step changes
     let cachedStreamStep = -1;
@@ -1375,6 +1488,14 @@
         // Tilting Osprey wingtip nacelle cylinder (local origin at rotor hub, extending down along -Z)
         nacelleGeo = buildCylinderGeometry(0.088, 0.068, -0.26, -0.02, 18);
         nacelleBuf = makeStaticMeshBuffers(nacelleGeo);
+
+        // 3D Fuselage BVI Microphone Probe meshes (mounting collar + stalk + pulsing acoustic sphere)
+        probeCollarGeo = buildCylinderGeometry(0.020, 0.014, -0.004, 0.009, 14);
+        probeCollarBuf = makeStaticMeshBuffers(probeCollarGeo);
+        probeStemGeo = buildCylinderGeometry(0.0075, 0.0052, 0.006, 0.068, 12);
+        probeStemBuf = makeStaticMeshBuffers(probeStemGeo);
+        probeBallGeo = buildSphereGeometry(1.0, 14, 10);
+        probeBallBuf = makeStaticMeshBuffers(probeBallGeo);
 
         gridData = buildFloorGridLines();
         gridVboPos = gl.createBuffer();
@@ -1518,6 +1639,9 @@
       const proj = mat4Perspective((38 * Math.PI) / 180, w / h, 0.08, 30.0);
       const view = mat4LookAt(eye, cam.target, [0, 0, 1]);
       const vp = mat4Multiply(proj, view);
+      lastVP = vp;
+      lastCssW = w / dpr;
+      lastCssH = h / dpr;
 
       // 1. Static Blueprint Floor Grid + Freestream Arrow
       gl.useProgram(lineProg);
@@ -1658,6 +1782,51 @@
           gl.uniformMatrix4fv(uMVP, false, mat4Multiply(vp, tModel));
           gl.uniformMatrix4fv(uModel, false, tModel);
           gl.drawElements(gl.TRIANGLES, bladeGeo.indices.length, gl.UNSIGNED_SHORT, 0);
+        }
+      }
+
+      // 3f. 3D Fuselage BVI Microphone Probes (mounting collar + stalk + pulsing acoustic head)
+      if (viewOpts.showProbes && sim.probes && sim.probes.length > 0 && probeCollarBuf && probeStemBuf && probeBallBuf) {
+        gl.uniform1f(uColorMode, 0.0);
+        gl.uniform1f(uShowGrid, 0.0);
+        for (let pi = 0; pi < sim.probes.length; pi++) {
+          const pr = sim.probes[pi];
+          const rgb = pr.colorRgb || [0.12, 0.30, 0.55];
+          const isSel = selectedProbeId === pr.id;
+          const cpPulse = Math.min(1.0, Math.abs(pr.lastCp || 0.0) / 3.0);
+          const headScale = (isSel ? 0.026 : 0.021) * (1.0 + 0.32 * cpPulse);
+
+          // Base collar flush on fuselage
+          const collarMat = mat4OrientOnNormal(pr.x, pr.y, pr.z, pr.nx, pr.ny, pr.nz, 1.0, 1.0, 1.0);
+          bindMeshAttribs(probeCollarBuf.bPos, probeCollarBuf.bNorm, probeCollarBuf.bUv, probeCollarBuf.bCp, probeCollarBuf.ibo);
+          gl.uniformMatrix4fv(uMVP, false, mat4Multiply(vp, collarMat));
+          gl.uniformMatrix4fv(uModel, false, collarMat);
+          gl.uniform3f(uBaseColor, 0.16, 0.20, 0.26);
+          gl.drawElements(gl.TRIANGLES, probeCollarBuf.count, gl.UNSIGNED_SHORT, 0);
+
+          // Probe stem along outward surface normal
+          bindMeshAttribs(probeStemBuf.bPos, probeStemBuf.bNorm, probeStemBuf.bUv, probeStemBuf.bCp, probeStemBuf.ibo);
+          gl.uniformMatrix4fv(uMVP, false, mat4Multiply(vp, collarMat));
+          gl.uniformMatrix4fv(uModel, false, collarMat);
+          gl.uniform3f(uBaseColor, 0.26 + rgb[0] * 0.45, 0.28 + rgb[1] * 0.45, 0.32 + rgb[2] * 0.45);
+          gl.drawElements(gl.TRIANGLES, probeStemBuf.count, gl.UNSIGNED_SHORT, 0);
+
+          // Pulsing acoustic microphone sphere at stem tip
+          const tipX = pr.x + pr.nx * 0.072;
+          const tipY = pr.y + pr.ny * 0.072;
+          const tipZ = pr.z + pr.nz * 0.072;
+          const ballMat = mat4OrientOnNormal(tipX, tipY, tipZ, pr.nx, pr.ny, pr.nz, headScale, headScale, headScale);
+          bindMeshAttribs(probeBallBuf.bPos, probeBallBuf.bNorm, probeBallBuf.bUv, probeBallBuf.bCp, probeBallBuf.ibo);
+          gl.uniformMatrix4fv(uMVP, false, mat4Multiply(vp, ballMat));
+          gl.uniformMatrix4fv(uModel, false, ballMat);
+          const boost = isSel ? 0.16 : 0.08 * cpPulse;
+          gl.uniform3f(
+            uBaseColor,
+            Math.min(1.0, rgb[0] + boost),
+            Math.min(1.0, rgb[1] + boost),
+            Math.min(1.0, rgb[2] + boost)
+          );
+          gl.drawElements(gl.TRIANGLES, probeBallBuf.count, gl.UNSIGNED_SHORT, 0);
         }
       }
 
@@ -1815,13 +1984,257 @@
         gl.depthMask(true);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       }
+
+      // 7. Subtle Glowing Acoustic Pulse Halos around 3D Microphone Probe Heads
+      if (viewOpts.showProbes && sim.probes && sim.probes.length > 0) {
+        const np = sim.probes.length;
+        const prPos = new Float32Array(np * 3);
+        const prCol = new Float32Array(np * 4);
+        const prSz = new Float32Array(np);
+        for (let i = 0; i < np; i++) {
+          const pr = sim.probes[i];
+          const rgb = pr.colorRgb || [0.12, 0.30, 0.55];
+          const pulse = Math.min(1.0, Math.abs(pr.lastCp || 0.0) / 2.8);
+          const isSel = selectedProbeId === pr.id;
+          prPos[i * 3]     = pr.x + pr.nx * 0.072;
+          prPos[i * 3 + 1] = pr.y + pr.ny * 0.072;
+          prPos[i * 3 + 2] = pr.z + pr.nz * 0.072;
+          prCol[i * 4]     = rgb[0];
+          prCol[i * 4 + 1] = rgb[1];
+          prCol[i * 4 + 2] = rgb[2];
+          prCol[i * 4 + 3] = isSel ? 0.62 : (0.28 + 0.32 * pulse);
+          prSz[i]          = (isSel ? 0.13 : 0.095) * (1.0 + 0.55 * pulse);
+        }
+        gl.useProgram(partProg);
+        gl.uniformMatrix4fv(gl.getUniformLocation(partProg, "uMV"), false, view);
+        gl.uniformMatrix4fv(gl.getUniformLocation(partProg, "uProj"), false, proj);
+        const focalPx = (h * 0.5) / Math.tan((19 * Math.PI) / 180);
+        gl.uniform1f(gl.getUniformLocation(partProg, "uPointScale"), focalPx);
+        gl.uniform1f(gl.getUniformLocation(partProg, "uHaloMode"), 1.0);
+
+        const aPos = gl.getAttribLocation(partProg, "aPos");
+        const aCol = gl.getAttribLocation(partProg, "aColor");
+        const aSize = gl.getAttribLocation(partProg, "aSize");
+        gl.depthMask(false);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.bindBuffer(gl.ARRAY_BUFFER, partVboPos);
+        gl.bufferData(gl.ARRAY_BUFFER, prPos, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(aPos);
+        gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, partVboCol);
+        gl.bufferData(gl.ARRAY_BUFFER, prCol, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(aCol);
+        gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, partVboSize);
+        gl.bufferData(gl.ARRAY_BUFFER, prSz, gl.DYNAMIC_DRAW);
+        gl.enableVertexAttribArray(aSize);
+        gl.vertexAttribPointer(aSize, 1, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(gl.POINTS, 0, np);
+        gl.depthMask(true);
+      }
+
+      emitOverlayUpdate();
+    }
+
+    // -----------------------------------------------------------------------
+    // Exact Ray-Fuselage Intersection & 2D Screen-Space Probe Projection
+    // -----------------------------------------------------------------------
+    function getCurrentVP() {
+      if (lastVP) return lastVP;
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, rect.width || 900);
+      const h = Math.max(200, rect.height || 520);
+      lastCssW = w;
+      lastCssH = h;
+      const eye = getEyePosition();
+      const proj = mat4Perspective((38 * Math.PI) / 180, w / h, 0.08, 30.0);
+      const view = mat4LookAt(eye, cam.target, [0, 0, 1]);
+      return mat4Multiply(proj, view);
+    }
+
+    function projectWorldToScreen(x, y, z) {
+      const vp = getCurrentVP();
+      const cx = vp[0] * x + vp[4] * y + vp[8] * z + vp[12];
+      const cy = vp[1] * x + vp[5] * y + vp[9] * z + vp[13];
+      const cz = vp[2] * x + vp[6] * y + vp[10] * z + vp[14];
+      const cw = vp[3] * x + vp[7] * y + vp[11] * z + vp[15];
+      if (cw <= 0.05) return null;
+      const ndcX = cx / cw, ndcY = cy / cw, ndcZ = cz / cw;
+      return {
+        x: (ndcX * 0.5 + 0.5) * lastCssW,
+        y: (0.5 - ndcY * 0.5) * lastCssH,
+        z: ndcZ,
+        visible: ndcX >= -1.05 && ndcX <= 1.05 && ndcY >= -1.05 && ndcY <= 1.05 && ndcZ >= -1.0 && ndcZ <= 1.0
+      };
+    }
+
+    function emitOverlayUpdate() {
+      if (typeof opts.onOverlayUpdate !== "function") return;
+      if (!viewOpts.showProbes || !sim.probes || sim.probes.length === 0) {
+        opts.onOverlayUpdate([]);
+        return;
+      }
+      const out = [];
+      for (let i = 0; i < sim.probes.length; i++) {
+        const pr = sim.probes[i];
+        const scr = projectWorldToScreen(
+          pr.x + pr.nx * 0.092,
+          pr.y + pr.ny * 0.092,
+          pr.z + pr.nz * 0.092
+        );
+        if (scr && scr.visible) {
+          out.push({
+            id: pr.id,
+            shortLabel: pr.shortLabel,
+            color: pr.color,
+            cp: pr.lastCp || 0.0,
+            x: scr.x,
+            y: scr.y,
+            selected: selectedProbeId === pr.id
+          });
+        }
+      }
+      opts.onOverlayUpdate(out);
+    }
+
+    function transformPt(m, x, y, z) {
+      return [
+        m[0] * x + m[4] * y + m[8]  * z + m[12],
+        m[1] * x + m[5] * y + m[9]  * z + m[13],
+        m[2] * x + m[6] * y + m[10] * z + m[14]
+      ];
+    }
+
+    function transformDir(m, x, y, z) {
+      return [
+        m[0] * x + m[4] * y + m[8]  * z,
+        m[1] * x + m[5] * y + m[9]  * z,
+        m[2] * x + m[6] * y + m[10] * z
+      ];
+    }
+
+    /**
+     * Exact Moller-Trumbore ray-triangle intersection against any mesh geometry
+     * (optionally transformed by a 4x4 model matrix, e.g. Osprey tilting nacelles).
+     */
+    function intersectMeshRay(geo, modelMat, orig, dir, bestHit) {
+      if (!geo || !geo.positions || !geo.indices) return bestHit;
+      const pos = geo.positions;
+      const norm = geo.normals;
+      const idx = geo.indices;
+      const ox = orig[0], oy = orig[1], oz = orig[2];
+      const dx = dir[0], dy = dir[1], dz = dir[2];
+      let best = bestHit;
+
+      for (let i = 0; i < idx.length; i += 3) {
+        const i0 = idx[i] * 3, i1 = idx[i + 1] * 3, i2 = idx[i + 2] * 3;
+        let v0x = pos[i0], v0y = pos[i0 + 1], v0z = pos[i0 + 2];
+        let v1x = pos[i1], v1y = pos[i1 + 1], v1z = pos[i1 + 2];
+        let v2x = pos[i2], v2y = pos[i2 + 1], v2z = pos[i2 + 2];
+        if (modelMat) {
+          const p0 = transformPt(modelMat, v0x, v0y, v0z);
+          const p1 = transformPt(modelMat, v1x, v1y, v1z);
+          const p2 = transformPt(modelMat, v2x, v2y, v2z);
+          v0x = p0[0]; v0y = p0[1]; v0z = p0[2];
+          v1x = p1[0]; v1y = p1[1]; v1z = p1[2];
+          v2x = p2[0]; v2y = p2[1]; v2z = p2[2];
+        }
+
+        const e1x = v1x - v0x, e1y = v1y - v0y, e1z = v1z - v0z;
+        const e2x = v2x - v0x, e2y = v2y - v0y, e2z = v2z - v0z;
+
+        const px = dy * e2z - dz * e2y;
+        const py = dz * e2x - dx * e2z;
+        const pz = dx * e2y - dy * e2x;
+        const det = e1x * px + e1y * py + e1z * pz;
+        if (Math.abs(det) < 1e-8) continue;
+
+        const invDet = 1.0 / det;
+        const tx = ox - v0x, ty = oy - v0y, tz = oz - v0z;
+        const u = (tx * px + ty * py + tz * pz) * invDet;
+        if (u < 0.0 || u > 1.0) continue;
+
+        const qx = ty * e1z - tz * e1y;
+        const qy = tz * e1x - tx * e1z;
+        const qz = tx * e1y - ty * e1x;
+        const v = (dx * qx + dy * qy + dz * qz) * invDet;
+        if (v < 0.0 || u + v > 1.0) continue;
+
+        const t = (e2x * qx + e2y * qy + e2z * qz) * invDet;
+        if (t > 0.05 && (!best || t < best.t)) {
+          const w0 = 1.0 - u - v;
+          let nx = w0 * norm[i0]     + u * norm[i1]     + v * norm[i2];
+          let ny = w0 * norm[i0 + 1] + u * norm[i1 + 1] + v * norm[i2 + 1];
+          let nz = w0 * norm[i0 + 2] + u * norm[i1 + 2] + v * norm[i2 + 2];
+          if (modelMat) {
+            const dn = transformDir(modelMat, nx, ny, nz);
+            nx = dn[0]; ny = dn[1]; nz = dn[2];
+          }
+          const nLen = Math.hypot(nx, ny, nz) || 1.0;
+          nx /= nLen; ny /= nLen; nz /= nLen;
+          // Ensure normal points outward toward the incoming ray
+          if (nx * dx + ny * dy + nz * dz > 0.0) {
+            nx = -nx; ny = -ny; nz = -nz;
+          }
+          best = {
+            x: ox + t * dx,
+            y: oy + t * dy,
+            z: oz + t * dz,
+            nx: nx,
+            ny: ny,
+            nz: nz,
+            t: t
+          };
+        }
+      }
+      return best;
+    }
+
+    function raycastFuselage(clientX, clientY) {
+      syncAircraftMeshes();
+      if (!fusGeo) return null;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return null;
+      const ndcX = ((clientX - rect.left) / rect.width) * 2.0 - 1.0;
+      const ndcY = 1.0 - ((clientY - rect.top) / rect.height) * 2.0;
+
+      const invVP = mat4Invert(getCurrentVP());
+      if (!invVP) return null;
+
+      function unproject(nx, ny, nz) {
+        const x = invVP[0] * nx + invVP[4] * ny + invVP[8]  * nz + invVP[12];
+        const y = invVP[1] * nx + invVP[5] * ny + invVP[9]  * nz + invVP[13];
+        const z = invVP[2] * nx + invVP[6] * ny + invVP[10] * nz + invVP[14];
+        const w = invVP[3] * nx + invVP[7] * ny + invVP[11] * nz + invVP[15];
+        const iw = Math.abs(w) > 1e-9 ? 1.0 / w : 1.0;
+        return [x * iw, y * iw, z * iw];
+      }
+
+      const pNear = unproject(ndcX, ndcY, -1.0);
+      const pFar  = unproject(ndcX, ndcY,  1.0);
+      const rdx = pFar[0] - pNear[0], rdy = pFar[1] - pNear[1], rdz = pFar[2] - pNear[2];
+      const rLen = Math.hypot(rdx, rdy, rdz) || 1.0;
+      const dir = [rdx / rLen, rdy / rLen, rdz / rLen];
+
+      let hit = intersectMeshRay(fusGeo, null, pNear, dir, null);
+
+      // For V-22 Osprey, also allow placing microphone probes on the tilting wingtip nacelles
+      if (sim.aircraft === "osprey" && nacelleGeo && sim.rotors) {
+        for (let ri = 0; ri < sim.rotors.length; ri++) {
+          const rot = sim.rotors[ri];
+          const nModel = mat4TranslateRotateY(rot.x, rot.y, rot.z, (rot.tiltDeg * Math.PI) / 180.0);
+          hit = intersectMeshRay(nacelleGeo, nModel, pNear, dir, hit);
+        }
+      }
+      return hit;
     }
 
     // -----------------------------------------------------------------------
     // Graceful Canvas 2D Fallback (if WebGL is unavailable)
     // -----------------------------------------------------------------------
     function renderFallback2D() {
-      const { w, h } = resizeCanvas();
+      syncAircraftMeshes();
+      const { w, h, dpr } = resizeCanvas();
       stepCameraSmoothing();
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
@@ -1833,6 +2246,9 @@
       const proj = mat4Perspective((38 * Math.PI) / 180, w / h, 0.08, 30.0);
       const view = mat4LookAt(eye, cam.target, [0, 0, 1]);
       const vp = mat4Multiply(proj, view);
+      lastVP = vp;
+      lastCssW = w / dpr;
+      lastCssH = h / dpr;
 
       function project3D(x, y, z) {
         const cx = vp[0] * x + vp[4] * y + vp[8] * z + vp[12];
@@ -1890,31 +2306,77 @@
         ctx.lineWidth = 6;
         ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
       }
+
+      // Draw 2D fallback microphone probe pins
+      if (viewOpts.showProbes && sim.probes) {
+        for (const pr of sim.probes) {
+          const pBase = project3D(pr.x, pr.y, pr.z);
+          const pTip = project3D(pr.x + pr.nx * 0.072, pr.y + pr.ny * 0.072, pr.z + pr.nz * 0.072);
+          if (!pBase || !pTip) continue;
+          ctx.strokeStyle = pr.color || "#1E4D8C";
+          ctx.lineWidth = 2.5 * dpr;
+          ctx.beginPath(); ctx.moveTo(pBase[0], pBase[1]); ctx.lineTo(pTip[0], pTip[1]); ctx.stroke();
+          ctx.fillStyle = pr.color || "#1E4D8C";
+          ctx.beginPath(); ctx.arc(pTip[0], pTip[1], 5.5 * dpr, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      emitOverlayUpdate();
     }
 
     // -----------------------------------------------------------------------
-    // Interactive Pointer & Touch Orbit / Pan / Zoom Controls
+    // Interactive Pointer & Touch Orbit / Pan / Zoom + Fuselage Probe Picking
     // -----------------------------------------------------------------------
     const pointers = new Map();
     let prevPinchDist = 0;
     let dragMode = "orbit"; // "orbit" | "pan"
+    let downInfo = null;
+    let lastHoverTime = 0;
 
     function onPointerDown(e) {
       canvas.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       dragMode = (e.button === 2 || e.shiftKey) ? "pan" : "orbit";
-      if (pointers.size === 2) {
+      if (pointers.size === 1) {
+        downInfo = {
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          button: e.button,
+          moved: false,
+          multiTouch: false
+        };
+      } else {
+        if (downInfo) downInfo.multiTouch = true;
         const pts = Array.from(pointers.values());
         prevPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
       }
     }
 
     function onPointerMove(e) {
-      if (!pointers.has(e.pointerId)) return;
+      if (!pointers.has(e.pointerId)) {
+        // Hover affordance: show crosshair when hovering directly over clickable fuselage
+        if (viewOpts.showProbes && typeof opts.onFuselageClick === "function") {
+          const now = performance.now();
+          if (now - lastHoverTime > 45) {
+            lastHoverTime = now;
+            const hoverHit = raycastFuselage(e.clientX, e.clientY);
+            canvas.style.cursor = hoverHit ? "crosshair" : "grab";
+          }
+        }
+        return;
+      }
+
       const prev = pointers.get(e.pointerId);
       const dx = e.clientX - prev.x;
       const dy = e.clientY - prev.y;
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (downInfo && downInfo.id === e.pointerId && !downInfo.moved) {
+        if (Math.hypot(e.clientX - downInfo.x, e.clientY - downInfo.y) >= 5.0) {
+          downInfo.moved = true;
+        }
+      }
 
       if (pointers.size === 2) {
         const pts = Array.from(pointers.values());
@@ -1941,8 +2403,32 @@
     }
 
     function onPointerUp(e) {
+      const wasQuickLeftClick = downInfo &&
+        downInfo.id === e.pointerId &&
+        downInfo.button === 0 &&
+        !downInfo.moved &&
+        !downInfo.multiTouch &&
+        pointers.size === 1;
+
       pointers.delete(e.pointerId);
       if (pointers.size < 2) prevPinchDist = 0;
+      if (pointers.size === 0) downInfo = null;
+
+      if (wasQuickLeftClick && viewOpts.showProbes) {
+        const hit = raycastFuselage(e.clientX, e.clientY);
+        if (hit) {
+          // If user clicked directly on an existing probe, highlight it rather than duplicating
+          const nearExisting = (sim.probes || []).find((pr) =>
+            Math.hypot(pr.x - hit.x, pr.y - hit.y, pr.z - hit.z) < 0.055
+          );
+          if (nearExisting) {
+            selectedProbeId = nearExisting.id;
+            if (typeof opts.onProbeSelect === "function") opts.onProbeSelect(nearExisting);
+          } else if (typeof opts.onFuselageClick === "function") {
+            opts.onFuselageClick(hit);
+          }
+        }
+      }
     }
 
     function onWheel(e) {
@@ -1951,8 +2437,11 @@
       cam.tDist = Math.max(1.25, Math.min(7.5, cam.tDist * factor));
     }
 
-    function onDblClick() {
-      setPreset("iso");
+    function onDblClick(e) {
+      // Only reset camera when double-clicking empty background (avoid fighting fuselage clicks)
+      if (!raycastFuselage(e.clientX, e.clientY)) {
+        setPreset("iso");
+      }
     }
 
     function onContextMenu(e) {
@@ -1989,6 +2478,10 @@
       syncAircraftMeshes();
     }
 
+    function setSelectedProbe(id) {
+      selectedProbeId = id || null;
+    }
+
     function render() {
       if (useWebGL) renderWebGL();
       else renderFallback2D();
@@ -2002,6 +2495,9 @@
       frameAircraft: frameAircraft,
       syncAircraftMeshes: syncAircraftMeshes,
       markCpDirty: markCpDirty,
+      raycastFuselage: raycastFuselage,
+      projectWorldToScreen: projectWorldToScreen,
+      setSelectedProbe: setSelectedProbe,
       render: render
     };
   }

@@ -515,7 +515,7 @@
       text-decoration: none;
     }
 
-    /* Lightbox Modal */
+    /* Lightbox Modal — High-DPI Zoomable Figure Inspector */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -523,14 +523,17 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: 1rem;
       z-index: 999;
       backdrop-filter: blur(4px);
     }
     .lightbox.open { display: flex; }
     .lightbox-inner {
-      max-width: 960px;
-      width: 100%;
+      width: 96vw;
+      max-width: 1800px;
+      height: 94vh;
+      display: flex;
+      flex-direction: column;
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
@@ -541,23 +544,76 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.65rem 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.9rem;
+      padding: 0.6rem 0.95rem;
       border-bottom: 1px solid var(--border);
       font-size: 0.86rem;
       font-weight: 600;
+      flex-shrink: 0;
+    }
+    .lb-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .lb-dims {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.14rem 0.45rem;
+      border-radius: 6px;
+    }
+    .lb-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+    .lb-controls .btn {
+      padding: 0.32rem 0.58rem;
+      font-size: 0.76rem;
+    }
+    .lb-controls .btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
     }
     .lightbox-img-wrap {
+      flex: 1 1 auto;
       background: #FFFFFF;
-      display: flex;
-      justify-content: center;
-      max-height: 78vh;
       overflow: auto;
-      padding: 0.75rem;
+      padding: 0.85rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      cursor: zoom-in;
+      user-select: none;
+    }
+    .lightbox-img-wrap.is-zoomed {
+      justify-content: flex-start;
+      cursor: grab;
+    }
+    .lightbox-img-wrap.is-dragging {
+      cursor: grabbing;
     }
     .lightbox-img-wrap img {
-      max-width: 100%;
-      height: auto;
       display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      margin: auto;
+      image-rendering: auto;
+    }
+    .lightbox-img-wrap.is-zoomed img {
+      max-width: none;
+      max-height: none;
+      margin: 0;
     }
 
     footer {
@@ -607,12 +663,12 @@
       </div>
       <div class="kpi">
         <div class="kpi-label">Files &amp; Figures</div>
-        <div class="kpi-val">144</div>
-        <div class="kpi-sub">12 WebP thumbnails (965 KB total)</div>
+        <div class="kpi-val">205</div>
+        <div class="kpi-sub">12 WebP thumbnails (1130 KB total)</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Last Refreshed</div>
-        <div class="kpi-val" style="font-size:1.3rem;padding-top:0.2rem;">Dec 02, 01:29 AM</div>
+        <div class="kpi-val" style="font-size:1.3rem;padding-top:0.2rem;">Dec 02, 01:35 AM</div>
         <div class="kpi-sub mono">PST (UTC-8) · Daily 9:00 AM</div>
       </div>
     </div>
@@ -630,7 +686,7 @@
                       <span class="badge badge-muted">IDLE</span>
                       <span class="stream-title">Radar Startup Ideas And Projects</span>
                     </div>
-                    <div class="stream-meta mono">17m ago · 2026-12-02 01:11</div>
+                    <div class="stream-meta mono">23m ago · 2026-12-02 01:11</div>
                   </div>
                   <div class="stream-next"><span class="next-label">Next:</span> Review recent outputs and decide whether to archive or queue a follow-up.</div>
                 </div>
@@ -644,6 +700,86 @@
       </div>
       <div class="project-grid">
         
+            <article class="project-card is-hot">
+              <div class="card-top">
+                <div class="card-heading">
+                  <h3 class="card-title"><a href="https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/" target="_blank" rel="noopener noreferrer">ZUBoard 1CG FPGA DSP &amp; Control Lab ↗</a></h3>
+                  <span class="cat-pill">Hardware &amp; FPGA</span>
+                  <a class="repo-pill" href="https://github.com/gheorgheorghe/zub1cg-dsp-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+                <span class="badge badge-ok">149 files · just now</span>
+              </div>
+              <p class="card-desc">Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEMS gyro HIL, and radar DSP studies.</p>
+              
+              <div class="study-bar">
+                <span class="study-bar-label">Studies &amp; Reports</span>
+                <div class="study-links"><a class="study-link" href="https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/" target="_blank" rel="noopener noreferrer">Interactive Study Index (28) <span aria-hidden="true">↗</span></a>
+<a class="study-link" href="https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/gyro_land_summary.html" target="_blank" rel="noopener noreferrer">Stage 1 Master Summary <span aria-hidden="true">↗</span></a>
+<a class="study-link" href="https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/r5f_autonomous_selfcal_gn.html" target="_blank" rel="noopener noreferrer">R5F SelfCal &amp; GN <span aria-hidden="true">↗</span></a>
+<a class="study-link" href="https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/fpga_run_and_flash_guide.html" target="_blank" rel="noopener noreferrer">Run &amp; Flash Guide <span aria-hidden="true">↗</span></a>
+<a class="study-link" href="https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/fpga_build_from_scratch_guide.html" target="_blank" rel="noopener noreferrer">Build From Scratch <span aria-hidden="true">↗</span></a></div>
+              </div>
+              <div class="thumb-strip">
+                    <figure class="thumb-card" data-src="media/zub1cg-dsp-lab/r5f-selfcal-gn-comparison.webp" data-full="media/zub1cg-dsp-lab/r5f-selfcal-gn-comparison-full.webp" data-w="2430" data-h="1380" data-caption="ZUBoard 1CG FPGA DSP &amp; Control Lab — R5F Selfcal GN Comparison">
+                      <div class="thumb-frame">
+                        <img src="media/zub1cg-dsp-lab/r5f-selfcal-gn-comparison.webp" alt="R5F Selfcal GN Comparison" width="1200" height="681" loading="lazy" decoding="async" />
+                      </div>
+                      <figcaption>
+                        <span class="thumb-cap">R5F Selfcal GN Comparison</span>
+                        <span class="thumb-sz mono">2430×1380</span>
+                      </figcaption>
+                    </figure>
+                    <figure class="thumb-card" data-src="media/zub1cg-dsp-lab/fpga-vivado-utilization-timing.webp" data-full="media/zub1cg-dsp-lab/fpga-vivado-utilization-timing-full.webp" data-w="2016" data-h="832" data-caption="ZUBoard 1CG FPGA DSP &amp; Control Lab — FPGA Vivado Utilization Timing">
+                      <div class="thumb-frame">
+                        <img src="media/zub1cg-dsp-lab/fpga-vivado-utilization-timing.webp" alt="FPGA Vivado Utilization Timing" width="1200" height="495" loading="lazy" decoding="async" />
+                      </div>
+                      <figcaption>
+                        <span class="thumb-cap">FPGA Vivado Utilization Timing</span>
+                        <span class="thumb-sz mono">2016×832</span>
+                      </figcaption>
+                    </figure>
+                    <figure class="thumb-card" data-src="media/zub1cg-dsp-lab/zub1cg-board-annotated.webp" data-full="media/zub1cg-dsp-lab/zub1cg-board-annotated-full.webp" data-w="2176" data-h="1312" data-caption="ZUBoard 1CG FPGA DSP &amp; Control Lab — ZUB1CG Board Annotated">
+                      <div class="thumb-frame">
+                        <img src="media/zub1cg-dsp-lab/zub1cg-board-annotated.webp" alt="ZUB1CG Board Annotated" width="1200" height="724" loading="lazy" decoding="async" />
+                      </div>
+                      <figcaption>
+                        <span class="thumb-cap">ZUB1CG Board Annotated</span>
+                        <span class="thumb-sz mono">2176×1312</span>
+                      </figcaption>
+                    </figure></div>
+              
+              <div class="next-box">
+                <div class="next-head">Next Steps</div>
+                <ul class="next-list"><li><span class="step-arrow" aria-hidden="true">→</span><span>Push updated Observatory Light study pages and R5F benchmark results to GitHub Pages.</span></li>
+<li><span class="step-arrow" aria-hidden="true">→</span><span>Run live-silicon R5F Gauss-Newton self-calibration against the generated HIL IMU datasets.</span></li>
+<li><span class="step-arrow" aria-hidden="true">→</span><span>Begin Stage 2 FMCW / Pulse-Doppler radar RTL pipeline and resource closure on XCZU1CG.</span></li></ul>
+              </div>
+              
+              <details class="file-drawer">
+                <summary>Recently modified files (149)</summary>
+                <ul class="file-list"><li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/test_radar_rdm_cfar_top.None</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/studies/stage2_radar_rdm_cfar_bench.json</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/sv_radar_rdm_cfar_top</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop__ALL.a</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop__ALL.d</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop__ALL.cpp</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/verilated_threads.d</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/verilated_vpi.d</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/verilated_dpi.d</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/verilated.d</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/verilator.d</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop__verFiles.dat</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop.mk</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop__ver.d</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop_classes.mk</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop___024root__DepSet_heccd7ead__0.cpp</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop___024root__DepSet_h84412442__0.cpp</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop___024root__DepSet_heccd7ead__0__Slow.cpp</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop___024root__DepSet_h84412442__0__Slow.cpp</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/Vtop___024root__Slow.cpp</span><span class="mono file-age">just now</span></li></ul>
+                <div class="more-note">+ 129 additional files modified</div>
+              </details>
+            </article>
             <article class="project-card is-hot">
               <div class="card-top">
                 <div class="card-heading">
@@ -671,91 +807,87 @@
               
               <details class="file-drawer" open>
                 <summary>Recently modified files (4)</summary>
-                <ul class="file-list"><li><span class="mono file-path">olivier-schreiber-archive/vpm-physics.js</span><span class="mono file-age">just now</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/vpm-3d-lab.html</span><span class="mono file-age">just now</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/vpm-3d-webgl.js</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">olivier-schreiber-archive/verify_vpm_physics.js</span><span class="mono file-age">47m ago</span></li></ul>
+                <ul class="file-list"><li><span class="mono file-path">olivier-schreiber-archive/vpm-3d-webgl.js</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/vpm-physics.js</span><span class="mono file-age">4m ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/vpm-3d-lab.html</span><span class="mono file-age">6m ago</span></li>
+<li><span class="mono file-path">olivier-schreiber-archive/verify_vpm_physics.js</span><span class="mono file-age">53m ago</span></li></ul>
                 
               </details>
             </article>
             <article class="project-card is-hot">
               <div class="card-top">
                 <div class="card-heading">
-                  <h3 class="card-title"><a href="https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/" target="_blank" rel="noopener noreferrer">ZUBoard 1CG FPGA DSP &amp; Control Lab ↗</a></h3>
-                  <span class="cat-pill">Hardware &amp; FPGA</span>
-                  <a class="repo-pill" href="https://github.com/gheorgheorghe/zub1cg-dsp-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <h3 class="card-title"><a href="reports/gpu-dsp-ml-lab/gpu_dsp_ml_dashboard.html" target="_blank" rel="noopener noreferrer">GPU DSP &amp; ML Radar Lab ↗</a></h3>
+                  <span class="cat-pill">Radar &amp; ML</span>
+                  
                 </div>
-                <span class="badge badge-ok">91 files · just now</span>
+                <span class="badge badge-ok">37 files · just now</span>
               </div>
-              <p class="card-desc">Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEMS gyro HIL, and radar DSP studies.</p>
+              <p class="card-desc">3D Split-KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070 with ZU1CG INT8 C99/HLS exports.</p>
               
               <div class="study-bar">
                 <span class="study-bar-label">Studies &amp; Reports</span>
-                <div class="study-links"><a class="study-link" href="https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/" target="_blank" rel="noopener noreferrer">Interactive Study Index (28) <span aria-hidden="true">↗</span></a>
-<a class="study-link" href="https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/gyro_land_summary.html" target="_blank" rel="noopener noreferrer">Stage 1 Master Summary <span aria-hidden="true">↗</span></a>
-<a class="study-link" href="https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/r5f_autonomous_selfcal_gn.html" target="_blank" rel="noopener noreferrer">R5F SelfCal &amp; GN <span aria-hidden="true">↗</span></a>
-<a class="study-link" href="https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/fpga_run_and_flash_guide.html" target="_blank" rel="noopener noreferrer">Run &amp; Flash Guide <span aria-hidden="true">↗</span></a>
-<a class="study-link" href="https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/fpga_build_from_scratch_guide.html" target="_blank" rel="noopener noreferrer">Build From Scratch <span aria-hidden="true">↗</span></a></div>
+                <div class="study-links"><a class="study-link" href="reports/gpu-dsp-ml-lab/gpu_dsp_ml_dashboard.html" target="_blank" rel="noopener noreferrer">Interactive 24-Chart Plotly Dashboard <span aria-hidden="true">↗</span></a></div>
               </div>
               <div class="thumb-strip">
-                    <figure class="thumb-card" data-src="media/zub1cg-dsp-lab/r5f-selfcal-gn-comparison.webp" data-caption="ZUBoard 1CG FPGA DSP &amp; Control Lab — R5F Selfcal GN Comparison">
+                    <figure class="thumb-card" data-src="media/gpu-dsp-ml-lab/01-kalmannet.webp" data-full="media/gpu-dsp-ml-lab/01-kalmannet-full.webp" data-w="2480" data-h="1728" data-caption="GPU DSP &amp; ML Radar Lab — Kalmannet">
                       <div class="thumb-frame">
-                        <img src="media/zub1cg-dsp-lab/r5f-selfcal-gn-comparison.webp" alt="R5F Selfcal GN Comparison" width="1200" height="681" loading="lazy" decoding="async" />
+                        <img src="media/gpu-dsp-ml-lab/01-kalmannet.webp" alt="Kalmannet" width="1200" height="836" loading="lazy" decoding="async" />
                       </div>
                       <figcaption>
-                        <span class="thumb-cap">R5F Selfcal GN Comparison</span>
-                        <span class="thumb-sz mono">87 KB</span>
+                        <span class="thumb-cap">Kalmannet</span>
+                        <span class="thumb-sz mono">2480×1728</span>
                       </figcaption>
                     </figure>
-                    <figure class="thumb-card" data-src="media/zub1cg-dsp-lab/fpga-vivado-utilization-timing.webp" data-caption="ZUBoard 1CG FPGA DSP &amp; Control Lab — FPGA Vivado Utilization Timing">
+                    <figure class="thumb-card" data-src="media/gpu-dsp-ml-lab/02-rdm-tbd.webp" data-full="media/gpu-dsp-ml-lab/02-rdm-tbd-full.webp" data-w="2400" data-h="1680" data-caption="GPU DSP &amp; ML Radar Lab — RDM TBD">
                       <div class="thumb-frame">
-                        <img src="media/zub1cg-dsp-lab/fpga-vivado-utilization-timing.webp" alt="FPGA Vivado Utilization Timing" width="1200" height="495" loading="lazy" decoding="async" />
+                        <img src="media/gpu-dsp-ml-lab/02-rdm-tbd.webp" alt="RDM TBD" width="1200" height="840" loading="lazy" decoding="async" />
                       </div>
                       <figcaption>
-                        <span class="thumb-cap">FPGA Vivado Utilization Timing</span>
-                        <span class="thumb-sz mono">57 KB</span>
+                        <span class="thumb-cap">RDM TBD</span>
+                        <span class="thumb-sz mono">2400×1680</span>
                       </figcaption>
                     </figure>
-                    <figure class="thumb-card" data-src="media/zub1cg-dsp-lab/zub1cg-board-annotated.webp" data-caption="ZUBoard 1CG FPGA DSP &amp; Control Lab — ZUB1CG Board Annotated">
+                    <figure class="thumb-card" data-src="media/gpu-dsp-ml-lab/03-gyro-tcn.webp" data-full="media/gpu-dsp-ml-lab/03-gyro-tcn-full.webp" data-w="2400" data-h="1680" data-caption="GPU DSP &amp; ML Radar Lab — Gyro TCN">
                       <div class="thumb-frame">
-                        <img src="media/zub1cg-dsp-lab/zub1cg-board-annotated.webp" alt="ZUB1CG Board Annotated" width="1200" height="724" loading="lazy" decoding="async" />
+                        <img src="media/gpu-dsp-ml-lab/03-gyro-tcn.webp" alt="Gyro TCN" width="1200" height="840" loading="lazy" decoding="async" />
                       </div>
                       <figcaption>
-                        <span class="thumb-cap">ZUB1CG Board Annotated</span>
-                        <span class="thumb-sz mono">125 KB</span>
+                        <span class="thumb-cap">Gyro TCN</span>
+                        <span class="thumb-sz mono">2400×1680</span>
                       </figcaption>
                     </figure></div>
               
               <div class="next-box">
                 <div class="next-head">Next Steps</div>
-                <ul class="next-list"><li><span class="step-arrow" aria-hidden="true">→</span><span>Push updated Observatory Light study pages and R5F benchmark results to GitHub Pages.</span></li>
-<li><span class="step-arrow" aria-hidden="true">→</span><span>Run live-silicon R5F Gauss-Newton self-calibration against the generated HIL IMU datasets.</span></li>
-<li><span class="step-arrow" aria-hidden="true">→</span><span>Begin Stage 2 FMCW / Pulse-Doppler radar RTL pipeline and resource closure on XCZU1CG.</span></li></ul>
+                <ul class="next-list"><li><span class="step-arrow" aria-hidden="true">→</span><span>Synthesize exported 3D Split-KalmanNet and Gyro TCN C99/HLS kernels in Vitis HLS for XCZU1CG latency confirmation.</span></li>
+<li><span class="step-arrow" aria-hidden="true">→</span><span>Benchmark 3D-CNN Track-Before-Detect against multi-target crossing clutter tracks.</span></li>
+<li><span class="step-arrow" aria-hidden="true">→</span><span>Couple real vibes baseband I/Q waveforms directly into the Lab 02 3D-CNN evaluation harness.</span></li></ul>
               </div>
               
               <details class="file-drawer">
-                <summary>Recently modified files (91)</summary>
-                <ul class="file-list"><li><span class="mono file-path">zub1cg-dsp-lab/rtl/radar_rf/sv_bram_corner_turn.sv</span><span class="mono file-age">just now</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/rtl/radar_rf/sv_fft_radix2.sv</span><span class="mono file-age">just now</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/model/test_r5f_tcn_integration.py</span><span class="mono file-age">2m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/sw/r5f_realtime/src/main.c</span><span class="mono file-age">4m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/fpga_3d_architecture.html</span><span class="mono file-age">5m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/silicon_drg_improvement_paths.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/selfcal_tob_temp_dynamics.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/ringdown_qfit_and_bias_realism.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/pl_ps_devicetree_crash_course.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/pi_vs_pid_cvg_explainer.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/nav_grade_drg_hurdles.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/mems_gyro_hardware_startup_feasibility.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/index.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/hil_imu_ins_startracker.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/gyro_land_video.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/gyro_land_summary.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/fpga_run_and_flash_guide.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/fpga_fixed_point_vs_float64.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/fpga_build_from_scratch_guide.html</span><span class="mono file-age">6m ago</span></li>
-<li><span class="mono file-path">zub1cg-dsp-lab/studies/drg_sign_flip_physics_brief.html</span><span class="mono file-age">6m ago</span></li></ul>
-                <div class="more-note">+ 71 additional files modified</div>
+                <summary>Recently modified files (37)</summary>
+                <ul class="file-list"><li><span class="mono file-path">gpu-dsp-ml-lab/02b_distill_tbd_2p1d_zu1cg.py</span><span class="mono file-age">just now</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/gpu_dsp_ml_dashboard.html</span><span class="mono file-age">25m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/06_zu1cg_split_kalmannet_int8.json</span><span class="mono file-age">25m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/06_zu1cg_split_kalmannet_int8.png</span><span class="mono file-age">25m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_resource_budget.json</span><span class="mono file-age">25m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_c_kalmannet</span><span class="mono file-age">25m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_c_kalmannet.c</span><span class="mono file-age">25m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_vectors.h</span><span class="mono file-age">25m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet.c</span><span class="mono file-age">25m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet_weights.h</span><span class="mono file-age">25m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet.h</span><span class="mono file-age">25m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/01_kalmannet.png</span><span class="mono file-age">25m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/export_kalmannet_zu1cg.py</span><span class="mono file-age">26m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/build_gpu_lab_report.py</span><span class="mono file-age">27m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/01_kalmannet_radar_tracker.py</span><span class="mono file-age">27m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/05_zu1cg_gyro_tcn_int8.json</span><span class="mono file-age">31m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/05_zu1cg_gyro_tcn_int8.png</span><span class="mono file-age">31m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/zu1cg_resource_budget.json</span><span class="mono file-age">31m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_c_streaming</span><span class="mono file-age">31m ago</span></li>
+<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_c_streaming.c</span><span class="mono file-age">31m ago</span></li></ul>
+                <div class="more-note">+ 17 additional files modified</div>
               </details>
             </article>
             <article class="project-card is-hot">
@@ -765,7 +897,7 @@
                   <span class="cat-pill">Radar &amp; ML</span>
                   
                 </div>
-                <span class="badge badge-ok">9 files · just now</span>
+                <span class="badge badge-ok">11 files · 1m ago</span>
               </div>
               <p class="card-desc">2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.</p>
               
@@ -777,31 +909,31 @@
 <a class="study-link" href="reports/tracking-harness/explainer.html" target="_blank" rel="noopener noreferrer">Interactive Radar Explainer <span aria-hidden="true">↗</span></a></div>
               </div>
               <div class="thumb-strip">
-                    <figure class="thumb-card" data-src="media/tracking-harness/showdown-scenarios-rmse-nees.webp" data-caption="Radar Detection &amp; Neural Tracking Harness — Showdown Scenarios RMSE NEES">
+                    <figure class="thumb-card" data-src="media/tracking-harness/showdown-scenarios-rmse-nees.webp" data-full="media/tracking-harness/showdown-scenarios-rmse-nees-full.webp" data-w="2025" data-h="1290" data-caption="Radar Detection &amp; Neural Tracking Harness — Showdown Scenarios RMSE NEES">
                       <div class="thumb-frame">
                         <img src="media/tracking-harness/showdown-scenarios-rmse-nees.webp" alt="Showdown Scenarios RMSE NEES" width="1200" height="764" loading="lazy" decoding="async" />
                       </div>
                       <figcaption>
                         <span class="thumb-cap">Showdown Scenarios RMSE NEES</span>
-                        <span class="thumb-sz mono">53 KB</span>
+                        <span class="thumb-sz mono">2025×1290</span>
                       </figcaption>
                     </figure>
-                    <figure class="thumb-card" data-src="media/tracking-harness/showdown-zu1cg-resources.webp" data-caption="Radar Detection &amp; Neural Tracking Harness — Showdown ZU1CG Resources">
+                    <figure class="thumb-card" data-src="media/tracking-harness/showdown-zu1cg-resources.webp" data-full="media/tracking-harness/showdown-zu1cg-resources-full.webp" data-w="2025" data-h="675" data-caption="Radar Detection &amp; Neural Tracking Harness — Showdown ZU1CG Resources">
                       <div class="thumb-frame">
                         <img src="media/tracking-harness/showdown-zu1cg-resources.webp" alt="Showdown ZU1CG Resources" width="1200" height="400" loading="lazy" decoding="async" />
                       </div>
                       <figcaption>
                         <span class="thumb-cap">Showdown ZU1CG Resources</span>
-                        <span class="thumb-sz mono">31 KB</span>
+                        <span class="thumb-sz mono">2025×675</span>
                       </figcaption>
                     </figure>
-                    <figure class="thumb-card" data-src="media/tracking-harness/showdown-trajectories.webp" data-caption="Radar Detection &amp; Neural Tracking Harness — Showdown Trajectories">
+                    <figure class="thumb-card" data-src="media/tracking-harness/showdown-trajectories.webp" data-full="media/tracking-harness/showdown-trajectories-full.webp" data-w="2025" data-h="1320" data-caption="Radar Detection &amp; Neural Tracking Harness — Showdown Trajectories">
                       <div class="thumb-frame">
                         <img src="media/tracking-harness/showdown-trajectories.webp" alt="Showdown Trajectories" width="1200" height="782" loading="lazy" decoding="async" />
                       </div>
                       <figcaption>
                         <span class="thumb-cap">Showdown Trajectories</span>
-                        <span class="thumb-sz mono">84 KB</span>
+                        <span class="thumb-sz mono">2025×1320</span>
                       </figcaption>
                     </figure></div>
               
@@ -813,16 +945,18 @@
               </div>
               
               <details class="file-drawer">
-                <summary>Recently modified files (9)</summary>
-                <ul class="file-list"><li><span class="mono file-path">tracking_harness/rdm_sensor.py</span><span class="mono file-age">just now</span></li>
-<li><span class="mono file-path">tracking_harness/radar_model.py</span><span class="mono file-age">just now</span></li>
-<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/test_c_inference</span><span class="mono file-age">3m ago</span></li>
-<li><span class="mono file-path">tracking_harness/out/explainer.html</span><span class="mono file-age">21m ago</span></li>
-<li><span class="mono file-path">tracking_harness/make_explainer.py</span><span class="mono file-age">23m ago</span></li>
-<li><span class="mono file-path">tracking_harness/out/neural_vs_classical_showdown.html</span><span class="mono file-age">32m ago</span></li>
-<li><span class="mono file-path">tracking_harness/test_zu1cg_export.py</span><span class="mono file-age">32m ago</span></li>
-<li><span class="mono file-path">tracking_harness/neural/showdown.py</span><span class="mono file-age">33m ago</span></li>
-<li><span class="mono file-path">tracking_harness/AGENTS.md</span><span class="mono file-age">37m ago</span></li></ul>
+                <summary>Recently modified files (11)</summary>
+                <ul class="file-list"><li><span class="mono file-path">tracking_harness/neural/models.py</span><span class="mono file-age">1m ago</span></li>
+<li><span class="mono file-path">tracking_harness/neural/synthetic_data.py</span><span class="mono file-age">4m ago</span></li>
+<li><span class="mono file-path">tracking_harness/rdm_sensor.py</span><span class="mono file-age">6m ago</span></li>
+<li><span class="mono file-path">tracking_harness/radar_model.py</span><span class="mono file-age">6m ago</span></li>
+<li><span class="mono file-path">tracking_harness/out/zu1cg_neural_tracker/test_c_inference</span><span class="mono file-age">9m ago</span></li>
+<li><span class="mono file-path">tracking_harness/out/explainer.html</span><span class="mono file-age">27m ago</span></li>
+<li><span class="mono file-path">tracking_harness/make_explainer.py</span><span class="mono file-age">29m ago</span></li>
+<li><span class="mono file-path">tracking_harness/out/neural_vs_classical_showdown.html</span><span class="mono file-age">38m ago</span></li>
+<li><span class="mono file-path">tracking_harness/test_zu1cg_export.py</span><span class="mono file-age">38m ago</span></li>
+<li><span class="mono file-path">tracking_harness/neural/showdown.py</span><span class="mono file-age">38m ago</span></li>
+<li><span class="mono file-path">tracking_harness/AGENTS.md</span><span class="mono file-age">42m ago</span></li></ul>
                 
               </details>
             </article>
@@ -833,7 +967,7 @@
                   <span class="cat-pill">Physics &amp; Research</span>
                   
                 </div>
-                <span class="badge badge-ok">2 files · 7m ago</span>
+                <span class="badge badge-ok">2 files · 13m ago</span>
               </div>
               <p class="card-desc">Symbolic (SymPy) and 50-digit numerical (mpmath) verification suite across theoretical gravity manuscripts (20 audits completed: 7 Verified, 8 Conditional, 4 Discrepancy, 1 Heuristic).</p>
               
@@ -852,85 +986,9 @@
               
               <details class="file-drawer" open>
                 <summary>Recently modified files (2)</summary>
-                <ul class="file-list"><li><span class="mono file-path">gravity_papers/derivation_audit_explorer.html</span><span class="mono file-age">7m ago</span></li>
-<li><span class="mono file-path">gravity_papers/AGENTS.md</span><span class="mono file-age">37m ago</span></li></ul>
+                <ul class="file-list"><li><span class="mono file-path">gravity_papers/derivation_audit_explorer.html</span><span class="mono file-age">13m ago</span></li>
+<li><span class="mono file-path">gravity_papers/AGENTS.md</span><span class="mono file-age">42m ago</span></li></ul>
                 
-              </details>
-            </article>
-            <article class="project-card is-hot">
-              <div class="card-top">
-                <div class="card-heading">
-                  <h3 class="card-title"><a href="reports/gpu-dsp-ml-lab/gpu_dsp_ml_dashboard.html" target="_blank" rel="noopener noreferrer">GPU DSP &amp; ML Radar Lab ↗</a></h3>
-                  <span class="cat-pill">Radar &amp; ML</span>
-                  
-                </div>
-                <span class="badge badge-ok">36 files · 19m ago</span>
-              </div>
-              <p class="card-desc">3D Split-KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070 with ZU1CG INT8 C99/HLS exports.</p>
-              
-              <div class="study-bar">
-                <span class="study-bar-label">Studies &amp; Reports</span>
-                <div class="study-links"><a class="study-link" href="reports/gpu-dsp-ml-lab/gpu_dsp_ml_dashboard.html" target="_blank" rel="noopener noreferrer">Interactive 24-Chart Plotly Dashboard <span aria-hidden="true">↗</span></a></div>
-              </div>
-              <div class="thumb-strip">
-                    <figure class="thumb-card" data-src="media/gpu-dsp-ml-lab/01-kalmannet.webp" data-caption="GPU DSP &amp; ML Radar Lab — Kalmannet">
-                      <div class="thumb-frame">
-                        <img src="media/gpu-dsp-ml-lab/01-kalmannet.webp" alt="Kalmannet" width="1200" height="836" loading="lazy" decoding="async" />
-                      </div>
-                      <figcaption>
-                        <span class="thumb-cap">Kalmannet</span>
-                        <span class="thumb-sz mono">102 KB</span>
-                      </figcaption>
-                    </figure>
-                    <figure class="thumb-card" data-src="media/gpu-dsp-ml-lab/02-rdm-tbd.webp" data-caption="GPU DSP &amp; ML Radar Lab — RDM TBD">
-                      <div class="thumb-frame">
-                        <img src="media/gpu-dsp-ml-lab/02-rdm-tbd.webp" alt="RDM TBD" width="1200" height="840" loading="lazy" decoding="async" />
-                      </div>
-                      <figcaption>
-                        <span class="thumb-cap">RDM TBD</span>
-                        <span class="thumb-sz mono">112 KB</span>
-                      </figcaption>
-                    </figure>
-                    <figure class="thumb-card" data-src="media/gpu-dsp-ml-lab/03-gyro-tcn.webp" data-caption="GPU DSP &amp; ML Radar Lab — Gyro TCN">
-                      <div class="thumb-frame">
-                        <img src="media/gpu-dsp-ml-lab/03-gyro-tcn.webp" alt="Gyro TCN" width="1200" height="840" loading="lazy" decoding="async" />
-                      </div>
-                      <figcaption>
-                        <span class="thumb-cap">Gyro TCN</span>
-                        <span class="thumb-sz mono">89 KB</span>
-                      </figcaption>
-                    </figure></div>
-              
-              <div class="next-box">
-                <div class="next-head">Next Steps</div>
-                <ul class="next-list"><li><span class="step-arrow" aria-hidden="true">→</span><span>Synthesize exported 3D Split-KalmanNet and Gyro TCN C99/HLS kernels in Vitis HLS for XCZU1CG latency confirmation.</span></li>
-<li><span class="step-arrow" aria-hidden="true">→</span><span>Benchmark 3D-CNN Track-Before-Detect against multi-target crossing clutter tracks.</span></li>
-<li><span class="step-arrow" aria-hidden="true">→</span><span>Couple real vibes baseband I/Q waveforms directly into the Lab 02 3D-CNN evaluation harness.</span></li></ul>
-              </div>
-              
-              <details class="file-drawer">
-                <summary>Recently modified files (36)</summary>
-                <ul class="file-list"><li><span class="mono file-path">gpu-dsp-ml-lab/out/gpu_dsp_ml_dashboard.html</span><span class="mono file-age">19m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/06_zu1cg_split_kalmannet_int8.json</span><span class="mono file-age">19m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/06_zu1cg_split_kalmannet_int8.png</span><span class="mono file-age">19m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_resource_budget.json</span><span class="mono file-age">19m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_c_kalmannet</span><span class="mono file-age">19m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_c_kalmannet.c</span><span class="mono file-age">19m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/test_vectors.h</span><span class="mono file-age">19m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet.c</span><span class="mono file-age">19m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet_weights.h</span><span class="mono file-age">19m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_split_kalmannet/zu1cg_split_kalmannet.h</span><span class="mono file-age">19m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/01_kalmannet.png</span><span class="mono file-age">19m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/export_kalmannet_zu1cg.py</span><span class="mono file-age">20m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/build_gpu_lab_report.py</span><span class="mono file-age">21m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/01_kalmannet_radar_tracker.py</span><span class="mono file-age">21m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/05_zu1cg_gyro_tcn_int8.json</span><span class="mono file-age">25m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/05_zu1cg_gyro_tcn_int8.png</span><span class="mono file-age">25m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/zu1cg_resource_budget.json</span><span class="mono file-age">25m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_c_streaming</span><span class="mono file-age">25m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_c_streaming.c</span><span class="mono file-age">25m ago</span></li>
-<li><span class="mono file-path">gpu-dsp-ml-lab/out/zu1cg_gyro_tcn/test_vectors.h</span><span class="mono file-age">25m ago</span></li></ul>
-                <div class="more-note">+ 16 additional files modified</div>
               </details>
             </article>
             <article class="project-card is-hot">
@@ -940,7 +998,7 @@
                   <span class="cat-pill">Radar &amp; RF</span>
                   
                 </div>
-                <span class="badge badge-ok">1 file · 37m ago</span>
+                <span class="badge badge-ok">1 file · 42m ago</span>
               </div>
               <p class="card-desc">80x80 phased-array link budget, LFM baseband I/Q echo generator, and Range-Doppler Map processor.</p>
               
@@ -949,31 +1007,31 @@
                 <div class="study-links"><a class="study-link" href="reports/tracking-harness/explainer.html" target="_blank" rel="noopener noreferrer">End-to-End RDM &amp; Tracking Explainer <span aria-hidden="true">↗</span></a></div>
               </div>
               <div class="thumb-strip">
-                    <figure class="thumb-card" data-src="media/vibes/rdm.webp" data-caption="Ku-Band Phased-Array Radar Simulator — RDM">
+                    <figure class="thumb-card" data-src="media/vibes/rdm.webp" data-full="media/vibes/rdm-full.webp" data-w="1870" data-h="935" data-caption="Ku-Band Phased-Array Radar Simulator — RDM">
                       <div class="thumb-frame">
                         <img src="media/vibes/rdm.webp" alt="RDM" width="1200" height="600" loading="lazy" decoding="async" />
                       </div>
                       <figcaption>
                         <span class="thumb-cap">RDM</span>
-                        <span class="thumb-sz mono">155 KB</span>
+                        <span class="thumb-sz mono">1870×935</span>
                       </figcaption>
                     </figure>
-                    <figure class="thumb-card" data-src="media/vibes/birdseye.webp" data-caption="Ku-Band Phased-Array Radar Simulator — Birdseye">
+                    <figure class="thumb-card" data-src="media/vibes/birdseye.webp" data-full="media/vibes/birdseye-full.webp" data-w="1650" data-h="825" data-caption="Ku-Band Phased-Array Radar Simulator — Birdseye">
                       <div class="thumb-frame">
                         <img src="media/vibes/birdseye.webp" alt="Birdseye" width="1200" height="600" loading="lazy" decoding="async" />
                       </div>
                       <figcaption>
                         <span class="thumb-cap">Birdseye</span>
-                        <span class="thumb-sz mono">31 KB</span>
+                        <span class="thumb-sz mono">1650×825</span>
                       </figcaption>
                     </figure>
-                    <figure class="thumb-card" data-src="media/vibes/snr-vs-range.webp" data-caption="Ku-Band Phased-Array Radar Simulator — SNR Vs Range">
+                    <figure class="thumb-card" data-src="media/vibes/snr-vs-range.webp" data-full="media/vibes/snr-vs-range-full.webp" data-w="1650" data-h="572" data-caption="Ku-Band Phased-Array Radar Simulator — SNR Vs Range">
                       <div class="thumb-frame">
                         <img src="media/vibes/snr-vs-range.webp" alt="SNR Vs Range" width="1200" height="416" loading="lazy" decoding="async" />
                       </div>
                       <figcaption>
                         <span class="thumb-cap">SNR Vs Range</span>
-                        <span class="thumb-sz mono">39 KB</span>
+                        <span class="thumb-sz mono">1650×572</span>
                       </figcaption>
                     </figure></div>
               
@@ -985,7 +1043,7 @@
               
               <details class="file-drawer" open>
                 <summary>Recently modified files (1)</summary>
-                <ul class="file-list"><li><span class="mono file-path">vibes/AGENTS.md</span><span class="mono file-age">37m ago</span></li></ul>
+                <ul class="file-list"><li><span class="mono file-path">vibes/AGENTS.md</span><span class="mono file-age">42m ago</span></li></ul>
                 
               </details>
             </article>
@@ -996,7 +1054,7 @@
                   <span class="cat-pill">Tooling</span>
                   
                 </div>
-                <span class="badge badge-ok">1 file · 38m ago</span>
+                <span class="badge badge-ok">1 file · 44m ago</span>
               </div>
               <p class="card-desc">Standardized Observatory Light editorial palette, CSS tokens, and reusable Matplotlib/Plotly preset (`observatory_light.py`) across all workspace reports.</p>
               
@@ -1014,7 +1072,7 @@
               
               <details class="file-drawer" open>
                 <summary>Recently modified files (1)</summary>
-                <ul class="file-list"><li><span class="mono file-path">report-theme/observatory_light.py</span><span class="mono file-age">38m ago</span></li></ul>
+                <ul class="file-list"><li><span class="mono file-path">report-theme/observatory_light.py</span><span class="mono file-age">44m ago</span></li></ul>
                 
               </details>
             </article>
@@ -1078,7 +1136,7 @@
     </section>
 
     <footer>
-      <span>Generated 2026-12-02 01:29 PST (UTC-8)</span>
+      <span>Generated 2026-12-02 01:35 PST (UTC-8)</span>
       <span>Privacy-filtered via <code>public_allowlist.json</code></span>
     </footer>
   </div>
@@ -1086,11 +1144,23 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Plot preview">
     <div class="lightbox-inner">
       <div class="lightbox-bar">
-        <span id="lbCaption"></span>
-        <button class="btn" id="lbClose" type="button">Close (Esc)</button>
+        <div class="lb-title-wrap">
+          <span id="lbCaption"></span>
+          <span id="lbDims" class="lb-dims mono"></span>
+        </div>
+        <div class="lb-controls">
+          <button class="btn" id="lbZoomOut" type="button" title="Zoom out (-)">−</button>
+          <button class="btn active" id="lbFit" type="button" title="Fit to screen (0)">Fit</button>
+          <button class="btn" id="lb100" type="button" title="Native 100% pixels (1)">100%</button>
+          <button class="btn" id="lb150" type="button" title="150% zoom">150%</button>
+          <button class="btn" id="lb200" type="button" title="200% zoom">200%</button>
+          <button class="btn" id="lbZoomIn" type="button" title="Zoom in (+)">+</button>
+          <a class="btn" id="lbRaw" href="#" target="_blank" rel="noopener noreferrer">Open Raw ↗</a>
+          <button class="btn" id="lbClose" type="button">Close (Esc)</button>
+        </div>
       </div>
-      <div class="lightbox-img-wrap">
-        <img id="lbImg" src="" alt="" />
+      <div class="lightbox-img-wrap" id="lbWrap">
+        <img id="lbImg" src="" alt="" draggable="false" />
       </div>
     </div>
   </div>
@@ -1113,21 +1183,121 @@
       });
 
       const lb = document.getElementById('lightbox');
+      const lbWrap = document.getElementById('lbWrap');
       const lbImg = document.getElementById('lbImg');
       const lbCap = document.getElementById('lbCaption');
+      const lbDims = document.getElementById('lbDims');
+      const lbRaw = document.getElementById('lbRaw');
       const lbClose = document.getElementById('lbClose');
+      const btnFit = document.getElementById('lbFit');
+      const btn100 = document.getElementById('lb100');
+      const btn150 = document.getElementById('lb150');
+      const btn200 = document.getElementById('lb200');
+      const btnOut = document.getElementById('lbZoomOut');
+      const btnIn = document.getElementById('lbZoomIn');
+
+      let natW = 0, natH = 0;
+      let zoomMode = 'fit'; // 'fit' or numeric scale (e.g. 1.0, 1.5, 2.0)
+
+      function updateZoomButtons() {
+        [btnFit, btn100, btn150, btn200].forEach(function(b) { b.classList.remove('active'); });
+        if (zoomMode === 'fit') btnFit.classList.add('active');
+        else if (Math.abs(zoomMode - 1.0) < 0.01) btn100.classList.add('active');
+        else if (Math.abs(zoomMode - 1.5) < 0.01) btn150.classList.add('active');
+        else if (Math.abs(zoomMode - 2.0) < 0.01) btn200.classList.add('active');
+      }
+
+      function setZoom(mode) {
+        zoomMode = mode;
+        if (mode === 'fit') {
+          lbWrap.classList.remove('is-zoomed');
+          lbImg.style.width = '';
+          lbImg.style.height = '';
+        } else {
+          const w = lbImg.naturalWidth || natW;
+          const h = lbImg.naturalHeight || natH;
+          lbWrap.classList.add('is-zoomed');
+          if (w > 0 && h > 0) {
+            lbImg.style.width = Math.round(w * mode) + 'px';
+            lbImg.style.height = Math.round(h * mode) + 'px';
+          }
+        }
+        updateZoomButtons();
+      }
+
       document.querySelectorAll('.thumb-card').forEach(function(card) {
         card.addEventListener('click', function() {
-          lbImg.src = card.getAttribute('data-src');
+          const fullSrc = card.getAttribute('data-full') || card.getAttribute('data-src');
+          natW = parseInt(card.getAttribute('data-w') || '0', 10);
+          natH = parseInt(card.getAttribute('data-h') || '0', 10);
+          lbImg.src = fullSrc;
           lbImg.alt = card.getAttribute('data-caption') || '';
           lbCap.textContent = card.getAttribute('data-caption') || '';
+          lbDims.textContent = (natW && natH) ? (natW + ' × ' + natH + ' px · lossless') : '';
+          lbRaw.href = fullSrc;
+          setZoom('fit');
           lb.classList.add('open');
         });
       });
+
+      btnFit.addEventListener('click', function() { setZoom('fit'); });
+      btn100.addEventListener('click', function() { setZoom(1.0); });
+      btn150.addEventListener('click', function() { setZoom(1.5); });
+      btn200.addEventListener('click', function() { setZoom(2.0); });
+      btnIn.addEventListener('click', function() {
+        const cur = zoomMode === 'fit' ? 0.75 : zoomMode;
+        setZoom(Math.min(3.0, Math.round((cur + 0.25) * 100) / 100));
+      });
+      btnOut.addEventListener('click', function() {
+        if (zoomMode === 'fit') return;
+        const next = Math.round((zoomMode - 0.25) * 100) / 100;
+        setZoom(next <= 0.6 ? 'fit' : next);
+      });
+
+      // Click image to toggle Fit <-> 100% native pixels (unless user dragged to pan)
+      let dragging = false, moved = false, startX = 0, startY = 0, scrollL = 0, scrollT = 0;
+      lbWrap.addEventListener('mousedown', function(e) {
+        if (zoomMode === 'fit') return;
+        dragging = true; moved = false;
+        startX = e.clientX; startY = e.clientY;
+        scrollL = lbWrap.scrollLeft; scrollT = lbWrap.scrollTop;
+        lbWrap.classList.add('is-dragging');
+      });
+      window.addEventListener('mousemove', function(e) {
+        if (!dragging) return;
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+        lbWrap.scrollLeft = scrollL - dx;
+        lbWrap.scrollTop = scrollT - dy;
+      });
+      window.addEventListener('mouseup', function() {
+        if (!dragging) return;
+        dragging = false;
+        lbWrap.classList.remove('is-dragging');
+      });
+      lbImg.addEventListener('click', function() {
+        if (moved) { moved = false; return; }
+        setZoom(zoomMode === 'fit' ? 1.0 : 'fit');
+      });
+      lbWrap.addEventListener('wheel', function(e) {
+        if (!e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        const cur = zoomMode === 'fit' ? 0.85 : zoomMode;
+        const next = Math.max(0.5, Math.min(3.0, Math.round((cur + (e.deltaY < 0 ? 0.25 : -0.25)) * 100) / 100));
+        setZoom(next <= 0.6 ? 'fit' : next);
+      }, { passive: false });
+
       function closeLb() { lb.classList.remove('open'); }
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function(e) { if (e.target === lb) closeLb(); });
-      document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLb(); });
+      document.addEventListener('keydown', function(e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === '0') setZoom('fit');
+        else if (e.key === '1') setZoom(1.0);
+        else if (e.key === '+' || e.key === '=') btnIn.click();
+        else if (e.key === '-') btnOut.click();
+      });
     })();
   </script>
 </body>

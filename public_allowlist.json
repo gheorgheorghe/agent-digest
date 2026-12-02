@@ -6,7 +6,7 @@
   "lookback_hours": 24,
   "max_thumbnails_per_project": 3,
   "thumbnail_max_width": 1200,
-  "thumbnail_webp_quality": 88,
+  "thumbnail_webp_quality": 92,
   "projects": [
     {
       "path": "zub1cg-dsp-lab",
