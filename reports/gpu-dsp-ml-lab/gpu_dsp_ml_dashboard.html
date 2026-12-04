@@ -527,7 +527,7 @@ function renderAll() {
     { x: p1.t_s, y: p1.gain_norm, name: '||K_LOS||_F (6×4 Gain)', line: { color: '#1E4D8C', width: 2.2 }, yaxis: 'y1' },
     { x: p1.t_s, y: p1.innov_norm, name: '||dy/sigma|| (4D Innovation)', line: { color: '#B91C1C', width: 1.5, dash: 'dot' }, yaxis: 'y2' }
   ], baseLayout('Online 3D Gain Collapse Under Glint/Multipath Outliers', 'Time (s)', '6×4 Kalman Gain Norm ||K_LOS||_F', {
-    yaxis2: { title: '4D Norm. Innovation', overlaying: 'y', side: 'right', gridcolor: 'rgba(0,0,0,0)', color: '#fda4af' },
+    yaxis2: { title: '4D Norm. Innovation', overlaying: 'y', side: 'right', gridcolor: 'rgba(0,0,0,0)', color: '#B91C1C' },
     margin: { l: 56, r: 58, t: 44, b: 46 },
     legend: { x: 0.02, y: 0.98 }
   }), CFG);
@@ -624,7 +624,7 @@ function renderAll() {
     xaxis: { title: 'Probability of False Alarm (Pfa)', type: 'log', range: [-5, -1], gridcolor: '#E8E5DD' },
     yaxis: { title: 'Probability of Detection (Pd)', range: [0, 1.04], gridcolor: '#E8E5DD' },
     shapes: [{ type: 'line', x0: 1e-4, x1: 1e-4, y0: 0, y1: 1.04, line: { color: '#B91C1C', width: 1.6, dash: 'dot' } }],
-    annotations: [{ x: Math.log10(1e-4), y: 0.15, text: 'Pfa = 1e-4', showarrow: false, xanchor: 'left', font: { color: '#fda4af', size: 10.5 } }],
+    annotations: [{ x: Math.log10(1e-4), y: 0.15, text: 'Pfa = 1e-4', showarrow: false, xanchor: 'left', font: { color: '#B91C1C', size: 10.5 } }],
     legend: { x: 0.45, y: 0.15 }
   }), CFG);
 
@@ -748,7 +748,7 @@ function renderAll() {
     { x: p3.t_min, y: p3.bias_fp32_dph, name: 'Causal Dilated TCN', line: { color: '#1E4D8C', width: 2.2 } },
     { x: p3.t_min, y: p3.T_degC, name: 'Die Temp (°C)', line: { color: 'rgba(244,63,94,0.65)', width: 1.4, dash: 'dot' }, yaxis: 'y2' }
   ], baseLayout('20-Min Thermal Cycle: Bias Tracking & Turn-On Drift', 'Elapsed Time (min)', 'Gyro Bias (°/hr)', {
-    yaxis2: { title: 'Temperature (°C)', overlaying: 'y', side: 'right', gridcolor: 'rgba(0,0,0,0)', color: '#fda4af' },
+    yaxis2: { title: 'Temperature (°C)', overlaying: 'y', side: 'right', gridcolor: 'rgba(0,0,0,0)', color: '#B91C1C' },
     margin: { l: 56, r: 58, t: 44, b: 46 },
     legend: { x: 0.02, y: 0.04 }
   }), CFG);
@@ -799,7 +799,7 @@ function renderAll() {
     { x: p4.t_s, y: p4.att_err_ai_deg, name: 'AI-IMU Att Err (°)', line: { color: '#157F5B', width: 1.6 }, yaxis: 'y2' }
   ], baseLayout('Position & Attitude Error (Shaded = 30s GNSS Outage)', 'Time (s)', '3D Position Error (m)', {
     shapes: outRect,
-    yaxis2: { title: '3D Attitude Error (°)', overlaying: 'y', side: 'right', gridcolor: 'rgba(0,0,0,0)', color: '#86efac' },
+    yaxis2: { title: '3D Attitude Error (°)', overlaying: 'y', side: 'right', gridcolor: 'rgba(0,0,0,0)', color: '#157F5B' },
     margin: { l: 56, r: 58, t: 44, b: 46 },
     legend: { x: 0.02, y: 0.98 }
   }), CFG);
@@ -811,7 +811,7 @@ function renderAll() {
   ], baseLayout('Learned Online Covariance Scales & ZUPT Detector', 'Time (s)', 'Noise Multiplier (×)', {
     shapes: outRect,
     yaxis: { title: 'Noise Multiplier (×)', type: 'log', gridcolor: '#E8E5DD' },
-    yaxis2: { title: 'p(ZUPT)', overlaying: 'y', side: 'right', range: [-0.05, 1.15], gridcolor: 'rgba(0,0,0,0)', color: '#86efac' },
+    yaxis2: { title: 'p(ZUPT)', overlaying: 'y', side: 'right', range: [-0.05, 1.15], gridcolor: 'rgba(0,0,0,0)', color: '#157F5B' },
     margin: { l: 56, r: 58, t: 44, b: 46 },
     legend: { x: 0.02, y: 0.98 }
   }), CFG);
