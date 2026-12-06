@@ -4,18 +4,18 @@
     "site_subtitle": "Automated daily snapshot of active engineering, hardware DSP, radar ML, and research agent streams.",
     "timezone_label": "PST (UTC-8)",
     "lookback_hours": 24,
-    "generated_utc": "2026-12-02T16:00:42.693438+00:00",
-    "generated_local": "2026-12-02 08:00",
-    "generated_short": "Dec 02, 08:00 AM",
-    "date_slug": "2026-12-02"
+    "generated_utc": "2026-12-06T10:51:28.882744+00:00",
+    "generated_local": "2026-12-06 02:51",
+    "generated_short": "Dec 06, 02:51 AM",
+    "date_slug": "2026-12-06"
   },
   "stats": {
     "active_streams": 0,
     "quiet_streams": 0,
-    "idle_recent": 7,
+    "idle_recent": 0,
     "projects_total": 9,
-    "projects_touched": 7,
-    "total_files_touched": 6550,
+    "projects_touched": 1,
+    "total_files_touched": 82,
     "total_thumbnails": 12,
     "total_media_kb": 1130
   },
@@ -91,71 +91,7 @@
   "conversations": {
     "active": [],
     "quiet": [],
-    "recent_idle": [
-      {
-        "title": "Radar Link Budget Interactive Artifact",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-02T15:57:47.003476+00:00",
-        "updated_local": "2026-12-02 07:57",
-        "age": "2m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "ZUBoard 1CG Gate 1 Next Steps",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-02T15:41:41.853465+00:00",
-        "updated_local": "2026-12-02 07:41",
-        "age": "19m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "Evaluating ZUBoard 1CG FPGA Performance",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-02T14:39:20.063810+00:00",
-        "updated_local": "2026-12-02 06:39",
-        "age": "1h 21m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "FPGA Code Audit And Speedups",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-02T13:38:23.675969+00:00",
-        "updated_local": "2026-12-02 05:38",
-        "age": "2h 22m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "Olivier Schreiber PhD Thesis Analysis",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-02T10:56:48.242804+00:00",
-        "updated_local": "2026-12-02 02:56",
-        "age": "5h 3m ago",
-        "next_step": "Verify 3D WebGL VPM physics checks and preview the static archive locally before publishing.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "Weather Radar DSP Day 2 Execution",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-02T10:13:43.135484+00:00",
-        "updated_local": "2026-12-02 02:13",
-        "age": "5h 46m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "Radar Startup Ideas And Projects",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-02T10:10:59.531572+00:00",
-        "updated_local": "2026-12-02 02:10",
-        "age": "5h 49m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      }
-    ]
+    "recent_idle": []
   },
   "projects": [
     {
@@ -229,109 +165,109 @@
           "full_size_kb": 901
         }
       ],
-      "files_touched_24h": 199,
-      "latest_age": "3m ago",
-      "latest_local": "2026-12-02 07:57",
+      "files_touched_24h": 82,
+      "latest_age": "just now",
+      "latest_local": "2026-12-06 02:51",
       "recent_files": [
         {
-          "path": "zub1cg-dsp-lab/studies/radar_link_budget.html",
-          "updated_local": "2026-12-02 07:57",
-          "age": "3m ago"
+          "path": "zub1cg-dsp-lab/host/run_nav_grade_qualification.py",
+          "updated_local": "2026-12-06 02:51",
+          "age": "just now"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/radar_wband.jpg",
-          "updated_local": "2026-12-02 07:55",
-          "age": "4m ago"
+          "path": "zub1cg-dsp-lab/host/radar_live_web.py",
+          "updated_local": "2026-12-05 10:34",
+          "age": "16h 16m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/target_ship.jpg",
-          "updated_local": "2026-12-02 07:54",
-          "age": "6m ago"
+          "path": "zub1cg-dsp-lab/model/moving_platform.py",
+          "updated_local": "2026-12-05 10:15",
+          "age": "16h 36m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/radar_tile2x2.jpg",
-          "updated_local": "2026-12-02 07:54",
-          "age": "6m ago"
+          "path": "zub1cg-dsp-lab/studies/clutter_sites/torrance_rooftop.npz",
+          "updated_local": "2026-12-05 10:12",
+          "age": "16h 38m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/radar_tile3x2.jpg",
-          "updated_local": "2026-12-02 07:54",
-          "age": "6m ago"
+          "path": "zub1cg-dsp-lab/model/clutter_sites.py",
+          "updated_local": "2026-12-05 10:12",
+          "age": "16h 38m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/radar_tile6x8.jpg",
-          "updated_local": "2026-12-02 07:54",
-          "age": "6m ago"
+          "path": "zub1cg-dsp-lab/model/realistic_clutter.py",
+          "updated_local": "2026-12-05 08:39",
+          "age": "18h 12m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/target_stealth.jpg",
-          "updated_local": "2026-12-02 07:53",
-          "age": "7m ago"
+          "path": "zub1cg-dsp-lab/docs/MOVING_PLATFORM_RADAR_ARCH.md",
+          "updated_local": "2026-12-05 08:21",
+          "age": "18h 30m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/target_animal.jpg",
-          "updated_local": "2026-12-02 07:53",
-          "age": "7m ago"
+          "path": "zub1cg-dsp-lab/model/prf_disambiguator.py",
+          "updated_local": "2026-12-05 08:14",
+          "age": "18h 36m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/target_quaddrone.jpg",
-          "updated_local": "2026-12-02 07:53",
-          "age": "7m ago"
+          "path": "zub1cg-dsp-lab/studies/stage1_adev_aliasing_rca.html",
+          "updated_local": "2026-12-05 08:04",
+          "age": "18h 47m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/target_smalluav.jpg",
-          "updated_local": "2026-12-02 07:53",
-          "age": "7m ago"
+          "path": "zub1cg-dsp-lab/studies/build_stage1_adev_rca_report.py",
+          "updated_local": "2026-12-05 08:03",
+          "age": "18h 47m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/target_fighter.jpg",
-          "updated_local": "2026-12-02 07:53",
-          "age": "7m ago"
+          "path": "zub1cg-dsp-lab/studies/hil_datasets/adev_soak_stage1_v4_ctrl10_1khz.csv",
+          "updated_local": "2026-12-05 08:02",
+          "age": "18h 48m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/target_b737.jpg",
-          "updated_local": "2026-12-02 07:53",
-          "age": "7m ago"
+          "path": "zub1cg-dsp-lab/host/imu_live_web.py",
+          "updated_local": "2026-12-05 08:02",
+          "age": "18h 49m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/target_t38.jpg",
-          "updated_local": "2026-12-02 07:53",
-          "age": "7m ago"
+          "path": "zub1cg-dsp-lab/studies/hil_imu_missions_data.json",
+          "updated_local": "2026-12-05 07:56",
+          "age": "18h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/radar_sband.jpg",
-          "updated_local": "2026-12-02 07:53",
-          "age": "7m ago"
+          "path": "zub1cg-dsp-lab/studies/hil_datasets/manifest.json",
+          "updated_local": "2026-12-05 07:55",
+          "age": "18h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/img/radar_xband.jpg",
-          "updated_local": "2026-12-02 07:53",
-          "age": "7m ago"
+          "path": "zub1cg-dsp-lab/studies/hil_datasets/st_heli_stage1_v4_selfcal.csv",
+          "updated_local": "2026-12-05 07:55",
+          "age": "18h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/thumbs/radar_range_doppler_resolution.png",
-          "updated_local": "2026-12-02 07:50",
-          "age": "10m ago"
+          "path": "zub1cg-dsp-lab/studies/hil_datasets/st_heli_truth.npz",
+          "updated_local": "2026-12-05 07:55",
+          "age": "18h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/index.html",
-          "updated_local": "2026-12-02 07:49",
-          "age": "11m ago"
+          "path": "zub1cg-dsp-lab/studies/hil_datasets/st_airplane_stage1_v4_selfcal.csv",
+          "updated_local": "2026-12-05 07:55",
+          "age": "18h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/model/make_study_thumbs.py",
-          "updated_local": "2026-12-02 07:49",
-          "age": "11m ago"
+          "path": "zub1cg-dsp-lab/studies/hil_datasets/st_airplane_truth.npz",
+          "updated_local": "2026-12-05 07:55",
+          "age": "18h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/rcs_modeling_estimation.html",
-          "updated_local": "2026-12-02 07:49",
-          "age": "11m ago"
+          "path": "zub1cg-dsp-lab/studies/hil_datasets/st_vib_stage1_v4_selfcal.csv",
+          "updated_local": "2026-12-05 07:55",
+          "age": "18h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/radar_range_doppler_resolution.html",
-          "updated_local": "2026-12-02 07:45",
-          "age": "15m ago"
+          "path": "zub1cg-dsp-lab/studies/hil_datasets/st_vib_truth.npz",
+          "updated_local": "2026-12-05 07:55",
+          "age": "18h 55m ago"
         }
       ]
     },
@@ -390,169 +326,10 @@
           "full_size_kb": 177
         }
       ],
-      "files_touched_24h": 4907,
-      "latest_age": "4h 47m ago",
-      "latest_local": "2026-12-02 03:12",
-      "recent_files": [
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/report/verilog/export_syn.rpt",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 47m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/report/verilog/export_syn.xml",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 47m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/report/verilog/export_impl.rpt",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 47m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/report/verilog/export_impl.xml",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 47m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/tbd_2p1d_infer_q10_hls_failfast_routed.rpt",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/report/verilog/tbd_2p1d_infer_q10_hls_export.rpt",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/vivado_impl.xml",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/tbd_2p1d_infer_q10_hls_design_analysis_routed.rpt",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/tbd_2p1d_infer_q10_hls_timing_paths_routed.rpt",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/tbd_2p1d_infer_q10_hls_status_routed.rpt",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/tbd_2p1d_infer_q10_hls_power.xpe",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/tbd_2p1d_infer_q10_hls_power_routed.rpt",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/tbd_2p1d_infer_q10_hls_timing_routed.rpt",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/tbd_2p1d_infer_q10_hls_utilization_hierarchical_routed.rpt",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/report/tbd_2p1d_infer_q10_hls_utilization_routed.rpt",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/project.runs/impl_1/vivado.pb",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/project.xpr",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/project.runs/impl_1/gen_run.xml",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/project.runs/impl_1/bd_0_wrapper.vdi",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/out/zu1cg_tbd_2p1d/prj_zu1cg_tbd_2p1d_u32/sol_xczu1cg_u32/impl/verilog/project.runs/impl_1/route_design.pb",
-          "updated_local": "2026-12-02 03:12",
-          "age": "4h 48m ago"
-        }
-      ]
-    },
-    {
-      "path": "olivier-schreiber-archive",
-      "name": "Aerospace & Vortex-Particle Archive",
-      "category": "Aerospace & Sim",
-      "repo_url": "https://github.com/gheorgheorghe/olivier-schreiber-archive",
-      "description": "Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator (open the full studies below for crisp interactive figures and live 3D wake physics).",
-      "studies": [
-        {
-          "label": "Aerospace Engineering & Thesis Archive",
-          "url": "reports/olivier-schreiber-archive/index.html"
-        },
-        {
-          "label": "Interactive 3D WebGL Vortex-Particle Lab",
-          "url": "reports/olivier-schreiber-archive/vpm-3d-lab.html"
-        }
-      ],
-      "next_steps": [
-        "Run verify_vpm_physics.js checks across rotor-airframe wake regimes and verify browser frame rates.",
-        "Spot-check mobile layout and chapter navigation in index.html and vpm-3d-lab.html.",
-        "Enable GitHub Pages on the dedicated olivier-schreiber-archive repository when editorial review is complete."
-      ],
-      "thumbnails": [],
-      "files_touched_24h": 6,
-      "latest_age": "5h 12m ago",
-      "latest_local": "2026-12-02 02:47",
-      "recent_files": [
-        {
-          "path": "olivier-schreiber-archive/sunday_lunch_interview_script.md",
-          "updated_local": "2026-12-02 02:47",
-          "age": "5h 12m ago"
-        },
-        {
-          "path": "olivier-schreiber-archive/vpm-3d-lab-standalone.html",
-          "updated_local": "2026-12-02 02:47",
-          "age": "5h 13m ago"
-        },
-        {
-          "path": "olivier-schreiber-archive/verify_vpm_physics.js",
-          "updated_local": "2026-12-02 01:39",
-          "age": "6h 21m ago"
-        },
-        {
-          "path": "olivier-schreiber-archive/vpm-3d-lab.html",
-          "updated_local": "2026-12-02 01:38",
-          "age": "6h 22m ago"
-        },
-        {
-          "path": "olivier-schreiber-archive/vpm-3d-webgl.js",
-          "updated_local": "2026-12-02 01:34",
-          "age": "6h 25m ago"
-        },
-        {
-          "path": "olivier-schreiber-archive/vpm-physics.js",
-          "updated_local": "2026-12-02 01:30",
-          "age": "6h 29m ago"
-        }
-      ]
+      "files_touched_24h": 0,
+      "latest_age": "no changes in 24h",
+      "latest_local": "\u2014",
+      "recent_files": []
     },
     {
       "path": "tracking_harness",
@@ -621,111 +398,37 @@
           "full_size_kb": 185
         }
       ],
-      "files_touched_24h": 1434,
-      "latest_age": "5h 14m ago",
-      "latest_local": "2026-12-02 02:46",
-      "recent_files": [
+      "files_touched_24h": 0,
+      "latest_age": "no changes in 24h",
+      "latest_local": "\u2014",
+      "recent_files": []
+    },
+    {
+      "path": "olivier-schreiber-archive",
+      "name": "Aerospace & Vortex-Particle Archive",
+      "category": "Aerospace & Sim",
+      "repo_url": "https://github.com/gheorgheorghe/olivier-schreiber-archive",
+      "description": "Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator (open the full studies below for crisp interactive figures and live 3D wake physics).",
+      "studies": [
         {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/test_c_inference",
-          "updated_local": "2026-12-02 02:46",
-          "age": "5h 14m ago"
+          "label": "Aerospace Engineering & Thesis Archive",
+          "url": "reports/olivier-schreiber-archive/index.html"
         },
         {
-          "path": "tracking_harness/out/neural_vs_classical_showdown.html",
-          "updated_local": "2026-12-02 02:40",
-          "age": "5h 20m ago"
-        },
-        {
-          "path": "tracking_harness/out/neural_vs_classical_showdown.json",
-          "updated_local": "2026-12-02 02:40",
-          "age": "5h 20m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/report/verilog/export_syn.rpt",
-          "updated_local": "2026-12-02 02:37",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/report/verilog/export_syn.xml",
-          "updated_local": "2026-12-02 02:37",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/report/verilog/export_impl.rpt",
-          "updated_local": "2026-12-02 02:37",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/report/verilog/export_impl.xml",
-          "updated_local": "2026-12-02 02:37",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/report/zu1cg_neural_step_q11_failfast_routed.rpt",
-          "updated_local": "2026-12-02 02:36",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/report/verilog/zu1cg_neural_step_q11_export.rpt",
-          "updated_local": "2026-12-02 02:36",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/report/vivado_impl.xml",
-          "updated_local": "2026-12-02 02:36",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/report/zu1cg_neural_step_q11_design_analysis_routed.rpt",
-          "updated_local": "2026-12-02 02:36",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/report/zu1cg_neural_step_q11_timing_paths_routed.rpt",
-          "updated_local": "2026-12-02 02:36",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/report/zu1cg_neural_step_q11_status_routed.rpt",
-          "updated_local": "2026-12-02 02:36",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/zu1cg_neural_step_q11_power.xpe",
-          "updated_local": "2026-12-02 02:36",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/report/zu1cg_neural_step_q11_power_routed.rpt",
-          "updated_local": "2026-12-02 02:36",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/report/zu1cg_neural_step_q11_timing_routed.rpt",
-          "updated_local": "2026-12-02 02:36",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/report/zu1cg_neural_step_q11_utilization_hierarchical_routed.rpt",
-          "updated_local": "2026-12-02 02:36",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/report/zu1cg_neural_step_q11_utilization_routed.rpt",
-          "updated_local": "2026-12-02 02:36",
-          "age": "5h 23m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/project.runs/impl_1/vivado.pb",
-          "updated_local": "2026-12-02 02:36",
-          "age": "5h 24m ago"
-        },
-        {
-          "path": "tracking_harness/out/zu1cg_neural_tracker/prj_zu1cg_neural_tracker/sol_xczu1cg_100mhz/impl/verilog/project.xpr",
-          "updated_local": "2026-12-02 02:36",
-          "age": "5h 24m ago"
+          "label": "Interactive 3D WebGL Vortex-Particle Lab",
+          "url": "reports/olivier-schreiber-archive/vpm-3d-lab.html"
         }
-      ]
+      ],
+      "next_steps": [
+        "Run verify_vpm_physics.js checks across rotor-airframe wake regimes and verify browser frame rates.",
+        "Spot-check mobile layout and chapter navigation in index.html and vpm-3d-lab.html.",
+        "Enable GitHub Pages on the dedicated olivier-schreiber-archive repository when editorial review is complete."
+      ],
+      "thumbnails": [],
+      "files_touched_24h": 0,
+      "latest_age": "no changes in 24h",
+      "latest_local": "\u2014",
+      "recent_files": []
     },
     {
       "path": "gravity_papers",
@@ -745,21 +448,10 @@
         "Keep derivation_audit_explorer.html synced as new symbolic checks are added."
       ],
       "thumbnails": [],
-      "files_touched_24h": 2,
-      "latest_age": "6h 38m ago",
-      "latest_local": "2026-12-02 01:22",
-      "recent_files": [
-        {
-          "path": "gravity_papers/derivation_audit_explorer.html",
-          "updated_local": "2026-12-02 01:22",
-          "age": "6h 38m ago"
-        },
-        {
-          "path": "gravity_papers/AGENTS.md",
-          "updated_local": "2026-12-02 00:52",
-          "age": "7h 8m ago"
-        }
-      ]
+      "files_touched_24h": 0,
+      "latest_age": "no changes in 24h",
+      "latest_local": "\u2014",
+      "recent_files": []
     },
     {
       "path": "vibes",
@@ -815,44 +507,10 @@
           "full_size_kb": 80
         }
       ],
-      "files_touched_24h": 1,
-      "latest_age": "7h 8m ago",
-      "latest_local": "2026-12-02 00:52",
-      "recent_files": [
-        {
-          "path": "vibes/AGENTS.md",
-          "updated_local": "2026-12-02 00:52",
-          "age": "7h 8m ago"
-        }
-      ]
-    },
-    {
-      "path": "report-theme",
-      "name": "Scientific Editorial Report Theme",
-      "category": "Tooling",
-      "repo_url": "",
-      "description": "Standardized Observatory Light editorial palette, CSS tokens, and reusable Matplotlib/Plotly preset (`observatory_light.py`) across all workspace reports.",
-      "studies": [
-        {
-          "label": "Report Standard & Colorscheme Studio",
-          "url": "reports/report-theme/studio.html"
-        }
-      ],
-      "next_steps": [
-        "Keep observatory_light.py and studio.html aligned as the single source of truth for new reports.",
-        "Add automated CI/pre-commit check verifying new HTML/PNG reports default to Light theme."
-      ],
-      "thumbnails": [],
-      "files_touched_24h": 1,
-      "latest_age": "7h 9m ago",
-      "latest_local": "2026-12-02 00:51",
-      "recent_files": [
-        {
-          "path": "report-theme/observatory_light.py",
-          "updated_local": "2026-12-02 00:51",
-          "age": "7h 9m ago"
-        }
-      ]
+      "files_touched_24h": 0,
+      "latest_age": "no changes in 24h",
+      "latest_local": "\u2014",
+      "recent_files": []
     },
     {
       "path": "schreiber_1990_vpm",
@@ -869,6 +527,28 @@
       "next_steps": [
         "Cross-validate Python reference wake trajectories against the browser WebGL solver in olivier-schreiber-archive.",
         "Archive final rendered HTML report and figures alongside the thesis notes."
+      ],
+      "thumbnails": [],
+      "files_touched_24h": 0,
+      "latest_age": "no changes in 24h",
+      "latest_local": "\u2014",
+      "recent_files": []
+    },
+    {
+      "path": "report-theme",
+      "name": "Scientific Editorial Report Theme",
+      "category": "Tooling",
+      "repo_url": "",
+      "description": "Standardized Observatory Light editorial palette, CSS tokens, and reusable Matplotlib/Plotly preset (`observatory_light.py`) across all workspace reports.",
+      "studies": [
+        {
+          "label": "Report Standard & Colorscheme Studio",
+          "url": "reports/report-theme/studio.html"
+        }
+      ],
+      "next_steps": [
+        "Keep observatory_light.py and studio.html aligned as the single source of truth for new reports.",
+        "Add automated CI/pre-commit check verifying new HTML/PNG reports default to Light theme."
       ],
       "thumbnails": [],
       "files_touched_24h": 0,

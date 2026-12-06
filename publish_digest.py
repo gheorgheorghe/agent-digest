@@ -1854,6 +1854,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Build public allowlisted agent digest site.")
     parser.add_argument("--workspace", default="/gemini", help="Workspace root to scan")
     parser.add_argument("--conversations-json", default="", help="Optional path to ListConversations JSON output")
+    parser.add_argument(
+        "--allow-empty-conversations",
+        action="store_true",
+        help="Allow --conversations-json to contain an empty conversations list without failing",
+    )
     parser.add_argument("--out-dir", default=str(Path(__file__).resolve().parent), help="Output directory")
     args = parser.parse_args()
 
@@ -1869,11 +1874,32 @@ def main() -> int:
 
     raw_convs: list[dict[str, Any]] = []
     if args.conversations_json:
-        raw_text = Path(args.conversations_json).read_text(encoding="utf-8")
+        conv_path = Path(args.conversations_json)
+        if not conv_path.is_file():
+            raise SystemExit(f"ERROR: --conversations-json file not found: {conv_path}")
+        raw_text = conv_path.read_text(encoding="utf-8").strip()
+        if not raw_text:
+            raise SystemExit(f"ERROR: --conversations-json file is empty: {conv_path}")
         idx = raw_text.find("{")
-        if idx != -1:
+        if idx == -1:
+            preview = raw_text[:120].replace("\n", " ")
+            raise SystemExit(
+                f"ERROR: --conversations-json does not contain a JSON object (got: {preview!r})"
+            )
+        try:
             parsed = json.loads(raw_text[idx:])
-            raw_convs = parsed.get("conversations", [])
+        except json.JSONDecodeError as exc:
+            raise SystemExit(f"ERROR: --conversations-json is not valid JSON: {exc}") from exc
+        if not isinstance(parsed, dict) or not isinstance(parsed.get("conversations"), list):
+            raise SystemExit(
+                "ERROR: --conversations-json must be a JSON object with a 'conversations' list"
+            )
+        raw_convs = parsed["conversations"]
+        if not raw_convs and not args.allow_empty_conversations:
+            raise SystemExit(
+                "ERROR: --conversations-json has an empty 'conversations' list "
+                "(pass --allow-empty-conversations or omit --conversations-json for a project-only update)"
+            )
 
     convs = filter_conversations(
         raw_convs=raw_convs,
