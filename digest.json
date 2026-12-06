@@ -4,18 +4,18 @@
     "site_subtitle": "Automated daily snapshot of active engineering, hardware DSP, radar ML, and research agent streams.",
     "timezone_label": "PST (UTC-8)",
     "lookback_hours": 24,
-    "generated_utc": "2026-12-06T10:54:07.284943+00:00",
-    "generated_local": "2026-12-06 02:54",
-    "generated_short": "Dec 06, 02:54 AM",
+    "generated_utc": "2026-12-06T16:01:03.280350+00:00",
+    "generated_local": "2026-12-06 08:01",
+    "generated_short": "Dec 06, 08:01 AM",
     "date_slug": "2026-12-06"
   },
   "stats": {
-    "active_streams": 2,
+    "active_streams": 0,
     "quiet_streams": 0,
-    "idle_recent": 3,
+    "idle_recent": 6,
     "projects_total": 9,
     "projects_touched": 1,
-    "total_files_touched": 83,
+    "total_files_touched": 97,
     "total_thumbnails": 12,
     "total_media_kb": 1130
   },
@@ -89,43 +89,51 @@
     }
   ],
   "conversations": {
-    "active": [
-      {
-        "title": "Live FPGA IMU Demo Exploration",
-        "run_state": "RUN_STATE_RUNNING",
-        "updated_utc": "2026-12-06T10:53:00+00:00",
-        "updated_local": "2026-12-06 02:53",
-        "age": "just now",
-        "next_step": "Monitor active run and review generated outputs once complete.",
-        "status_bucket": "active"
-      },
-      {
-        "title": "Evaluating ZUBoard 1CG FPGA Performance",
-        "run_state": "RUN_STATE_RUNNING",
-        "updated_utc": "2026-12-06T10:53:00+00:00",
-        "updated_local": "2026-12-06 02:53",
-        "age": "just now",
-        "next_step": "Monitor active run and review generated outputs once complete.",
-        "status_bucket": "active"
-      }
-    ],
+    "active": [],
     "quiet": [],
     "recent_idle": [
       {
-        "title": "Verify Radar Physics Lab Tests",
+        "title": "Evaluating ZUBoard 1CG FPGA Performance",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-05T18:49:00+00:00",
-        "updated_local": "2026-12-05 10:49",
-        "age": "16h 5m ago",
+        "updated_utc": "2026-12-06T11:31:00+00:00",
+        "updated_local": "2026-12-06 03:31",
+        "age": "4h 30m ago",
+        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
+        "status_bucket": "idle"
+      },
+      {
+        "title": "Live FPGA IMU Demo Exploration",
+        "run_state": "RUN_STATE_IDLE",
+        "updated_utc": "2026-12-06T11:06:00+00:00",
+        "updated_local": "2026-12-06 03:06",
+        "age": "4h 55m ago",
+        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
+        "status_bucket": "idle"
+      },
+      {
+        "title": "Track 2 Radar Conversation Search",
+        "run_state": "RUN_STATE_IDLE",
+        "updated_utc": "2026-12-06T10:58:00+00:00",
+        "updated_local": "2026-12-06 02:58",
+        "age": "5h 3m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       },
       {
         "title": "ZUBoard 1CG Silicon Boot Demo",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-05T18:36:00+00:00",
-        "updated_local": "2026-12-05 10:36",
-        "age": "16h 18m ago",
+        "updated_utc": "2026-12-06T10:56:00+00:00",
+        "updated_local": "2026-12-06 02:56",
+        "age": "5h 5m ago",
+        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
+        "status_bucket": "idle"
+      },
+      {
+        "title": "Verify Radar Physics Lab Tests",
+        "run_state": "RUN_STATE_IDLE",
+        "updated_utc": "2026-12-05T18:49:00+00:00",
+        "updated_local": "2026-12-05 10:49",
+        "age": "21h 12m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       },
@@ -134,7 +142,7 @@
         "run_state": "RUN_STATE_IDLE",
         "updated_utc": "2026-12-05T17:01:00+00:00",
         "updated_local": "2026-12-05 09:01",
-        "age": "17h 53m ago",
+        "age": "23h ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       }
@@ -212,109 +220,109 @@
           "full_size_kb": 901
         }
       ],
-      "files_touched_24h": 83,
-      "latest_age": "just now",
-      "latest_local": "2026-12-06 02:53",
+      "files_touched_24h": 97,
+      "latest_age": "4h 29m ago",
+      "latest_local": "2026-12-06 03:31",
       "recent_files": [
         {
+          "path": "zub1cg-dsp-lab/studies/stage1_vre_shock.html",
+          "updated_local": "2026-12-06 03:31",
+          "age": "4h 29m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/stage1_coning_10_80hz.html",
+          "updated_local": "2026-12-06 03:31",
+          "age": "4h 29m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/build_stage1_coning_vre_reports.py",
+          "updated_local": "2026-12-06 03:31",
+          "age": "4h 29m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/hil_datasets/stage1_vre_shock_live.json",
+          "updated_local": "2026-12-06 03:29",
+          "age": "4h 31m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/hil_datasets/stage1_coning_10_80hz_live.json",
+          "updated_local": "2026-12-06 03:27",
+          "age": "4h 33m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/host/run_coning_vre_tests.py",
+          "updated_local": "2026-12-06 03:25",
+          "age": "4h 35m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/stage1_60min_ieee952_bathtub.html",
+          "updated_local": "2026-12-06 03:23",
+          "age": "4h 37m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/stage1_dynamics_bode_sf_coning.html",
+          "updated_local": "2026-12-06 03:23",
+          "age": "4h 37m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/stage1_gyrocompass_northfinding.html",
+          "updated_local": "2026-12-06 03:23",
+          "age": "4h 37m ago"
+        },
+        {
           "path": "zub1cg-dsp-lab/studies/build_stage1_nav_qual_reports.py",
-          "updated_local": "2026-12-06 02:53",
-          "age": "just now"
+          "updated_local": "2026-12-06 03:23",
+          "age": "4h 37m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/host/run_nav_grade_qualification.py",
-          "updated_local": "2026-12-06 02:51",
-          "age": "2m ago"
+          "path": "zub1cg-dsp-lab/studies/hil_datasets/stage1_60min_bathtub_live.json",
+          "updated_local": "2026-12-06 03:23",
+          "age": "4h 37m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/host/radar_live_web.py",
-          "updated_local": "2026-12-05 10:34",
-          "age": "16h 19m ago"
+          "path": "zub1cg-dsp-lab/studies/hil_datasets/adev_soak_60min_stage1_v4_ctrl10.csv",
+          "updated_local": "2026-12-06 03:23",
+          "age": "4h 37m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/model/moving_platform.py",
-          "updated_local": "2026-12-05 10:15",
-          "age": "16h 38m ago"
+          "path": "zub1cg-dsp-lab/studies/imu_l2_l3_offline_verification.html",
+          "updated_local": "2026-12-06 03:05",
+          "age": "4h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/clutter_sites/torrance_rooftop.npz",
-          "updated_local": "2026-12-05 10:12",
-          "age": "16h 41m ago"
+          "path": "zub1cg-dsp-lab/sim/build_imu_spi_master/results.xml",
+          "updated_local": "2026-12-06 03:05",
+          "age": "4h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/model/clutter_sites.py",
-          "updated_local": "2026-12-05 10:12",
-          "age": "16h 41m ago"
+          "path": "zub1cg-dsp-lab/sim/build_imu_spi_master/sv_imu_spi_master",
+          "updated_local": "2026-12-06 03:05",
+          "age": "4h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/model/realistic_clutter.py",
-          "updated_local": "2026-12-05 08:39",
-          "age": "18h 14m ago"
+          "path": "zub1cg-dsp-lab/sim/build_imu_spi_master/Vtop__ALL.a",
+          "updated_local": "2026-12-06 03:05",
+          "age": "4h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/docs/MOVING_PLATFORM_RADAR_ARCH.md",
-          "updated_local": "2026-12-05 08:21",
-          "age": "18h 32m ago"
+          "path": "zub1cg-dsp-lab/sim/build_imu_spi_master/Vtop__ALL.d",
+          "updated_local": "2026-12-06 03:05",
+          "age": "4h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/model/prf_disambiguator.py",
-          "updated_local": "2026-12-05 08:14",
-          "age": "18h 39m ago"
+          "path": "zub1cg-dsp-lab/sim/build_imu_spi_master/Vtop__ALL.cpp",
+          "updated_local": "2026-12-06 03:05",
+          "age": "4h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/stage1_adev_aliasing_rca.html",
-          "updated_local": "2026-12-05 08:04",
-          "age": "18h 50m ago"
+          "path": "zub1cg-dsp-lab/sim/build_imu_spi_master/verilated_threads.d",
+          "updated_local": "2026-12-06 03:05",
+          "age": "4h 55m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/studies/build_stage1_adev_rca_report.py",
-          "updated_local": "2026-12-05 08:03",
-          "age": "18h 50m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/hil_datasets/adev_soak_stage1_v4_ctrl10_1khz.csv",
-          "updated_local": "2026-12-05 08:02",
-          "age": "18h 51m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/imu_live_web.py",
-          "updated_local": "2026-12-05 08:02",
-          "age": "18h 51m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/hil_imu_missions_data.json",
-          "updated_local": "2026-12-05 07:56",
-          "age": "18h 57m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/hil_datasets/manifest.json",
-          "updated_local": "2026-12-05 07:55",
-          "age": "18h 58m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/hil_datasets/st_heli_stage1_v4_selfcal.csv",
-          "updated_local": "2026-12-05 07:55",
-          "age": "18h 58m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/hil_datasets/st_heli_truth.npz",
-          "updated_local": "2026-12-05 07:55",
-          "age": "18h 58m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/hil_datasets/st_airplane_stage1_v4_selfcal.csv",
-          "updated_local": "2026-12-05 07:55",
-          "age": "18h 58m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/hil_datasets/st_airplane_truth.npz",
-          "updated_local": "2026-12-05 07:55",
-          "age": "18h 58m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/hil_datasets/st_vib_stage1_v4_selfcal.csv",
-          "updated_local": "2026-12-05 07:55",
-          "age": "18h 58m ago"
+          "path": "zub1cg-dsp-lab/sim/build_imu_spi_master/verilated_vpi.d",
+          "updated_local": "2026-12-06 03:05",
+          "age": "4h 55m ago"
         }
       ]
     },
