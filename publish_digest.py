@@ -175,12 +175,28 @@ def filter_conversations(
     for conv in raw_convs:
         ann = conv.get("annotations") or {}
         state = conv.get("state") or {}
-        title = (ann.get("title") or "").strip()
+        title = (ann.get("title") or conv.get("title") or "").strip()
         if not is_allowed_conversation(title, allow_kw, deny_kw):
             continue
 
-        run_state = state.get("runState") or "RUN_STATE_IDLE"
-        upd_utc = parse_iso_utc(state.get("updateTime"))
+        run_state = state.get("runState")
+        if not run_state:
+            raw_status = str(conv.get("status") or "").upper()
+            raw_bucket = str(conv.get("bucket") or "").upper()
+            if "RUNNING" in raw_status or raw_bucket == "RUNNING":
+                run_state = "RUN_STATE_RUNNING"
+            else:
+                run_state = "RUN_STATE_IDLE"
+
+        upd_utc = parse_iso_utc(state.get("updateTime") or conv.get("updated_utc"))
+        if upd_utc is None and conv.get("last_modified_local"):
+            try:
+                local_dt = dt.datetime.strptime(
+                    str(conv["last_modified_local"]).strip(), "%Y-%m-%d %H:%M"
+                )
+                upd_utc = local_dt.replace(tzinfo=tz).astimezone(dt.timezone.utc)
+            except ValueError:
+                upd_utc = None
         age_sec = (
             max(0.0, (now_utc - upd_utc).total_seconds())
             if upd_utc is not None

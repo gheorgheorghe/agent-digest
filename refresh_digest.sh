@@ -3,6 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKSPACE="${WORKSPACE:-/gemini}"
+TRIAGE_SCRIPT="${TRIAGE_SCRIPT:-$HOME/.gemini/config/skills/convo-triage/scripts/triage_convos.py}"
 PROJECT_ONLY=0
 CONVS_FILE=""
 
@@ -10,9 +11,11 @@ usage() {
   cat <<'EOF'
 Usage: refresh_digest.sh [--workspace DIR] [--conversations-json FILE | --project-only] [--push]
 
-Fetches non-archived conversations via curl -fsS (unless --conversations-json or
---project-only is given), validates non-empty JSON, regenerates the digest site,
-and optionally commits and pushes changes to origin/main.
+Fetches non-archived conversations via curl -fsS when ANTIGRAVITY_LS_ADDRESS and
+ANTIGRAVITY_CSRF_TOKEN are available, falling back to the local read-only
+triage_convos.py JSON export when the LS endpoint is unavailable or unset.
+Validates non-empty JSON before regenerating the digest site, and optionally
+commits and pushes changes to origin/main.
 EOF
 }
 
@@ -59,17 +62,30 @@ if [[ "$PROJECT_ONLY" -eq 1 ]]; then
   python3 "$SCRIPT_DIR/publish_digest.py" --workspace "$WORKSPACE"
 else
   if [[ -z "$CONVS_FILE" ]]; then
-    if [[ -z "${ANTIGRAVITY_LS_ADDRESS:-}" || -z "${ANTIGRAVITY_CSRF_TOKEN:-}" ]]; then
-      echo "ERROR: ANTIGRAVITY_LS_ADDRESS and ANTIGRAVITY_CSRF_TOKEN must be set (or pass --conversations-json / --project-only)." >&2
-      exit 1
-    fi
     TMP_JSON="$(mktemp /tmp/agy_convs_latest.XXXXXX.json)"
-    curl -fsS -X POST "http://${ANTIGRAVITY_LS_ADDRESS}/product.v1.ConversationService/ListConversations" \
-      -H "Content-Type: application/json" \
-      -H "Connect-Protocol-Version: 1" \
-      -H "x-antigravity-csrf-token: ${ANTIGRAVITY_CSRF_TOKEN}" \
-      -d '{"pageSize": 100, "includeArchived": false}' \
-      -o "$TMP_JSON"
+    FETCHED=0
+    if [[ -n "${ANTIGRAVITY_LS_ADDRESS:-}" && -n "${ANTIGRAVITY_CSRF_TOKEN:-}" ]]; then
+      if curl -fsS -X POST "http://${ANTIGRAVITY_LS_ADDRESS}/product.v1.ConversationService/ListConversations" \
+        -H "Content-Type: application/json" \
+        -H "Connect-Protocol-Version: 1" \
+        -H "x-antigravity-csrf-token: ${ANTIGRAVITY_CSRF_TOKEN}" \
+        -d '{"pageSize": 100, "includeArchived": false}' \
+        -o "$TMP_JSON" 2>/dev/null; then
+        FETCHED=1
+      else
+        echo "Note: ListConversations HTTP request failed; falling back to local triage_convos.py." >&2
+      fi
+    fi
+
+    if [[ "$FETCHED" -eq 0 ]]; then
+      if [[ -f "$TRIAGE_SCRIPT" ]]; then
+        python3 "$TRIAGE_SCRIPT" --hours 48 --limit 100 --json > "$TMP_JSON"
+        FETCHED=1
+      else
+        echo "ERROR: Neither ListConversations env vars nor $TRIAGE_SCRIPT are available (or pass --conversations-json / --project-only)." >&2
+        exit 1
+      fi
+    fi
     CONVS_FILE="$TMP_JSON"
   fi
 
