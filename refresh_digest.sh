@@ -99,6 +99,11 @@ else
     --conversations-json "$CONVS_FILE"
 fi
 
+# Always refresh the local-only (gitignored) interactive triage page with expandable full-tail drawers
+if [[ -f "$TRIAGE_SCRIPT" ]]; then
+  python3 "$TRIAGE_SCRIPT" --hours 168 --limit 40 --deep --html "$SCRIPT_DIR/local_triage.html" >/dev/null 2>&1 || true
+fi
+
 if [[ "$PUSH" -eq 1 ]]; then
   if [[ -n "$(git -C "$SCRIPT_DIR" status --porcelain)" ]]; then
     git -C "$SCRIPT_DIR" add -A

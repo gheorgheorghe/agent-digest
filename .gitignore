@@ -1,0 +1,3 @@
+# Local-only private conversation triage outputs (never push to public GitHub Pages)
+local_triage.html
+local_triage.json
