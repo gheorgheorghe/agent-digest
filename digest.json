@@ -4,18 +4,18 @@
     "site_subtitle": "Automated daily snapshot of active engineering, hardware DSP, radar ML, and research agent streams.",
     "timezone_label": "PST (UTC-8)",
     "lookback_hours": 24,
-    "generated_utc": "2026-12-07T16:01:02.532433+00:00",
-    "generated_local": "2026-12-07 08:01",
-    "generated_short": "Dec 07, 08:01 AM",
-    "date_slug": "2026-12-07"
+    "generated_utc": "2026-12-08T16:00:54.391262+00:00",
+    "generated_local": "2026-12-08 08:00",
+    "generated_short": "Dec 08, 08:00 AM",
+    "date_slug": "2026-12-08"
   },
   "stats": {
     "active_streams": 0,
     "quiet_streams": 0,
-    "idle_recent": 5,
+    "idle_recent": 1,
     "projects_total": 9,
-    "projects_touched": 2,
-    "total_files_touched": 173,
+    "projects_touched": 0,
+    "total_files_touched": 0,
     "total_thumbnails": 12,
     "total_media_kb": 1130
   },
@@ -93,47 +93,11 @@
     "quiet": [],
     "recent_idle": [
       {
-        "title": "Evaluating ZUBoard 1CG FPGA Performance",
+        "title": "Daily Radar Sprint Accountability Check-In",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-07T09:00:00+00:00",
-        "updated_local": "2026-12-07 01:00",
-        "age": "7h 1m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "Track 2 Radar Conversation Search",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-07T08:52:00+00:00",
-        "updated_local": "2026-12-07 00:52",
-        "age": "7h 9m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "Daily Radar Sprint Check-In",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-07T06:40:00+00:00",
-        "updated_local": "2026-12-06 22:40",
-        "age": "9h 21m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "FPGA PL to PS Bus Refactoring",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-07T06:38:00+00:00",
-        "updated_local": "2026-12-06 22:38",
-        "age": "9h 23m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "Daily Radar Sprint Check-In",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-06T17:01:00+00:00",
-        "updated_local": "2026-12-06 09:01",
-        "age": "23h ago",
+        "updated_utc": "2026-12-07T17:01:00+00:00",
+        "updated_local": "2026-12-07 09:01",
+        "age": "22h 59m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       }
@@ -211,111 +175,10 @@
           "full_size_kb": 901
         }
       ],
-      "files_touched_24h": 171,
-      "latest_age": "7h 1m ago",
-      "latest_local": "2026-12-07 00:59",
-      "recent_files": [
-        {
-          "path": "zub1cg-dsp-lab/studies/stage1_ieee952_spec_sheet.html",
-          "updated_local": "2026-12-07 00:59",
-          "age": "7h 1m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/stage1_60min_ieee952_bathtub.html",
-          "updated_local": "2026-12-07 00:59",
-          "age": "7h 1m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/stage1_dynamics_bode_sf_coning.html",
-          "updated_local": "2026-12-07 00:59",
-          "age": "7h 1m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/stage1_gyrocompass_northfinding.html",
-          "updated_local": "2026-12-07 00:59",
-          "age": "7h 1m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/build_stage1_ieee952_spec_sheet.py",
-          "updated_local": "2026-12-07 00:59",
-          "age": "7h 1m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/build_stage1_nav_qual_reports.py",
-          "updated_local": "2026-12-07 00:59",
-          "age": "7h 1m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/hil_datasets/stage1_60min_bathtub_box13_live.json",
-          "updated_local": "2026-12-07 00:58",
-          "age": "7h 2m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/run_nav_grade_qualification.py",
-          "updated_local": "2026-12-07 00:48",
-          "age": "7h 12m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/zuboard_transport.py",
-          "updated_local": "2026-12-07 00:43",
-          "age": "7h 17m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/web/imu_live.html",
-          "updated_local": "2026-12-07 00:42",
-          "age": "7h 18m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/imu_live_web.py",
-          "updated_local": "2026-12-07 00:42",
-          "age": "7h 18m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/stage1_vre_shock.html",
-          "updated_local": "2026-12-06 23:56",
-          "age": "8h 4m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/stage1_coning_10_80hz.html",
-          "updated_local": "2026-12-06 23:56",
-          "age": "8h 4m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/build_stage1_coning_vre_reports.py",
-          "updated_local": "2026-12-06 23:56",
-          "age": "8h 4m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/hil_datasets/stage1_boxcar_and_cal_live.json",
-          "updated_local": "2026-12-06 23:54",
-          "age": "8h 6m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/run_boxcar_and_cal_live.py",
-          "updated_local": "2026-12-06 23:54",
-          "age": "8h 6m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/test_runner.None",
-          "updated_local": "2026-12-06 22:59",
-          "age": "9h 1m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/mems_hil_axis_wrap",
-          "updated_local": "2026-12-06 22:58",
-          "age": "9h 2m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop__ALL.a",
-          "updated_local": "2026-12-06 22:58",
-          "age": "9h 2m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop__Syms.d",
-          "updated_local": "2026-12-06 22:58",
-          "age": "9h 2m ago"
-        }
-      ]
+      "files_touched_24h": 0,
+      "latest_age": "no changes in 24h",
+      "latest_local": "\u2014",
+      "recent_files": []
     },
     {
       "path": "gpu-dsp-ml-lab",
@@ -372,21 +235,10 @@
           "full_size_kb": 177
         }
       ],
-      "files_touched_24h": 2,
-      "latest_age": "9h 14m ago",
-      "latest_local": "2026-12-06 22:46",
-      "recent_files": [
-        {
-          "path": "gpu-dsp-ml-lab/out/mems_gyro_concepts_report.html",
-          "updated_local": "2026-12-06 22:46",
-          "age": "9h 14m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/build_mems_gyro_report.py",
-          "updated_local": "2026-12-06 22:45",
-          "age": "9h 15m ago"
-        }
-      ]
+      "files_touched_24h": 0,
+      "latest_age": "no changes in 24h",
+      "latest_local": "\u2014",
+      "recent_files": []
     },
     {
       "path": "tracking_harness",
