@@ -4,18 +4,18 @@
     "site_subtitle": "Automated daily snapshot of active engineering, hardware DSP, radar ML, and research agent streams.",
     "timezone_label": "PST (UTC-8)",
     "lookback_hours": 24,
-    "generated_utc": "2026-12-08T16:00:54.391262+00:00",
-    "generated_local": "2026-12-08 08:00",
-    "generated_short": "Dec 08, 08:00 AM",
-    "date_slug": "2026-12-08"
+    "generated_utc": "2026-12-09T16:00:53.736698+00:00",
+    "generated_local": "2026-12-09 08:00",
+    "generated_short": "Dec 09, 08:00 AM",
+    "date_slug": "2026-12-09"
   },
   "stats": {
     "active_streams": 0,
     "quiet_streams": 0,
-    "idle_recent": 1,
+    "idle_recent": 3,
     "projects_total": 9,
-    "projects_touched": 0,
-    "total_files_touched": 0,
+    "projects_touched": 2,
+    "total_files_touched": 139,
     "total_thumbnails": 12,
     "total_media_kb": 1130
   },
@@ -93,11 +93,29 @@
     "quiet": [],
     "recent_idle": [
       {
-        "title": "Daily Radar Sprint Accountability Check-In",
+        "title": "Track 2 Radar Conversation Search",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-07T17:01:00+00:00",
-        "updated_local": "2026-12-07 09:01",
-        "age": "22h 59m ago",
+        "updated_utc": "2026-12-09T03:36:00+00:00",
+        "updated_local": "2026-12-08 19:36",
+        "age": "12h 24m ago",
+        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
+        "status_bucket": "idle"
+      },
+      {
+        "title": "Stage2 Radar ZUBoard Deployment",
+        "run_state": "RUN_STATE_IDLE",
+        "updated_utc": "2026-12-09T02:38:00+00:00",
+        "updated_local": "2026-12-08 18:38",
+        "age": "13h 22m ago",
+        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
+        "status_bucket": "idle"
+      },
+      {
+        "title": "Daily Radar Sprint Check-in",
+        "run_state": "RUN_STATE_IDLE",
+        "updated_utc": "2026-12-09T02:33:00+00:00",
+        "updated_local": "2026-12-08 18:33",
+        "age": "13h 27m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       }
@@ -175,10 +193,111 @@
           "full_size_kb": 901
         }
       ],
-      "files_touched_24h": 0,
-      "latest_age": "no changes in 24h",
-      "latest_local": "\u2014",
-      "recent_files": []
+      "files_touched_24h": 111,
+      "latest_age": "13h 2m ago",
+      "latest_local": "2026-12-08 18:58",
+      "recent_files": [
+        {
+          "path": "zub1cg-dsp-lab/README.md",
+          "updated_local": "2026-12-08 18:58",
+          "age": "13h 2m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/index.html",
+          "updated_local": "2026-12-08 18:58",
+          "age": "13h 2m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/thumbs/stage4_watermark_real.png",
+          "updated_local": "2026-12-08 18:58",
+          "age": "13h 2m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/stage4_watermark_real_data.html",
+          "updated_local": "2026-12-08 18:58",
+          "age": "13h 2m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/stage4_watermark_real_bench.json",
+          "updated_local": "2026-12-08 18:58",
+          "age": "13h 2m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/model/sonar_watermark_real_bench.py",
+          "updated_local": "2026-12-08 18:58",
+          "age": "13h 2m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/data/sonar_real/watermark/KAU2_004.mat",
+          "updated_local": "2026-12-08 18:55",
+          "age": "13h 5m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/data/sonar_real/watermark/KAU2_003.mat",
+          "updated_local": "2026-12-08 18:55",
+          "age": "13h 5m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/data/sonar_real/watermark/KAU2_002.mat",
+          "updated_local": "2026-12-08 18:55",
+          "age": "13h 5m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/data/sonar_real/watermark/KAU2_001.mat",
+          "updated_local": "2026-12-08 18:55",
+          "age": "13h 5m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/data/sonar_real/watermark/KAU1_004.mat",
+          "updated_local": "2026-12-08 18:55",
+          "age": "13h 5m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/data/sonar_real/watermark/KAU1_003.mat",
+          "updated_local": "2026-12-08 18:55",
+          "age": "13h 5m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/data/sonar_real/watermark/KAU1_002.mat",
+          "updated_local": "2026-12-08 18:55",
+          "age": "13h 5m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/data/sonar_real/watermark/KAU1_001.mat",
+          "updated_local": "2026-12-08 18:55",
+          "age": "13h 5m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/data/sonar_real/watermark/NOF1_002.mat",
+          "updated_local": "2026-12-08 18:55",
+          "age": "13h 5m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/data/sonar_real/watermark/NOF1_001.mat",
+          "updated_local": "2026-12-08 18:55",
+          "age": "13h 5m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/data/sonar_real/mbari_mars_20150805_16khz_pcm24.raw",
+          "updated_local": "2026-12-08 18:54",
+          "age": "13h 6m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/data/sonar_real/mbari_mars_20150728_16khz_clip.raw",
+          "updated_local": "2026-12-08 18:53",
+          "age": "13h 6m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/thumbs/stage4_surface_to_sub.png",
+          "updated_local": "2026-12-08 18:50",
+          "age": "13h 10m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/stage4_surface_to_sub_study.html",
+          "updated_local": "2026-12-08 18:50",
+          "age": "13h 10m ago"
+        }
+      ]
     },
     {
       "path": "gpu-dsp-ml-lab",
@@ -235,10 +354,111 @@
           "full_size_kb": 177
         }
       ],
-      "files_touched_24h": 0,
-      "latest_age": "no changes in 24h",
-      "latest_local": "\u2014",
-      "recent_files": []
+      "files_touched_24h": 28,
+      "latest_age": "13h 22m ago",
+      "latest_local": "2026-12-08 18:38",
+      "recent_files": [
+        {
+          "path": "gpu-dsp-ml-lab/extract_plotly_data.py",
+          "updated_local": "2026-12-08 18:38",
+          "age": "13h 22m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/test_gpu_lab.py",
+          "updated_local": "2026-12-08 18:38",
+          "age": "13h 22m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/export_gyro_tcn_zu1cg.py",
+          "updated_local": "2026-12-08 18:38",
+          "age": "13h 22m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/Makefile",
+          "updated_local": "2026-12-08 18:37",
+          "age": "13h 23m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/gpu_lab/fixed_point.py",
+          "updated_local": "2026-12-08 18:37",
+          "age": "13h 23m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/gpu_lab/loader.py",
+          "updated_local": "2026-12-08 18:37",
+          "age": "13h 23m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/gpu_lab/__init__.py",
+          "updated_local": "2026-12-08 18:37",
+          "age": "13h 23m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/verify_int8_bounds_z3.py",
+          "updated_local": "2026-12-08 18:30",
+          "age": "13h 29m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/test_quant_properties.py",
+          "updated_local": "2026-12-08 18:30",
+          "age": "13h 29m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/02_radar_rdm_tbd_3dcnn.py",
+          "updated_local": "2026-12-08 18:26",
+          "age": "13h 34m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/build_mems_gyro_report.py",
+          "updated_local": "2026-12-08 18:26",
+          "age": "13h 34m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/prose_polisher/harvest_git_pairs.py",
+          "updated_local": "2026-12-08 18:25",
+          "age": "13h 35m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/pyproject.toml",
+          "updated_local": "2026-12-08 18:25",
+          "age": "13h 35m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/build_gpu_lab_report.py",
+          "updated_local": "2026-12-08 18:25",
+          "age": "13h 35m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/04_ai_imu_adaptive_eskf.py",
+          "updated_local": "2026-12-08 18:25",
+          "age": "13h 35m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/02b_distill_tbd_2p1d_zu1cg.py",
+          "updated_local": "2026-12-08 18:24",
+          "age": "13h 36m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/export_kalmannet_zu1cg.py",
+          "updated_local": "2026-12-08 18:24",
+          "age": "13h 36m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/01_kalmannet_radar_tracker.py",
+          "updated_local": "2026-12-08 18:24",
+          "age": "13h 36m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/03_gyro_thermal_hysteresis_tcn.py",
+          "updated_local": "2026-12-08 18:24",
+          "age": "13h 36m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/prose_polisher/polish_prose.py",
+          "updated_local": "2026-12-08 18:24",
+          "age": "13h 36m ago"
+        }
+      ]
     },
     {
       "path": "tracking_harness",

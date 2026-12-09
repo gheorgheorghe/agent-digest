@@ -1,9 +1,9 @@
 # Engineering Agent Digest
 
-- **Updated:** 2026-12-08 08:00 (PST (UTC-8))
+- **Updated:** 2026-12-09 08:00 (PST (UTC-8))
 - **Window:** Last 24 hours
-- **Active Streams:** 0 active, 0 quiet, 1 recently finished
-- **Workspace Output:** 0 projects touched (0 files updated · 12 plot thumbnails)
+- **Active Streams:** 0 active, 0 quiet, 3 recently finished
+- **Workspace Output:** 2 projects touched (139 files updated · 12 plot thumbnails)
 
 > Public allowlisted view — personal conversations and private paths are excluded.
 
@@ -44,14 +44,18 @@
 ## Agent Streams
 
 ### Recently Finished / Idle (24h)
-- **Daily Radar Sprint Accountability Check-In** — `IDLE` *(updated 22h 59m ago, 2026-12-07 09:01)*
+- **Track 2 Radar Conversation Search** — `IDLE` *(updated 12h 24m ago, 2026-12-08 19:36)*
+  - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
+- **Stage2 Radar ZUBoard Deployment** — `IDLE` *(updated 13h 22m ago, 2026-12-08 18:38)*
+  - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
+- **Daily Radar Sprint Check-in** — `IDLE` *(updated 13h 27m ago, 2026-12-08 18:33)*
   - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
 
 ## Allowlisted Project Activity (24h)
 
 ### [ZUBoard 1CG FPGA DSP & Control Lab](https://github.com/gheorgheorghe/zub1cg-dsp-lab) — *Hardware & FPGA*
 Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEMS gyro HIL, and radar DSP studies.  
-**Status:** No changes in last 24h
+**Status:** 111 files updated · latest 13h 2m ago
 
 **Studies & Reports:**
 - [Interactive Study Index (28)](https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/)
@@ -70,9 +74,22 @@ Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEM
 - [FPGA Vivado Utilization Timing](media/zub1cg-dsp-lab/fpga-vivado-utilization-timing.webp) *(68 KB WebP)*
 - [ZUB1CG Board Annotated](media/zub1cg-dsp-lab/zub1cg-board-annotated.webp) *(147 KB WebP)*
 
+**Recent Files:**
+- `zub1cg-dsp-lab/README.md` *(13h 2m ago)*
+- `zub1cg-dsp-lab/studies/index.html` *(13h 2m ago)*
+- `zub1cg-dsp-lab/studies/thumbs/stage4_watermark_real.png` *(13h 2m ago)*
+- `zub1cg-dsp-lab/studies/stage4_watermark_real_data.html` *(13h 2m ago)*
+- `zub1cg-dsp-lab/studies/stage4_watermark_real_bench.json` *(13h 2m ago)*
+- `zub1cg-dsp-lab/model/sonar_watermark_real_bench.py` *(13h 2m ago)*
+- `zub1cg-dsp-lab/data/sonar_real/watermark/KAU2_004.mat` *(13h 5m ago)*
+- `zub1cg-dsp-lab/data/sonar_real/watermark/KAU2_003.mat` *(13h 5m ago)*
+- `zub1cg-dsp-lab/data/sonar_real/watermark/KAU2_002.mat` *(13h 5m ago)*
+- `zub1cg-dsp-lab/data/sonar_real/watermark/KAU2_001.mat` *(13h 5m ago)*
+- _…and 101 more files_
+
 ### GPU DSP & ML Radar Lab — *Radar & ML*
 3D Split-KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070 with ZU1CG INT8 C99/HLS exports.  
-**Status:** No changes in last 24h
+**Status:** 28 files updated · latest 13h 22m ago
 
 **Studies & Reports:**
 - [Interactive 24-Chart Plotly Dashboard](reports/gpu-dsp-ml-lab/gpu_dsp_ml_dashboard.html)
@@ -86,6 +103,19 @@ Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEM
 - [Kalmannet](media/gpu-dsp-ml-lab/01-kalmannet.webp) *(119 KB WebP)*
 - [RDM TBD](media/gpu-dsp-ml-lab/02-rdm-tbd.webp) *(132 KB WebP)*
 - [Gyro TCN](media/gpu-dsp-ml-lab/03-gyro-tcn.webp) *(102 KB WebP)*
+
+**Recent Files:**
+- `gpu-dsp-ml-lab/extract_plotly_data.py` *(13h 22m ago)*
+- `gpu-dsp-ml-lab/test_gpu_lab.py` *(13h 22m ago)*
+- `gpu-dsp-ml-lab/export_gyro_tcn_zu1cg.py` *(13h 22m ago)*
+- `gpu-dsp-ml-lab/Makefile` *(13h 23m ago)*
+- `gpu-dsp-ml-lab/gpu_lab/fixed_point.py` *(13h 23m ago)*
+- `gpu-dsp-ml-lab/gpu_lab/loader.py` *(13h 23m ago)*
+- `gpu-dsp-ml-lab/gpu_lab/__init__.py` *(13h 23m ago)*
+- `gpu-dsp-ml-lab/verify_int8_bounds_z3.py` *(13h 29m ago)*
+- `gpu-dsp-ml-lab/test_quant_properties.py` *(13h 29m ago)*
+- `gpu-dsp-ml-lab/02_radar_rdm_tbd_3dcnn.py` *(13h 34m ago)*
+- _…and 18 more files_
 
 ### Radar Detection & Neural Tracking Harness — *Radar & ML*
 2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.  
