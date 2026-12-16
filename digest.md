@@ -1,9 +1,9 @@
 # Engineering Agent Digest
 
-- **Updated:** 2026-12-11 08:02 (PST (UTC-8))
+- **Updated:** 2026-12-16 08:00 (PST (UTC-8))
 - **Window:** Last 24 hours
 - **Active Streams:** 0 active, 0 quiet, 1 recently finished
-- **Workspace Output:** 0 projects touched (0 files updated · 12 plot thumbnails)
+- **Workspace Output:** 1 projects touched (3 files updated · 12 plot thumbnails)
 
 > Public allowlisted view — personal conversations and private paths are excluded.
 
@@ -44,14 +44,14 @@
 ## Agent Streams
 
 ### Recently Finished / Idle (24h)
-- **Daily Radar Sprint Check-In** — `IDLE` *(updated 23h 1m ago, 2026-12-10 09:01)*
+- **RADAR HITL DEV** — `IDLE` *(updated 11h 19m ago, 2026-12-15 20:40)*
   - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
 
 ## Allowlisted Project Activity (24h)
 
 ### [ZUBoard 1CG FPGA DSP & Control Lab](https://github.com/gheorgheorghe/zub1cg-dsp-lab) — *Hardware & FPGA*
 Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEMS gyro HIL, and radar DSP studies.  
-**Status:** No changes in last 24h
+**Status:** 3 files updated · latest 19h 36m ago
 
 **Studies & Reports:**
 - [Interactive Study Index (28)](https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/)
@@ -69,6 +69,11 @@ Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEM
 - [R5F Selfcal GN Comparison](media/zub1cg-dsp-lab/r5f-selfcal-gn-comparison.webp) *(104 KB WebP)*
 - [FPGA Vivado Utilization Timing](media/zub1cg-dsp-lab/fpga-vivado-utilization-timing.webp) *(68 KB WebP)*
 - [ZUB1CG Board Annotated](media/zub1cg-dsp-lab/zub1cg-board-annotated.webp) *(147 KB WebP)*
+
+**Recent Files:**
+- `zub1cg-dsp-lab/model/test_volumetric_cloud_all_sites.py` *(19h 36m ago)*
+- `zub1cg-dsp-lab/studies/volumetric_cloud_all_sites_preview.png` *(19h 36m ago)*
+- `zub1cg-dsp-lab/model/realistic_clutter.py` *(19h 38m ago)*
 
 ### GPU DSP & ML Radar Lab — *Radar & ML*
 3D Split-KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070 with ZU1CG INT8 C99/HLS exports.  
