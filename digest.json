@@ -4,18 +4,18 @@
     "site_subtitle": "Automated daily snapshot of active engineering, hardware DSP, radar ML, and research agent streams.",
     "timezone_label": "PST (UTC-8)",
     "lookback_hours": 24,
-    "generated_utc": "2026-12-16T16:00:42.755260+00:00",
-    "generated_local": "2026-12-16 08:00",
-    "generated_short": "Dec 16, 08:00 AM",
-    "date_slug": "2026-12-16"
+    "generated_utc": "2026-12-17T16:00:42.199009+00:00",
+    "generated_local": "2026-12-17 08:00",
+    "generated_short": "Dec 17, 08:00 AM",
+    "date_slug": "2026-12-17"
   },
   "stats": {
     "active_streams": 0,
     "quiet_streams": 0,
-    "idle_recent": 1,
+    "idle_recent": 2,
     "projects_total": 9,
-    "projects_touched": 1,
-    "total_files_touched": 3,
+    "projects_touched": 0,
+    "total_files_touched": 0,
     "total_thumbnails": 12,
     "total_media_kb": 1130
   },
@@ -93,11 +93,20 @@
     "quiet": [],
     "recent_idle": [
       {
+        "title": "Daily Radar Sprint Check-In",
+        "run_state": "RUN_STATE_IDLE",
+        "updated_utc": "2026-12-16T17:01:35.864581+00:00",
+        "updated_local": "2026-12-16 09:01",
+        "age": "22h 59m ago",
+        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
+        "status_bucket": "idle"
+      },
+      {
         "title": "RADAR HITL DEV",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-16T04:40:57.005158+00:00",
-        "updated_local": "2026-12-15 20:40",
-        "age": "11h 19m ago",
+        "updated_utc": "2026-12-16T17:00:31.697165+00:00",
+        "updated_local": "2026-12-16 09:00",
+        "age": "23h ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       }
@@ -175,26 +184,10 @@
           "full_size_kb": 901
         }
       ],
-      "files_touched_24h": 3,
-      "latest_age": "19h 36m ago",
-      "latest_local": "2026-12-15 12:24",
-      "recent_files": [
-        {
-          "path": "zub1cg-dsp-lab/model/test_volumetric_cloud_all_sites.py",
-          "updated_local": "2026-12-15 12:24",
-          "age": "19h 36m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/volumetric_cloud_all_sites_preview.png",
-          "updated_local": "2026-12-15 12:23",
-          "age": "19h 36m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/model/realistic_clutter.py",
-          "updated_local": "2026-12-15 12:22",
-          "age": "19h 38m ago"
-        }
-      ]
+      "files_touched_24h": 0,
+      "latest_age": "no changes in 24h",
+      "latest_local": "\u2014",
+      "recent_files": []
     },
     {
       "path": "gpu-dsp-ml-lab",
