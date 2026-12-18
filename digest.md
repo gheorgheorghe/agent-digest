@@ -1,9 +1,9 @@
 # Engineering Agent Digest
 
-- **Updated:** 2026-12-17 08:00 (PST (UTC-8))
+- **Updated:** 2026-12-18 08:00 (PST (UTC-8))
 - **Window:** Last 24 hours
-- **Active Streams:** 0 active, 0 quiet, 2 recently finished
-- **Workspace Output:** 0 projects touched (0 files updated · 12 plot thumbnails)
+- **Active Streams:** 0 active, 0 quiet, 4 recently finished
+- **Workspace Output:** 1 projects touched (68 files updated · 12 plot thumbnails)
 
 > Public allowlisted view — personal conversations and private paths are excluded.
 
@@ -44,16 +44,20 @@
 ## Agent Streams
 
 ### Recently Finished / Idle (24h)
-- **Daily Radar Sprint Check-In** — `IDLE` *(updated 22h 59m ago, 2026-12-16 09:01)*
+- **Evaluating ZUBoard 1CG FPGA Performance** — `IDLE` *(updated 2h 42m ago, 2026-12-18 05:18)*
   - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
-- **RADAR HITL DEV** — `IDLE` *(updated 23h ago, 2026-12-16 09:00)*
+- **FPGA 2D FFT Development Setup** — `IDLE` *(updated 5h 49m ago, 2026-12-18 02:10)*
+  - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
+- **Stage2 Radar ZUBoard Deployment** — `IDLE` *(updated 6h 50m ago, 2026-12-18 01:10)*
+  - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
+- **Daily Radar Sprint Check-In** — `IDLE` *(updated 22h 59m ago, 2026-12-17 09:01)*
   - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
 
 ## Allowlisted Project Activity (24h)
 
 ### [ZUBoard 1CG FPGA DSP & Control Lab](https://github.com/gheorgheorghe/zub1cg-dsp-lab) — *Hardware & FPGA*
 Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEMS gyro HIL, and radar DSP studies.  
-**Status:** No changes in last 24h
+**Status:** 68 files updated · latest 2h 43m ago
 
 **Studies & Reports:**
 - [Interactive Study Index (28)](https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/)
@@ -71,6 +75,19 @@ Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEM
 - [R5F Selfcal GN Comparison](media/zub1cg-dsp-lab/r5f-selfcal-gn-comparison.webp) *(104 KB WebP)*
 - [FPGA Vivado Utilization Timing](media/zub1cg-dsp-lab/fpga-vivado-utilization-timing.webp) *(68 KB WebP)*
 - [ZUB1CG Board Annotated](media/zub1cg-dsp-lab/zub1cg-board-annotated.webp) *(147 KB WebP)*
+
+**Recent Files:**
+- `zub1cg-dsp-lab/host/train_export_pl_tcn_int8.py` *(2h 43m ago)*
+- `zub1cg-dsp-lab/studies/stage1_v5_gnc_celestial_tcn_dossier.html` *(2h 44m ago)*
+- `zub1cg-dsp-lab/studies/stage1_v5_gnc_celestial_tcn_metrics.json` *(2h 44m ago)*
+- `zub1cg-dsp-lab/host/run_lunar_gnc_mc_silicon.py` *(2h 45m ago)*
+- `zub1cg-dsp-lab/sim/sim_build/stage1_axis/test_runner.None` *(2h 55m ago)*
+- `zub1cg-dsp-lab/sim/sim_build/stage1_axis/mems_hil_axis_wrap` *(2h 56m ago)*
+- `zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop__ALL.a` *(2h 56m ago)*
+- `zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop__Syms.d` *(2h 56m ago)*
+- `zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop_mems_hil_top__T3c__DepSet_hf8f271f8__0__Slow.d` *(2h 56m ago)*
+- `zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop_mems_hil_top__T3c__Slow.d` *(2h 56m ago)*
+- _…and 58 more files_
 
 ### GPU DSP & ML Radar Lab — *Radar & ML*
 3D Split-KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070 with ZU1CG INT8 C99/HLS exports.  
