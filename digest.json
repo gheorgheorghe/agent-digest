@@ -4,18 +4,18 @@
     "site_subtitle": "Automated daily snapshot of active engineering, hardware DSP, radar ML, and research agent streams.",
     "timezone_label": "PST (UTC-8)",
     "lookback_hours": 24,
-    "generated_utc": "2026-12-18T16:00:43.421429+00:00",
-    "generated_local": "2026-12-18 08:00",
-    "generated_short": "Dec 18, 08:00 AM",
-    "date_slug": "2026-12-18"
+    "generated_utc": "2026-12-19T16:00:44.799900+00:00",
+    "generated_local": "2026-12-19 08:00",
+    "generated_short": "Dec 19, 08:00 AM",
+    "date_slug": "2026-12-19"
   },
   "stats": {
     "active_streams": 0,
     "quiet_streams": 0,
-    "idle_recent": 4,
+    "idle_recent": 5,
     "projects_total": 9,
     "projects_touched": 1,
-    "total_files_touched": 68,
+    "total_files_touched": 45,
     "total_thumbnails": 12,
     "total_media_kb": 1130
   },
@@ -93,38 +93,47 @@
     "quiet": [],
     "recent_idle": [
       {
+        "title": "Radar Phase Noise Simulation Bench",
+        "run_state": "RUN_STATE_IDLE",
+        "updated_utc": "2026-12-19T10:00:33.250855+00:00",
+        "updated_local": "2026-12-19 02:00",
+        "age": "6h ago",
+        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
+        "status_bucket": "idle"
+      },
+      {
+        "title": "Swarm Ablation Radar Mitigation Benchmarks",
+        "run_state": "RUN_STATE_IDLE",
+        "updated_utc": "2026-12-19T09:58:02.923690+00:00",
+        "updated_local": "2026-12-19 01:58",
+        "age": "6h 2m ago",
+        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
+        "status_bucket": "idle"
+      },
+      {
         "title": "Evaluating ZUBoard 1CG FPGA Performance",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-18T13:18:42.194650+00:00",
-        "updated_local": "2026-12-18 05:18",
-        "age": "2h 42m ago",
+        "updated_utc": "2026-12-19T06:32:37.338210+00:00",
+        "updated_local": "2026-12-18 22:32",
+        "age": "9h 28m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       },
       {
         "title": "FPGA 2D FFT Development Setup",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-18T10:10:56.452565+00:00",
-        "updated_local": "2026-12-18 02:10",
-        "age": "5h 49m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "Stage2 Radar ZUBoard Deployment",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-18T09:10:01.184156+00:00",
-        "updated_local": "2026-12-18 01:10",
-        "age": "6h 50m ago",
+        "updated_utc": "2026-12-19T06:20:35.596157+00:00",
+        "updated_local": "2026-12-18 22:20",
+        "age": "9h 40m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       },
       {
         "title": "Daily Radar Sprint Check-In",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-17T17:01:12.004715+00:00",
-        "updated_local": "2026-12-17 09:01",
-        "age": "22h 59m ago",
+        "updated_utc": "2026-12-18T20:42:45.700168+00:00",
+        "updated_local": "2026-12-18 12:42",
+        "age": "19h 17m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       }
@@ -202,109 +211,109 @@
           "full_size_kb": 901
         }
       ],
-      "files_touched_24h": 68,
-      "latest_age": "2h 43m ago",
-      "latest_local": "2026-12-18 05:16",
+      "files_touched_24h": 45,
+      "latest_age": "6h 1m ago",
+      "latest_local": "2026-12-19 01:58",
       "recent_files": [
         {
+          "path": "zub1cg-dsp-lab/studies/fresnel_q15_live_silicon_receipt.json",
+          "updated_local": "2026-12-19 01:58",
+          "age": "6h 1m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/host/run_fresnel_q15_live_silicon.py",
+          "updated_local": "2026-12-19 01:58",
+          "age": "6h 2m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/fresnel_q15_phase_noise_report.html",
+          "updated_local": "2026-12-18 22:41",
+          "age": "9h 19m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/fresnel_q15_phase_noise_metrics.json",
+          "updated_local": "2026-12-18 22:41",
+          "age": "9h 19m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/host/run_fresnel_q15_phase_noise_study.py",
+          "updated_local": "2026-12-18 22:41",
+          "age": "9h 19m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/model/test_fresnel_q15_phase_noise.py",
+          "updated_local": "2026-12-18 22:35",
+          "age": "9h 24m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/model/fresnel_lfm_q15_fixtures.py",
+          "updated_local": "2026-12-18 22:34",
+          "age": "9h 26m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/host/test_imu_live_web.py",
+          "updated_local": "2026-12-18 11:33",
+          "age": "20h 27m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/host/web/imu_live.html",
+          "updated_local": "2026-12-18 11:33",
+          "age": "20h 27m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/host/imu_live_web.py",
+          "updated_local": "2026-12-18 11:33",
+          "age": "20h 27m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/stage1_v5_booster_rtls_metrics.json",
+          "updated_local": "2026-12-18 11:31",
+          "age": "20h 28m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/stage1_v5_booster_rtls_dossier.html",
+          "updated_local": "2026-12-18 11:31",
+          "age": "20h 28m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/host/test_booster_gnc_mc.py",
+          "updated_local": "2026-12-18 11:31",
+          "age": "20h 28m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/host/run_booster_gnc_mc_silicon.py",
+          "updated_local": "2026-12-18 11:31",
+          "age": "20h 28m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/host/gnc_closed_loop.py",
+          "updated_local": "2026-12-18 11:31",
+          "age": "20h 28m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/studies/stage1_ieee952_spec_sheet.html",
+          "updated_local": "2026-12-18 11:05",
+          "age": "20h 55m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/Makefile",
+          "updated_local": "2026-12-18 11:05",
+          "age": "20h 55m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/host/test_stage1_silicon_smoke.py",
+          "updated_local": "2026-12-18 09:50",
+          "age": "22h 10m ago"
+        },
+        {
+          "path": "zub1cg-dsp-lab/host/test_stage1_v5_gnc_tcn.py",
+          "updated_local": "2026-12-18 09:48",
+          "age": "22h 12m ago"
+        },
+        {
           "path": "zub1cg-dsp-lab/host/train_export_pl_tcn_int8.py",
-          "updated_local": "2026-12-18 05:16",
-          "age": "2h 43m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/stage1_v5_gnc_celestial_tcn_dossier.html",
-          "updated_local": "2026-12-18 05:16",
-          "age": "2h 44m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/stage1_v5_gnc_celestial_tcn_metrics.json",
-          "updated_local": "2026-12-18 05:16",
-          "age": "2h 44m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/run_lunar_gnc_mc_silicon.py",
-          "updated_local": "2026-12-18 05:15",
-          "age": "2h 45m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/test_runner.None",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 55m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/mems_hil_axis_wrap",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop__ALL.a",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop__Syms.d",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop_mems_hil_top__T3c__DepSet_hf8f271f8__0__Slow.d",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop_mems_hil_top__T3c__Slow.d",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop___024root__DepSet_heccd7ead__0__Slow.d",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop___024root__DepSet_h84412442__0__Slow.d",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop___024root__Slow.d",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop__ConstPool_0.d",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop__pch.h.slow.d",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop__pch.h.slow.gch",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop__Dpi.d",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop_mems_hil_top__T3c__DepSet_hf8f271f8__1.d",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop_mems_hil_top__T3c__DepSet_hf8f271f8__0.d",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/stage1_axis/Vtop___024root__DepSet_heccd7ead__1.d",
-          "updated_local": "2026-12-18 05:04",
-          "age": "2h 56m ago"
+          "updated_local": "2026-12-18 09:46",
+          "age": "22h 14m ago"
         }
       ]
     },
