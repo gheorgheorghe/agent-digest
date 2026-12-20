@@ -1,9 +1,9 @@
 # Engineering Agent Digest
 
-- **Updated:** 2026-12-19 08:00 (PST (UTC-8))
+- **Updated:** 2026-12-20 08:00 (PST (UTC-8))
 - **Window:** Last 24 hours
-- **Active Streams:** 0 active, 0 quiet, 5 recently finished
-- **Workspace Output:** 1 projects touched (45 files updated · 12 plot thumbnails)
+- **Active Streams:** 0 active, 0 quiet, 3 recently finished
+- **Workspace Output:** 3 projects touched (17 files updated · 12 plot thumbnails)
 
 > Public allowlisted view — personal conversations and private paths are excluded.
 
@@ -44,22 +44,18 @@
 ## Agent Streams
 
 ### Recently Finished / Idle (24h)
-- **Radar Phase Noise Simulation Bench** — `IDLE` *(updated 6h ago, 2026-12-19 02:00)*
+- **Evaluating ZUBoard 1CG FPGA Performance** — `IDLE` *(updated 16m ago, 2026-12-20 07:44)*
   - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
-- **Swarm Ablation Radar Mitigation Benchmarks** — `IDLE` *(updated 6h 2m ago, 2026-12-19 01:58)*
+- **🔵 Radar Phase Noise Simulation Bench** — `IDLE` *(updated 26m ago, 2026-12-20 07:34)*
   - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
-- **Evaluating ZUBoard 1CG FPGA Performance** — `IDLE` *(updated 9h 28m ago, 2026-12-18 22:32)*
-  - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
-- **FPGA 2D FFT Development Setup** — `IDLE` *(updated 9h 40m ago, 2026-12-18 22:20)*
-  - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
-- **Daily Radar Sprint Check-In** — `IDLE` *(updated 19h 17m ago, 2026-12-18 12:42)*
+- **Daily Radar Sprint Check-In** — `IDLE` *(updated 22h 59m ago, 2026-12-19 09:01)*
   - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
 
 ## Allowlisted Project Activity (24h)
 
 ### [ZUBoard 1CG FPGA DSP & Control Lab](https://github.com/gheorgheorghe/zub1cg-dsp-lab) — *Hardware & FPGA*
 Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEMS gyro HIL, and radar DSP studies.  
-**Status:** 45 files updated · latest 6h 1m ago
+**Status:** 9 files updated · latest 28m ago
 
 **Studies & Reports:**
 - [Interactive Study Index (28)](https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/)
@@ -79,21 +75,19 @@ Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEM
 - [ZUB1CG Board Annotated](media/zub1cg-dsp-lab/zub1cg-board-annotated.webp) *(147 KB WebP)*
 
 **Recent Files:**
-- `zub1cg-dsp-lab/studies/fresnel_q15_live_silicon_receipt.json` *(6h 1m ago)*
-- `zub1cg-dsp-lab/host/run_fresnel_q15_live_silicon.py` *(6h 2m ago)*
-- `zub1cg-dsp-lab/studies/fresnel_q15_phase_noise_report.html` *(9h 19m ago)*
-- `zub1cg-dsp-lab/studies/fresnel_q15_phase_noise_metrics.json` *(9h 19m ago)*
-- `zub1cg-dsp-lab/host/run_fresnel_q15_phase_noise_study.py` *(9h 19m ago)*
-- `zub1cg-dsp-lab/model/test_fresnel_q15_phase_noise.py` *(9h 24m ago)*
-- `zub1cg-dsp-lab/model/fresnel_lfm_q15_fixtures.py` *(9h 26m ago)*
-- `zub1cg-dsp-lab/host/test_imu_live_web.py` *(20h 27m ago)*
-- `zub1cg-dsp-lab/host/web/imu_live.html` *(20h 27m ago)*
-- `zub1cg-dsp-lab/host/imu_live_web.py` *(20h 27m ago)*
-- _…and 35 more files_
+- `zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/test_radar_rdm_cfar_top.None` *(28m ago)*
+- `zub1cg-dsp-lab/studies/stage2_radar_rdm_cfar_bench.json` *(28m ago)*
+- `zub1cg-dsp-lab/studies/fresnel_q15_phase_noise_report.html` *(4h 15m ago)*
+- `zub1cg-dsp-lab/studies/fresnel_q15_phase_noise_metrics.json` *(4h 15m ago)*
+- `zub1cg-dsp-lab/host/run_fresnel_q15_phase_noise_study.py` *(4h 15m ago)*
+- `zub1cg-dsp-lab/studies/thumbs/fresnel_q15_phase_noise.png` *(4h 17m ago)*
+- `zub1cg-dsp-lab/studies/index.html` *(4h 19m ago)*
+- `zub1cg-dsp-lab/studies/stage1_v6_r5f_silicon_3001step_rtls.html` *(6h 51m ago)*
+- `zub1cg-dsp-lab/studies/stage1_v6_r5f_silicon_3001step_metrics.json` *(6h 52m ago)*
 
 ### GPU DSP & ML Radar Lab — *Radar & ML*
 3D Split-KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070 with ZU1CG INT8 C99/HLS exports.  
-**Status:** No changes in last 24h
+**Status:** 6 files updated · latest 1h 1m ago
 
 **Studies & Reports:**
 - [Interactive 24-Chart Plotly Dashboard](reports/gpu-dsp-ml-lab/gpu_dsp_ml_dashboard.html)
@@ -107,6 +101,34 @@ Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEM
 - [Kalmannet](media/gpu-dsp-ml-lab/01-kalmannet.webp) *(119 KB WebP)*
 - [RDM TBD](media/gpu-dsp-ml-lab/02-rdm-tbd.webp) *(132 KB WebP)*
 - [Gyro TCN](media/gpu-dsp-ml-lab/03-gyro-tcn.webp) *(102 KB WebP)*
+
+**Recent Files:**
+- `gpu-dsp-ml-lab/Makefile` *(1h 1m ago)*
+- `gpu-dsp-ml-lab/notebooks/colab_g4_rdm_tbd_3dcnn_distill.ipynb` *(1h 53m ago)*
+- `gpu-dsp-ml-lab/uv.lock` *(3h 3m ago)*
+- `gpu-dsp-ml-lab/AGENTS.md` *(13h 20m ago)*
+- `gpu-dsp-ml-lab/test_cpu_artifacts_c99.py` *(13h 21m ago)*
+- `gpu-dsp-ml-lab/test_gpu_lab.py` *(13h 21m ago)*
+
+### Ku-Band Phased-Array Radar Simulator — *Radar & RF*
+80x80 phased-array link budget, LFM baseband I/Q echo generator, and Range-Doppler Map processor.  
+**Status:** 2 files updated · latest 1h 21m ago
+
+**Studies & Reports:**
+- [End-to-End RDM & Tracking Explainer](reports/tracking-harness/explainer.html)
+
+**Next Steps:**
+- [ ] Couple subarray beamforming AoA NLS estimator outputs directly into tracking_harness benchmarks.
+- [ ] Add realistic multipath / clutter ridge profiles shared with gpu-dsp-ml-lab.
+
+**Plots & Figures:**
+- [RDM](media/vibes/rdm.webp) *(184 KB WebP)*
+- [Birdseye](media/vibes/birdseye.webp) *(37 KB WebP)*
+- [SNR Vs Range](media/vibes/snr-vs-range.webp) *(46 KB WebP)*
+
+**Recent Files:**
+- `vibes/tests/test_rdm_golden.py` *(1h 21m ago)*
+- `vibes/radar_sim/golden.py` *(1h 23m ago)*
 
 ### Radar Detection & Neural Tracking Harness — *Radar & ML*
 2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.  
@@ -152,22 +174,6 @@ Symbolic (SymPy) and 50-digit numerical (mpmath) verification suite across theor
 - [ ] Triage the 4 flagged Discrepancy / Fails Limit derivations and document exact counterexamples.
 - [ ] Tighten boundary assumptions on the 8 Conditional derivations with explicit symbolic proofs.
 - [ ] Keep derivation_audit_explorer.html synced as new symbolic checks are added.
-
-### Ku-Band Phased-Array Radar Simulator — *Radar & RF*
-80x80 phased-array link budget, LFM baseband I/Q echo generator, and Range-Doppler Map processor.  
-**Status:** No changes in last 24h
-
-**Studies & Reports:**
-- [End-to-End RDM & Tracking Explainer](reports/tracking-harness/explainer.html)
-
-**Next Steps:**
-- [ ] Couple subarray beamforming AoA NLS estimator outputs directly into tracking_harness benchmarks.
-- [ ] Add realistic multipath / clutter ridge profiles shared with gpu-dsp-ml-lab.
-
-**Plots & Figures:**
-- [RDM](media/vibes/rdm.webp) *(184 KB WebP)*
-- [Birdseye](media/vibes/birdseye.webp) *(37 KB WebP)*
-- [SNR Vs Range](media/vibes/snr-vs-range.webp) *(46 KB WebP)*
 
 ### 3D Lagrangian Vortex-Particle Solver — *Aerospace & Sim*
 Standalone Python recreation of the 1990 3D rotor-airframe vortex-particle wake solver and full-resolution illustrated study report.  

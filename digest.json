@@ -4,18 +4,18 @@
     "site_subtitle": "Automated daily snapshot of active engineering, hardware DSP, radar ML, and research agent streams.",
     "timezone_label": "PST (UTC-8)",
     "lookback_hours": 24,
-    "generated_utc": "2026-12-19T16:00:44.799900+00:00",
-    "generated_local": "2026-12-19 08:00",
-    "generated_short": "Dec 19, 08:00 AM",
-    "date_slug": "2026-12-19"
+    "generated_utc": "2026-12-20T16:00:43.261528+00:00",
+    "generated_local": "2026-12-20 08:00",
+    "generated_short": "Dec 20, 08:00 AM",
+    "date_slug": "2026-12-20"
   },
   "stats": {
     "active_streams": 0,
     "quiet_streams": 0,
-    "idle_recent": 5,
+    "idle_recent": 3,
     "projects_total": 9,
-    "projects_touched": 1,
-    "total_files_touched": 45,
+    "projects_touched": 3,
+    "total_files_touched": 17,
     "total_thumbnails": 12,
     "total_media_kb": 1130
   },
@@ -93,47 +93,29 @@
     "quiet": [],
     "recent_idle": [
       {
-        "title": "Radar Phase Noise Simulation Bench",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-19T10:00:33.250855+00:00",
-        "updated_local": "2026-12-19 02:00",
-        "age": "6h ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "Swarm Ablation Radar Mitigation Benchmarks",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-19T09:58:02.923690+00:00",
-        "updated_local": "2026-12-19 01:58",
-        "age": "6h 2m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
         "title": "Evaluating ZUBoard 1CG FPGA Performance",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-19T06:32:37.338210+00:00",
-        "updated_local": "2026-12-18 22:32",
-        "age": "9h 28m ago",
+        "updated_utc": "2026-12-20T15:44:26.287921+00:00",
+        "updated_local": "2026-12-20 07:44",
+        "age": "16m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       },
       {
-        "title": "FPGA 2D FFT Development Setup",
+        "title": "\ud83d\udd35 Radar Phase Noise Simulation Bench",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-19T06:20:35.596157+00:00",
-        "updated_local": "2026-12-18 22:20",
-        "age": "9h 40m ago",
+        "updated_utc": "2026-12-20T15:34:38.213064+00:00",
+        "updated_local": "2026-12-20 07:34",
+        "age": "26m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       },
       {
         "title": "Daily Radar Sprint Check-In",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-18T20:42:45.700168+00:00",
-        "updated_local": "2026-12-18 12:42",
-        "age": "19h 17m ago",
+        "updated_utc": "2026-12-19T17:01:38.094680+00:00",
+        "updated_local": "2026-12-19 09:01",
+        "age": "22h 59m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       }
@@ -211,109 +193,54 @@
           "full_size_kb": 901
         }
       ],
-      "files_touched_24h": 45,
-      "latest_age": "6h 1m ago",
-      "latest_local": "2026-12-19 01:58",
+      "files_touched_24h": 9,
+      "latest_age": "28m ago",
+      "latest_local": "2026-12-20 07:32",
       "recent_files": [
         {
-          "path": "zub1cg-dsp-lab/studies/fresnel_q15_live_silicon_receipt.json",
-          "updated_local": "2026-12-19 01:58",
-          "age": "6h 1m ago"
+          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/test_radar_rdm_cfar_top.None",
+          "updated_local": "2026-12-20 07:32",
+          "age": "28m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/host/run_fresnel_q15_live_silicon.py",
-          "updated_local": "2026-12-19 01:58",
-          "age": "6h 2m ago"
+          "path": "zub1cg-dsp-lab/studies/stage2_radar_rdm_cfar_bench.json",
+          "updated_local": "2026-12-20 07:32",
+          "age": "28m ago"
         },
         {
           "path": "zub1cg-dsp-lab/studies/fresnel_q15_phase_noise_report.html",
-          "updated_local": "2026-12-18 22:41",
-          "age": "9h 19m ago"
+          "updated_local": "2026-12-20 03:45",
+          "age": "4h 15m ago"
         },
         {
           "path": "zub1cg-dsp-lab/studies/fresnel_q15_phase_noise_metrics.json",
-          "updated_local": "2026-12-18 22:41",
-          "age": "9h 19m ago"
+          "updated_local": "2026-12-20 03:45",
+          "age": "4h 15m ago"
         },
         {
           "path": "zub1cg-dsp-lab/host/run_fresnel_q15_phase_noise_study.py",
-          "updated_local": "2026-12-18 22:41",
-          "age": "9h 19m ago"
+          "updated_local": "2026-12-20 03:45",
+          "age": "4h 15m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/model/test_fresnel_q15_phase_noise.py",
-          "updated_local": "2026-12-18 22:35",
-          "age": "9h 24m ago"
+          "path": "zub1cg-dsp-lab/studies/thumbs/fresnel_q15_phase_noise.png",
+          "updated_local": "2026-12-20 03:43",
+          "age": "4h 17m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/model/fresnel_lfm_q15_fixtures.py",
-          "updated_local": "2026-12-18 22:34",
-          "age": "9h 26m ago"
+          "path": "zub1cg-dsp-lab/studies/index.html",
+          "updated_local": "2026-12-20 03:41",
+          "age": "4h 19m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/host/test_imu_live_web.py",
-          "updated_local": "2026-12-18 11:33",
-          "age": "20h 27m ago"
+          "path": "zub1cg-dsp-lab/studies/stage1_v6_r5f_silicon_3001step_rtls.html",
+          "updated_local": "2026-12-20 01:08",
+          "age": "6h 51m ago"
         },
         {
-          "path": "zub1cg-dsp-lab/host/web/imu_live.html",
-          "updated_local": "2026-12-18 11:33",
-          "age": "20h 27m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/imu_live_web.py",
-          "updated_local": "2026-12-18 11:33",
-          "age": "20h 27m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/stage1_v5_booster_rtls_metrics.json",
-          "updated_local": "2026-12-18 11:31",
-          "age": "20h 28m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/stage1_v5_booster_rtls_dossier.html",
-          "updated_local": "2026-12-18 11:31",
-          "age": "20h 28m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/test_booster_gnc_mc.py",
-          "updated_local": "2026-12-18 11:31",
-          "age": "20h 28m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/run_booster_gnc_mc_silicon.py",
-          "updated_local": "2026-12-18 11:31",
-          "age": "20h 28m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/gnc_closed_loop.py",
-          "updated_local": "2026-12-18 11:31",
-          "age": "20h 28m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/stage1_ieee952_spec_sheet.html",
-          "updated_local": "2026-12-18 11:05",
-          "age": "20h 55m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/Makefile",
-          "updated_local": "2026-12-18 11:05",
-          "age": "20h 55m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/test_stage1_silicon_smoke.py",
-          "updated_local": "2026-12-18 09:50",
-          "age": "22h 10m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/test_stage1_v5_gnc_tcn.py",
-          "updated_local": "2026-12-18 09:48",
-          "age": "22h 12m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/train_export_pl_tcn_int8.py",
-          "updated_local": "2026-12-18 09:46",
-          "age": "22h 14m ago"
+          "path": "zub1cg-dsp-lab/studies/stage1_v6_r5f_silicon_3001step_metrics.json",
+          "updated_local": "2026-12-20 01:07",
+          "age": "6h 52m ago"
         }
       ]
     },
@@ -372,10 +299,111 @@
           "full_size_kb": 177
         }
       ],
-      "files_touched_24h": 0,
-      "latest_age": "no changes in 24h",
-      "latest_local": "\u2014",
-      "recent_files": []
+      "files_touched_24h": 6,
+      "latest_age": "1h 1m ago",
+      "latest_local": "2026-12-20 06:59",
+      "recent_files": [
+        {
+          "path": "gpu-dsp-ml-lab/Makefile",
+          "updated_local": "2026-12-20 06:59",
+          "age": "1h 1m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/notebooks/colab_g4_rdm_tbd_3dcnn_distill.ipynb",
+          "updated_local": "2026-12-20 06:07",
+          "age": "1h 53m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/uv.lock",
+          "updated_local": "2026-12-20 04:57",
+          "age": "3h 3m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/AGENTS.md",
+          "updated_local": "2026-12-19 18:40",
+          "age": "13h 20m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/test_cpu_artifacts_c99.py",
+          "updated_local": "2026-12-19 18:39",
+          "age": "13h 21m ago"
+        },
+        {
+          "path": "gpu-dsp-ml-lab/test_gpu_lab.py",
+          "updated_local": "2026-12-19 18:39",
+          "age": "13h 21m ago"
+        }
+      ]
+    },
+    {
+      "path": "vibes",
+      "name": "Ku-Band Phased-Array Radar Simulator",
+      "category": "Radar & RF",
+      "repo_url": "",
+      "description": "80x80 phased-array link budget, LFM baseband I/Q echo generator, and Range-Doppler Map processor.",
+      "studies": [
+        {
+          "label": "End-to-End RDM & Tracking Explainer",
+          "url": "reports/tracking-harness/explainer.html"
+        }
+      ],
+      "next_steps": [
+        "Couple subarray beamforming AoA NLS estimator outputs directly into tracking_harness benchmarks.",
+        "Add realistic multipath / clutter ridge profiles shared with gpu-dsp-ml-lab."
+      ],
+      "thumbnails": [
+        {
+          "src": "media/vibes/rdm.webp",
+          "full_src": "media/vibes/rdm-full.webp",
+          "caption": "RDM",
+          "source_rel": "vibes/out/rdm.png",
+          "width": 1200,
+          "height": 600,
+          "full_width": 1870,
+          "full_height": 935,
+          "size_kb": 184,
+          "full_size_kb": 526
+        },
+        {
+          "src": "media/vibes/birdseye.webp",
+          "full_src": "media/vibes/birdseye-full.webp",
+          "caption": "Birdseye",
+          "source_rel": "vibes/out/birdseye.png",
+          "width": 1200,
+          "height": 600,
+          "full_width": 1650,
+          "full_height": 825,
+          "size_kb": 37,
+          "full_size_kb": 59
+        },
+        {
+          "src": "media/vibes/snr-vs-range.webp",
+          "full_src": "media/vibes/snr-vs-range-full.webp",
+          "caption": "SNR Vs Range",
+          "source_rel": "vibes/out/snr_vs_range.png",
+          "width": 1200,
+          "height": 416,
+          "full_width": 1650,
+          "full_height": 572,
+          "size_kb": 46,
+          "full_size_kb": 80
+        }
+      ],
+      "files_touched_24h": 2,
+      "latest_age": "1h 21m ago",
+      "latest_local": "2026-12-20 06:39",
+      "recent_files": [
+        {
+          "path": "vibes/tests/test_rdm_golden.py",
+          "updated_local": "2026-12-20 06:39",
+          "age": "1h 21m ago"
+        },
+        {
+          "path": "vibes/radar_sim/golden.py",
+          "updated_local": "2026-12-20 06:37",
+          "age": "1h 23m ago"
+        }
+      ]
     },
     {
       "path": "tracking_harness",
@@ -494,65 +522,6 @@
         "Keep derivation_audit_explorer.html synced as new symbolic checks are added."
       ],
       "thumbnails": [],
-      "files_touched_24h": 0,
-      "latest_age": "no changes in 24h",
-      "latest_local": "\u2014",
-      "recent_files": []
-    },
-    {
-      "path": "vibes",
-      "name": "Ku-Band Phased-Array Radar Simulator",
-      "category": "Radar & RF",
-      "repo_url": "",
-      "description": "80x80 phased-array link budget, LFM baseband I/Q echo generator, and Range-Doppler Map processor.",
-      "studies": [
-        {
-          "label": "End-to-End RDM & Tracking Explainer",
-          "url": "reports/tracking-harness/explainer.html"
-        }
-      ],
-      "next_steps": [
-        "Couple subarray beamforming AoA NLS estimator outputs directly into tracking_harness benchmarks.",
-        "Add realistic multipath / clutter ridge profiles shared with gpu-dsp-ml-lab."
-      ],
-      "thumbnails": [
-        {
-          "src": "media/vibes/rdm.webp",
-          "full_src": "media/vibes/rdm-full.webp",
-          "caption": "RDM",
-          "source_rel": "vibes/out/rdm.png",
-          "width": 1200,
-          "height": 600,
-          "full_width": 1870,
-          "full_height": 935,
-          "size_kb": 184,
-          "full_size_kb": 526
-        },
-        {
-          "src": "media/vibes/birdseye.webp",
-          "full_src": "media/vibes/birdseye-full.webp",
-          "caption": "Birdseye",
-          "source_rel": "vibes/out/birdseye.png",
-          "width": 1200,
-          "height": 600,
-          "full_width": 1650,
-          "full_height": 825,
-          "size_kb": 37,
-          "full_size_kb": 59
-        },
-        {
-          "src": "media/vibes/snr-vs-range.webp",
-          "full_src": "media/vibes/snr-vs-range-full.webp",
-          "caption": "SNR Vs Range",
-          "source_rel": "vibes/out/snr_vs_range.png",
-          "width": 1200,
-          "height": 416,
-          "full_width": 1650,
-          "full_height": 572,
-          "size_kb": 46,
-          "full_size_kb": 80
-        }
-      ],
       "files_touched_24h": 0,
       "latest_age": "no changes in 24h",
       "latest_local": "\u2014",
