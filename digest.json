@@ -4,18 +4,18 @@
     "site_subtitle": "Automated daily snapshot of active engineering, hardware DSP, radar ML, and research agent streams.",
     "timezone_label": "PST (UTC-8)",
     "lookback_hours": 24,
-    "generated_utc": "2026-12-20T16:00:43.261528+00:00",
-    "generated_local": "2026-12-20 08:00",
-    "generated_short": "Dec 20, 08:00 AM",
-    "date_slug": "2026-12-20"
+    "generated_utc": "2026-12-21T16:00:47.275611+00:00",
+    "generated_local": "2026-12-21 08:00",
+    "generated_short": "Dec 21, 08:00 AM",
+    "date_slug": "2026-12-21"
   },
   "stats": {
     "active_streams": 0,
     "quiet_streams": 0,
-    "idle_recent": 3,
+    "idle_recent": 5,
     "projects_total": 9,
-    "projects_touched": 3,
-    "total_files_touched": 17,
+    "projects_touched": 2,
+    "total_files_touched": 3,
     "total_thumbnails": 12,
     "total_media_kb": 1130
   },
@@ -93,35 +93,131 @@
     "quiet": [],
     "recent_idle": [
       {
-        "title": "Evaluating ZUBoard 1CG FPGA Performance",
+        "title": "FPGA Accelerated Gyro/IMU Sim Optimization",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-20T15:44:26.287921+00:00",
-        "updated_local": "2026-12-20 07:44",
-        "age": "16m ago",
+        "updated_utc": "2026-12-21T03:05:39.671603+00:00",
+        "updated_local": "2026-12-20 19:05",
+        "age": "12h 55m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       },
       {
         "title": "\ud83d\udd35 Radar Phase Noise Simulation Bench",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-20T15:34:38.213064+00:00",
-        "updated_local": "2026-12-20 07:34",
-        "age": "26m ago",
+        "updated_utc": "2026-12-20T18:16:50.316969+00:00",
+        "updated_local": "2026-12-20 10:16",
+        "age": "21h 43m ago",
+        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
+        "status_bucket": "idle"
+      },
+      {
+        "title": "Evaluating ZUBoard 1CG FPGA Performance",
+        "run_state": "RUN_STATE_IDLE",
+        "updated_utc": "2026-12-20T17:32:48.062951+00:00",
+        "updated_local": "2026-12-20 09:32",
+        "age": "22h 27m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       },
       {
         "title": "Daily Radar Sprint Check-In",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-19T17:01:38.094680+00:00",
-        "updated_local": "2026-12-19 09:01",
+        "updated_utc": "2026-12-20T17:01:44.287790+00:00",
+        "updated_local": "2026-12-20 09:01",
         "age": "22h 59m ago",
+        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
+        "status_bucket": "idle"
+      },
+      {
+        "title": "Accelerating FPGA RDM Simulation",
+        "run_state": "RUN_STATE_IDLE",
+        "updated_utc": "2026-12-20T16:22:07.715210+00:00",
+        "updated_local": "2026-12-20 08:22",
+        "age": "23h 38m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       }
     ]
   },
   "projects": [
+    {
+      "path": "tracking_harness",
+      "name": "Radar Detection & Neural Tracking Harness",
+      "category": "Radar & ML",
+      "repo_url": "",
+      "description": "2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.",
+      "studies": [
+        {
+          "label": "Neural vs. Classical Showdown (Plotly)",
+          "url": "reports/tracking-harness/neural_vs_classical_showdown.html"
+        },
+        {
+          "label": "Closed-Loop TBD Report",
+          "url": "reports/tracking-harness/closed_loop_tbd_report.html"
+        },
+        {
+          "label": "Neural Benchmark Report",
+          "url": "reports/tracking-harness/neural_benchmark_report.html"
+        },
+        {
+          "label": "Interactive Radar Explainer",
+          "url": "reports/tracking-harness/explainer.html"
+        }
+      ],
+      "next_steps": [
+        "Synthesize exported zu1cg_neural_tracker.c in Vitis HLS and verify DSP48E2 / BRAM estimates against real Vivado reports.",
+        "Validate crossing multi-target track maintenance under low-SNR clutter masking.",
+        "Compare INT8 vs. FP16 quantization error on the compiled C inference test vectors."
+      ],
+      "thumbnails": [
+        {
+          "src": "media/tracking-harness/showdown-scenarios-rmse-nees.webp",
+          "full_src": "media/tracking-harness/showdown-scenarios-rmse-nees-full.webp",
+          "caption": "Showdown Scenarios RMSE NEES",
+          "source_rel": "tracking_harness/out/showdown_scenarios_rmse_nees.png",
+          "width": 1200,
+          "height": 764,
+          "full_width": 2025,
+          "full_height": 1290,
+          "size_kb": 59,
+          "full_size_kb": 59
+        },
+        {
+          "src": "media/tracking-harness/showdown-zu1cg-resources.webp",
+          "full_src": "media/tracking-harness/showdown-zu1cg-resources-full.webp",
+          "caption": "Showdown ZU1CG Resources",
+          "source_rel": "tracking_harness/out/showdown_zu1cg_resources.png",
+          "width": 1200,
+          "height": 400,
+          "full_width": 2025,
+          "full_height": 675,
+          "size_kb": 35,
+          "full_size_kb": 45
+        },
+        {
+          "src": "media/tracking-harness/showdown-trajectories.webp",
+          "full_src": "media/tracking-harness/showdown-trajectories-full.webp",
+          "caption": "Showdown Trajectories",
+          "source_rel": "tracking_harness/out/showdown_trajectories.png",
+          "width": 1200,
+          "height": 782,
+          "full_width": 2025,
+          "full_height": 1320,
+          "size_kb": 97,
+          "full_size_kb": 185
+        }
+      ],
+      "files_touched_24h": 1,
+      "latest_age": "21h 19m ago",
+      "latest_local": "2026-12-20 10:41",
+      "recent_files": [
+        {
+          "path": "tracking_harness/notebooks/colab_a100_tracking_harness_neural.ipynb",
+          "updated_local": "2026-12-20 10:41",
+          "age": "21h 19m ago"
+        }
+      ]
+    },
     {
       "path": "zub1cg-dsp-lab",
       "name": "ZUBoard 1CG FPGA DSP & Control Lab",
@@ -193,54 +289,19 @@
           "full_size_kb": 901
         }
       ],
-      "files_touched_24h": 9,
-      "latest_age": "28m ago",
-      "latest_local": "2026-12-20 07:32",
+      "files_touched_24h": 2,
+      "latest_age": "21h 46m ago",
+      "latest_local": "2026-12-20 10:14",
       "recent_files": [
         {
           "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/test_radar_rdm_cfar_top.None",
-          "updated_local": "2026-12-20 07:32",
-          "age": "28m ago"
+          "updated_local": "2026-12-20 10:14",
+          "age": "21h 46m ago"
         },
         {
           "path": "zub1cg-dsp-lab/studies/stage2_radar_rdm_cfar_bench.json",
-          "updated_local": "2026-12-20 07:32",
-          "age": "28m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/fresnel_q15_phase_noise_report.html",
-          "updated_local": "2026-12-20 03:45",
-          "age": "4h 15m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/fresnel_q15_phase_noise_metrics.json",
-          "updated_local": "2026-12-20 03:45",
-          "age": "4h 15m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/host/run_fresnel_q15_phase_noise_study.py",
-          "updated_local": "2026-12-20 03:45",
-          "age": "4h 15m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/thumbs/fresnel_q15_phase_noise.png",
-          "updated_local": "2026-12-20 03:43",
-          "age": "4h 17m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/index.html",
-          "updated_local": "2026-12-20 03:41",
-          "age": "4h 19m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/stage1_v6_r5f_silicon_3001step_rtls.html",
-          "updated_local": "2026-12-20 01:08",
-          "age": "6h 51m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/stage1_v6_r5f_silicon_3001step_metrics.json",
-          "updated_local": "2026-12-20 01:07",
-          "age": "6h 52m ago"
+          "updated_local": "2026-12-20 10:14",
+          "age": "21h 46m ago"
         }
       ]
     },
@@ -299,41 +360,60 @@
           "full_size_kb": 177
         }
       ],
-      "files_touched_24h": 6,
-      "latest_age": "1h 1m ago",
-      "latest_local": "2026-12-20 06:59",
-      "recent_files": [
+      "files_touched_24h": 0,
+      "latest_age": "no changes in 24h",
+      "latest_local": "\u2014",
+      "recent_files": []
+    },
+    {
+      "path": "olivier-schreiber-archive",
+      "name": "Aerospace & Vortex-Particle Archive",
+      "category": "Aerospace & Sim",
+      "repo_url": "https://github.com/gheorgheorghe/olivier-schreiber-archive",
+      "description": "Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator (open the full studies below for crisp interactive figures and live 3D wake physics).",
+      "studies": [
         {
-          "path": "gpu-dsp-ml-lab/Makefile",
-          "updated_local": "2026-12-20 06:59",
-          "age": "1h 1m ago"
+          "label": "Aerospace Engineering & Thesis Archive",
+          "url": "reports/olivier-schreiber-archive/index.html"
         },
         {
-          "path": "gpu-dsp-ml-lab/notebooks/colab_g4_rdm_tbd_3dcnn_distill.ipynb",
-          "updated_local": "2026-12-20 06:07",
-          "age": "1h 53m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/uv.lock",
-          "updated_local": "2026-12-20 04:57",
-          "age": "3h 3m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/AGENTS.md",
-          "updated_local": "2026-12-19 18:40",
-          "age": "13h 20m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/test_cpu_artifacts_c99.py",
-          "updated_local": "2026-12-19 18:39",
-          "age": "13h 21m ago"
-        },
-        {
-          "path": "gpu-dsp-ml-lab/test_gpu_lab.py",
-          "updated_local": "2026-12-19 18:39",
-          "age": "13h 21m ago"
+          "label": "Interactive 3D WebGL Vortex-Particle Lab",
+          "url": "reports/olivier-schreiber-archive/vpm-3d-lab.html"
         }
-      ]
+      ],
+      "next_steps": [
+        "Run verify_vpm_physics.js checks across rotor-airframe wake regimes and verify browser frame rates.",
+        "Spot-check mobile layout and chapter navigation in index.html and vpm-3d-lab.html.",
+        "Enable GitHub Pages on the dedicated olivier-schreiber-archive repository when editorial review is complete."
+      ],
+      "thumbnails": [],
+      "files_touched_24h": 0,
+      "latest_age": "no changes in 24h",
+      "latest_local": "\u2014",
+      "recent_files": []
+    },
+    {
+      "path": "gravity_papers",
+      "name": "Quantum Gravity Symbolic Audit",
+      "category": "Physics & Research",
+      "repo_url": "",
+      "description": "Symbolic (SymPy) and 50-digit numerical (mpmath) verification suite across theoretical gravity manuscripts (20 audits completed: 7 Verified, 8 Conditional, 4 Discrepancy, 1 Heuristic).",
+      "studies": [
+        {
+          "label": "Derivation Audit Explorer (Plotly)",
+          "url": "reports/gravity-papers/derivation_audit_explorer.html"
+        }
+      ],
+      "next_steps": [
+        "Triage the 4 flagged Discrepancy / Fails Limit derivations and document exact counterexamples.",
+        "Tighten boundary assumptions on the 8 Conditional derivations with explicit symbolic proofs.",
+        "Keep derivation_audit_explorer.html synced as new symbolic checks are added."
+      ],
+      "thumbnails": [],
+      "files_touched_24h": 0,
+      "latest_age": "no changes in 24h",
+      "latest_local": "\u2014",
+      "recent_files": []
     },
     {
       "path": "vibes",
@@ -389,139 +469,6 @@
           "full_size_kb": 80
         }
       ],
-      "files_touched_24h": 2,
-      "latest_age": "1h 21m ago",
-      "latest_local": "2026-12-20 06:39",
-      "recent_files": [
-        {
-          "path": "vibes/tests/test_rdm_golden.py",
-          "updated_local": "2026-12-20 06:39",
-          "age": "1h 21m ago"
-        },
-        {
-          "path": "vibes/radar_sim/golden.py",
-          "updated_local": "2026-12-20 06:37",
-          "age": "1h 23m ago"
-        }
-      ]
-    },
-    {
-      "path": "tracking_harness",
-      "name": "Radar Detection & Neural Tracking Harness",
-      "category": "Radar & ML",
-      "repo_url": "",
-      "description": "2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.",
-      "studies": [
-        {
-          "label": "Neural vs. Classical Showdown (Plotly)",
-          "url": "reports/tracking-harness/neural_vs_classical_showdown.html"
-        },
-        {
-          "label": "Closed-Loop TBD Report",
-          "url": "reports/tracking-harness/closed_loop_tbd_report.html"
-        },
-        {
-          "label": "Neural Benchmark Report",
-          "url": "reports/tracking-harness/neural_benchmark_report.html"
-        },
-        {
-          "label": "Interactive Radar Explainer",
-          "url": "reports/tracking-harness/explainer.html"
-        }
-      ],
-      "next_steps": [
-        "Synthesize exported zu1cg_neural_tracker.c in Vitis HLS and verify DSP48E2 / BRAM estimates against real Vivado reports.",
-        "Validate crossing multi-target track maintenance under low-SNR clutter masking.",
-        "Compare INT8 vs. FP16 quantization error on the compiled C inference test vectors."
-      ],
-      "thumbnails": [
-        {
-          "src": "media/tracking-harness/showdown-scenarios-rmse-nees.webp",
-          "full_src": "media/tracking-harness/showdown-scenarios-rmse-nees-full.webp",
-          "caption": "Showdown Scenarios RMSE NEES",
-          "source_rel": "tracking_harness/out/showdown_scenarios_rmse_nees.png",
-          "width": 1200,
-          "height": 764,
-          "full_width": 2025,
-          "full_height": 1290,
-          "size_kb": 59,
-          "full_size_kb": 59
-        },
-        {
-          "src": "media/tracking-harness/showdown-zu1cg-resources.webp",
-          "full_src": "media/tracking-harness/showdown-zu1cg-resources-full.webp",
-          "caption": "Showdown ZU1CG Resources",
-          "source_rel": "tracking_harness/out/showdown_zu1cg_resources.png",
-          "width": 1200,
-          "height": 400,
-          "full_width": 2025,
-          "full_height": 675,
-          "size_kb": 35,
-          "full_size_kb": 45
-        },
-        {
-          "src": "media/tracking-harness/showdown-trajectories.webp",
-          "full_src": "media/tracking-harness/showdown-trajectories-full.webp",
-          "caption": "Showdown Trajectories",
-          "source_rel": "tracking_harness/out/showdown_trajectories.png",
-          "width": 1200,
-          "height": 782,
-          "full_width": 2025,
-          "full_height": 1320,
-          "size_kb": 97,
-          "full_size_kb": 185
-        }
-      ],
-      "files_touched_24h": 0,
-      "latest_age": "no changes in 24h",
-      "latest_local": "\u2014",
-      "recent_files": []
-    },
-    {
-      "path": "olivier-schreiber-archive",
-      "name": "Aerospace & Vortex-Particle Archive",
-      "category": "Aerospace & Sim",
-      "repo_url": "https://github.com/gheorgheorghe/olivier-schreiber-archive",
-      "description": "Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator (open the full studies below for crisp interactive figures and live 3D wake physics).",
-      "studies": [
-        {
-          "label": "Aerospace Engineering & Thesis Archive",
-          "url": "reports/olivier-schreiber-archive/index.html"
-        },
-        {
-          "label": "Interactive 3D WebGL Vortex-Particle Lab",
-          "url": "reports/olivier-schreiber-archive/vpm-3d-lab.html"
-        }
-      ],
-      "next_steps": [
-        "Run verify_vpm_physics.js checks across rotor-airframe wake regimes and verify browser frame rates.",
-        "Spot-check mobile layout and chapter navigation in index.html and vpm-3d-lab.html.",
-        "Enable GitHub Pages on the dedicated olivier-schreiber-archive repository when editorial review is complete."
-      ],
-      "thumbnails": [],
-      "files_touched_24h": 0,
-      "latest_age": "no changes in 24h",
-      "latest_local": "\u2014",
-      "recent_files": []
-    },
-    {
-      "path": "gravity_papers",
-      "name": "Quantum Gravity Symbolic Audit",
-      "category": "Physics & Research",
-      "repo_url": "",
-      "description": "Symbolic (SymPy) and 50-digit numerical (mpmath) verification suite across theoretical gravity manuscripts (20 audits completed: 7 Verified, 8 Conditional, 4 Discrepancy, 1 Heuristic).",
-      "studies": [
-        {
-          "label": "Derivation Audit Explorer (Plotly)",
-          "url": "reports/gravity-papers/derivation_audit_explorer.html"
-        }
-      ],
-      "next_steps": [
-        "Triage the 4 flagged Discrepancy / Fails Limit derivations and document exact counterexamples.",
-        "Tighten boundary assumptions on the 8 Conditional derivations with explicit symbolic proofs.",
-        "Keep derivation_audit_explorer.html synced as new symbolic checks are added."
-      ],
-      "thumbnails": [],
       "files_touched_24h": 0,
       "latest_age": "no changes in 24h",
       "latest_local": "\u2014",
