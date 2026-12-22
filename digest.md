@@ -1,9 +1,9 @@
 # Engineering Agent Digest
 
-- **Updated:** 2026-12-21 08:00 (PST (UTC-8))
+- **Updated:** 2026-12-22 08:00 (PST (UTC-8))
 - **Window:** Last 24 hours
 - **Active Streams:** 0 active, 0 quiet, 5 recently finished
-- **Workspace Output:** 2 projects touched (3 files updated · 12 plot thumbnails)
+- **Workspace Output:** 1 projects touched (2 files updated · 12 plot thumbnails)
 
 > Public allowlisted view — personal conversations and private paths are excluded.
 
@@ -44,45 +44,22 @@
 ## Agent Streams
 
 ### Recently Finished / Idle (24h)
-- **FPGA Accelerated Gyro/IMU Sim Optimization** — `IDLE` *(updated 12h 55m ago, 2026-12-20 19:05)*
+- **Daily Radar Sprint Check-In** — `IDLE` *(updated 11h 10m ago, 2026-12-21 20:50)*
   - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
-- **🔵 Radar Phase Noise Simulation Bench** — `IDLE` *(updated 21h 43m ago, 2026-12-20 10:16)*
+- **🔵 Radar Phase Noise Simulation Bench** — `IDLE` *(updated 11h 26m ago, 2026-12-21 20:33)*
   - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
-- **Evaluating ZUBoard 1CG FPGA Performance** — `IDLE` *(updated 22h 27m ago, 2026-12-20 09:32)*
+- **Radar LO Phase Noise Discussion** — `IDLE` *(updated 11h 29m ago, 2026-12-21 20:31)*
   - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
-- **Daily Radar Sprint Check-In** — `IDLE` *(updated 22h 59m ago, 2026-12-20 09:01)*
+- **Evaluating ZUBoard 1CG FPGA Performance** — `IDLE` *(updated 12h ago, 2026-12-21 20:00)*
   - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
-- **Accelerating FPGA RDM Simulation** — `IDLE` *(updated 23h 38m ago, 2026-12-20 08:22)*
+- **FPGA Accelerated Gyro/IMU Sim Optimization** — `IDLE` *(updated 19h 1m ago, 2026-12-21 12:59)*
   - *Next step:* Review recent outputs and decide whether to archive or queue a follow-up.
 
 ## Allowlisted Project Activity (24h)
 
-### Radar Detection & Neural Tracking Harness — *Radar & ML*
-2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.  
-**Status:** 1 file updated · latest 21h 19m ago
-
-**Studies & Reports:**
-- [Neural vs. Classical Showdown (Plotly)](reports/tracking-harness/neural_vs_classical_showdown.html)
-- [Closed-Loop TBD Report](reports/tracking-harness/closed_loop_tbd_report.html)
-- [Neural Benchmark Report](reports/tracking-harness/neural_benchmark_report.html)
-- [Interactive Radar Explainer](reports/tracking-harness/explainer.html)
-
-**Next Steps:**
-- [ ] Synthesize exported zu1cg_neural_tracker.c in Vitis HLS and verify DSP48E2 / BRAM estimates against real Vivado reports.
-- [ ] Validate crossing multi-target track maintenance under low-SNR clutter masking.
-- [ ] Compare INT8 vs. FP16 quantization error on the compiled C inference test vectors.
-
-**Plots & Figures:**
-- [Showdown Scenarios RMSE NEES](media/tracking-harness/showdown-scenarios-rmse-nees.webp) *(59 KB WebP)*
-- [Showdown ZU1CG Resources](media/tracking-harness/showdown-zu1cg-resources.webp) *(35 KB WebP)*
-- [Showdown Trajectories](media/tracking-harness/showdown-trajectories.webp) *(97 KB WebP)*
-
-**Recent Files:**
-- `tracking_harness/notebooks/colab_a100_tracking_harness_neural.ipynb` *(21h 19m ago)*
-
 ### [ZUBoard 1CG FPGA DSP & Control Lab](https://github.com/gheorgheorghe/zub1cg-dsp-lab) — *Hardware & FPGA*
 Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEMS gyro HIL, and radar DSP studies.  
-**Status:** 2 files updated · latest 21h 46m ago
+**Status:** 2 files updated · latest 11h 28m ago
 
 **Studies & Reports:**
 - [Interactive Study Index (28)](https://gheorgheorghe.github.io/zub1cg-dsp-lab/studies/)
@@ -102,8 +79,8 @@ Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEM
 - [ZUB1CG Board Annotated](media/zub1cg-dsp-lab/zub1cg-board-annotated.webp) *(147 KB WebP)*
 
 **Recent Files:**
-- `zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/test_radar_rdm_cfar_top.None` *(21h 46m ago)*
-- `zub1cg-dsp-lab/studies/stage2_radar_rdm_cfar_bench.json` *(21h 46m ago)*
+- `zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/test_radar_rdm_cfar_top.None` *(11h 28m ago)*
+- `zub1cg-dsp-lab/studies/stage2_radar_rdm_cfar_bench.json` *(11h 28m ago)*
 
 ### GPU DSP & ML Radar Lab — *Radar & ML*
 3D Split-KalmanNet radar tracking, multi-CPI 3D-CNN Track-Before-Detect, and gyro thermal hysteresis TCN benchmarks on RTX 5070 with ZU1CG INT8 C99/HLS exports.  
@@ -121,6 +98,26 @@ Avnet ZUBoard 1CG (XCZU1CG) RTL, cocotb/Verilator sims, Vivado/Vitis builds, MEM
 - [Kalmannet](media/gpu-dsp-ml-lab/01-kalmannet.webp) *(119 KB WebP)*
 - [RDM TBD](media/gpu-dsp-ml-lab/02-rdm-tbd.webp) *(132 KB WebP)*
 - [Gyro TCN](media/gpu-dsp-ml-lab/03-gyro-tcn.webp) *(102 KB WebP)*
+
+### Radar Detection & Neural Tracking Harness — *Radar & ML*
+2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.  
+**Status:** No changes in last 24h
+
+**Studies & Reports:**
+- [Neural vs. Classical Showdown (Plotly)](reports/tracking-harness/neural_vs_classical_showdown.html)
+- [Closed-Loop TBD Report](reports/tracking-harness/closed_loop_tbd_report.html)
+- [Neural Benchmark Report](reports/tracking-harness/neural_benchmark_report.html)
+- [Interactive Radar Explainer](reports/tracking-harness/explainer.html)
+
+**Next Steps:**
+- [ ] Synthesize exported zu1cg_neural_tracker.c in Vitis HLS and verify DSP48E2 / BRAM estimates against real Vivado reports.
+- [ ] Validate crossing multi-target track maintenance under low-SNR clutter masking.
+- [ ] Compare INT8 vs. FP16 quantization error on the compiled C inference test vectors.
+
+**Plots & Figures:**
+- [Showdown Scenarios RMSE NEES](media/tracking-harness/showdown-scenarios-rmse-nees.webp) *(59 KB WebP)*
+- [Showdown ZU1CG Resources](media/tracking-harness/showdown-zu1cg-resources.webp) *(35 KB WebP)*
+- [Showdown Trajectories](media/tracking-harness/showdown-trajectories.webp) *(97 KB WebP)*
 
 ### [Aerospace & Vortex-Particle Archive](https://github.com/gheorgheorghe/olivier-schreiber-archive) — *Aerospace & Sim*
 Static editorial aerospace archive and interactive 3D WebGL vortex-particle wake simulator (open the full studies below for crisp interactive figures and live 3D wake physics).  
