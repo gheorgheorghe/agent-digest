@@ -4,18 +4,18 @@
     "site_subtitle": "Automated daily snapshot of active engineering, hardware DSP, radar ML, and research agent streams.",
     "timezone_label": "PST (UTC-8)",
     "lookback_hours": 24,
-    "generated_utc": "2026-12-22T16:00:46.924584+00:00",
-    "generated_local": "2026-12-22 08:00",
-    "generated_short": "Dec 22, 08:00 AM",
-    "date_slug": "2026-12-22"
+    "generated_utc": "2026-12-23T16:00:44.023568+00:00",
+    "generated_local": "2026-12-23 08:00",
+    "generated_short": "Dec 23, 08:00 AM",
+    "date_slug": "2026-12-23"
   },
   "stats": {
     "active_streams": 0,
     "quiet_streams": 0,
-    "idle_recent": 5,
+    "idle_recent": 4,
     "projects_total": 9,
     "projects_touched": 1,
-    "total_files_touched": 2,
+    "total_files_touched": 8,
     "total_thumbnails": 12,
     "total_media_kb": 1130
   },
@@ -93,53 +93,157 @@
     "quiet": [],
     "recent_idle": [
       {
-        "title": "Daily Radar Sprint Check-In",
+        "title": "FPGA Accelerated Gyro/IMU Sim Optimization",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-22T04:50:15.217530+00:00",
-        "updated_local": "2026-12-21 20:50",
-        "age": "11h 10m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "\ud83d\udd35 Radar Phase Noise Simulation Bench",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-22T04:33:57.129245+00:00",
-        "updated_local": "2026-12-21 20:33",
-        "age": "11h 26m ago",
-        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
-        "status_bucket": "idle"
-      },
-      {
-        "title": "Radar LO Phase Noise Discussion",
-        "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-22T04:31:23.250235+00:00",
-        "updated_local": "2026-12-21 20:31",
-        "age": "11h 29m ago",
+        "updated_utc": "2026-12-23T00:41:29.867054+00:00",
+        "updated_local": "2026-12-22 16:41",
+        "age": "15h 19m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       },
       {
         "title": "Evaluating ZUBoard 1CG FPGA Performance",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-22T04:00:06.593064+00:00",
-        "updated_local": "2026-12-21 20:00",
-        "age": "12h ago",
+        "updated_utc": "2026-12-22T22:49:30.756121+00:00",
+        "updated_local": "2026-12-22 14:49",
+        "age": "17h 11m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       },
       {
-        "title": "FPGA Accelerated Gyro/IMU Sim Optimization",
+        "title": "\ud83d\udd35 Radar Phase Noise Simulation Bench",
         "run_state": "RUN_STATE_IDLE",
-        "updated_utc": "2026-12-21T20:59:14.061573+00:00",
-        "updated_local": "2026-12-21 12:59",
-        "age": "19h 1m ago",
+        "updated_utc": "2026-12-22T22:49:07.547514+00:00",
+        "updated_local": "2026-12-22 14:49",
+        "age": "17h 11m ago",
+        "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
+        "status_bucket": "idle"
+      },
+      {
+        "title": "Daily Radar Sprint Check-In",
+        "run_state": "RUN_STATE_IDLE",
+        "updated_utc": "2026-12-22T17:01:34.464337+00:00",
+        "updated_local": "2026-12-22 09:01",
+        "age": "22h 59m ago",
         "next_step": "Review recent outputs and decide whether to archive or queue a follow-up.",
         "status_bucket": "idle"
       }
     ]
   },
   "projects": [
+    {
+      "path": "tracking_harness",
+      "name": "Radar Detection & Neural Tracking Harness",
+      "category": "Radar & ML",
+      "repo_url": "",
+      "description": "2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.",
+      "studies": [
+        {
+          "label": "Neural vs. Classical Showdown (Plotly)",
+          "url": "reports/tracking-harness/neural_vs_classical_showdown.html"
+        },
+        {
+          "label": "Closed-Loop TBD Report",
+          "url": "reports/tracking-harness/closed_loop_tbd_report.html"
+        },
+        {
+          "label": "Neural Benchmark Report",
+          "url": "reports/tracking-harness/neural_benchmark_report.html"
+        },
+        {
+          "label": "Interactive Radar Explainer",
+          "url": "reports/tracking-harness/explainer.html"
+        }
+      ],
+      "next_steps": [
+        "Synthesize exported zu1cg_neural_tracker.c in Vitis HLS and verify DSP48E2 / BRAM estimates against real Vivado reports.",
+        "Validate crossing multi-target track maintenance under low-SNR clutter masking.",
+        "Compare INT8 vs. FP16 quantization error on the compiled C inference test vectors."
+      ],
+      "thumbnails": [
+        {
+          "src": "media/tracking-harness/showdown-scenarios-rmse-nees.webp",
+          "full_src": "media/tracking-harness/showdown-scenarios-rmse-nees-full.webp",
+          "caption": "Showdown Scenarios RMSE NEES",
+          "source_rel": "tracking_harness/out/showdown_scenarios_rmse_nees.png",
+          "width": 1200,
+          "height": 764,
+          "full_width": 2025,
+          "full_height": 1290,
+          "size_kb": 59,
+          "full_size_kb": 59
+        },
+        {
+          "src": "media/tracking-harness/showdown-zu1cg-resources.webp",
+          "full_src": "media/tracking-harness/showdown-zu1cg-resources-full.webp",
+          "caption": "Showdown ZU1CG Resources",
+          "source_rel": "tracking_harness/out/showdown_zu1cg_resources.png",
+          "width": 1200,
+          "height": 400,
+          "full_width": 2025,
+          "full_height": 675,
+          "size_kb": 35,
+          "full_size_kb": 45
+        },
+        {
+          "src": "media/tracking-harness/showdown-trajectories.webp",
+          "full_src": "media/tracking-harness/showdown-trajectories-full.webp",
+          "caption": "Showdown Trajectories",
+          "source_rel": "tracking_harness/out/showdown_trajectories.png",
+          "width": 1200,
+          "height": 782,
+          "full_width": 2025,
+          "full_height": 1320,
+          "size_kb": 97,
+          "full_size_kb": 185
+        }
+      ],
+      "files_touched_24h": 8,
+      "latest_age": "17h 9m ago",
+      "latest_local": "2026-12-22 14:51",
+      "recent_files": [
+        {
+          "path": "tracking_harness/out/a100_sweep/checkpoints/hybrid_kalmannet.pt",
+          "updated_local": "2026-12-22 14:51",
+          "age": "17h 9m ago"
+        },
+        {
+          "path": "tracking_harness/out/a100_sweep/checkpoints/rdm_tbd_eval.json",
+          "updated_local": "2026-12-22 14:50",
+          "age": "17h 9m ago"
+        },
+        {
+          "path": "tracking_harness/out/a100_sweep/checkpoints/rdm_tbd.pt",
+          "updated_local": "2026-12-22 14:50",
+          "age": "17h 9m ago"
+        },
+        {
+          "path": "tracking_harness/out/a100_sweep/checkpoints/pure_neural.pt",
+          "updated_local": "2026-12-22 14:50",
+          "age": "17h 9m ago"
+        },
+        {
+          "path": "tracking_harness/out/a100_sweep/checkpoints/hybrid_kalmannet_v2.pt",
+          "updated_local": "2026-12-22 14:50",
+          "age": "17h 9m ago"
+        },
+        {
+          "path": "tracking_harness/out/a100_sweep/tracking_sweep_summary.json",
+          "updated_local": "2026-12-22 14:50",
+          "age": "17h 10m ago"
+        },
+        {
+          "path": "tracking_harness/out/a100_sweep/neural_benchmark_report.html",
+          "updated_local": "2026-12-22 14:50",
+          "age": "17h 10m ago"
+        },
+        {
+          "path": "tracking_harness/out/a100_sweep/neural_benchmark_results.json",
+          "updated_local": "2026-12-22 14:50",
+          "age": "17h 10m ago"
+        }
+      ]
+    },
     {
       "path": "zub1cg-dsp-lab",
       "name": "ZUBoard 1CG FPGA DSP & Control Lab",
@@ -211,21 +315,10 @@
           "full_size_kb": 901
         }
       ],
-      "files_touched_24h": 2,
-      "latest_age": "11h 28m ago",
-      "latest_local": "2026-12-21 20:32",
-      "recent_files": [
-        {
-          "path": "zub1cg-dsp-lab/sim/sim_build/radar_rdm_cfar_top/test_radar_rdm_cfar_top.None",
-          "updated_local": "2026-12-21 20:32",
-          "age": "11h 28m ago"
-        },
-        {
-          "path": "zub1cg-dsp-lab/studies/stage2_radar_rdm_cfar_bench.json",
-          "updated_local": "2026-12-21 20:32",
-          "age": "11h 28m ago"
-        }
-      ]
+      "files_touched_24h": 0,
+      "latest_age": "no changes in 24h",
+      "latest_local": "\u2014",
+      "recent_files": []
     },
     {
       "path": "gpu-dsp-ml-lab",
@@ -280,78 +373,6 @@
           "full_height": 1680,
           "size_kb": 102,
           "full_size_kb": 177
-        }
-      ],
-      "files_touched_24h": 0,
-      "latest_age": "no changes in 24h",
-      "latest_local": "\u2014",
-      "recent_files": []
-    },
-    {
-      "path": "tracking_harness",
-      "name": "Radar Detection & Neural Tracking Harness",
-      "category": "Radar & ML",
-      "repo_url": "",
-      "description": "2D CA/OS-CFAR, monopulse RDM processing, IMM-UKF/PDA trackers, and neural Track-Before-Detect C/HLS exports.",
-      "studies": [
-        {
-          "label": "Neural vs. Classical Showdown (Plotly)",
-          "url": "reports/tracking-harness/neural_vs_classical_showdown.html"
-        },
-        {
-          "label": "Closed-Loop TBD Report",
-          "url": "reports/tracking-harness/closed_loop_tbd_report.html"
-        },
-        {
-          "label": "Neural Benchmark Report",
-          "url": "reports/tracking-harness/neural_benchmark_report.html"
-        },
-        {
-          "label": "Interactive Radar Explainer",
-          "url": "reports/tracking-harness/explainer.html"
-        }
-      ],
-      "next_steps": [
-        "Synthesize exported zu1cg_neural_tracker.c in Vitis HLS and verify DSP48E2 / BRAM estimates against real Vivado reports.",
-        "Validate crossing multi-target track maintenance under low-SNR clutter masking.",
-        "Compare INT8 vs. FP16 quantization error on the compiled C inference test vectors."
-      ],
-      "thumbnails": [
-        {
-          "src": "media/tracking-harness/showdown-scenarios-rmse-nees.webp",
-          "full_src": "media/tracking-harness/showdown-scenarios-rmse-nees-full.webp",
-          "caption": "Showdown Scenarios RMSE NEES",
-          "source_rel": "tracking_harness/out/showdown_scenarios_rmse_nees.png",
-          "width": 1200,
-          "height": 764,
-          "full_width": 2025,
-          "full_height": 1290,
-          "size_kb": 59,
-          "full_size_kb": 59
-        },
-        {
-          "src": "media/tracking-harness/showdown-zu1cg-resources.webp",
-          "full_src": "media/tracking-harness/showdown-zu1cg-resources-full.webp",
-          "caption": "Showdown ZU1CG Resources",
-          "source_rel": "tracking_harness/out/showdown_zu1cg_resources.png",
-          "width": 1200,
-          "height": 400,
-          "full_width": 2025,
-          "full_height": 675,
-          "size_kb": 35,
-          "full_size_kb": 45
-        },
-        {
-          "src": "media/tracking-harness/showdown-trajectories.webp",
-          "full_src": "media/tracking-harness/showdown-trajectories-full.webp",
-          "caption": "Showdown Trajectories",
-          "source_rel": "tracking_harness/out/showdown_trajectories.png",
-          "width": 1200,
-          "height": 782,
-          "full_width": 2025,
-          "full_height": 1320,
-          "size_kb": 97,
-          "full_size_kb": 185
         }
       ],
       "files_touched_24h": 0,
